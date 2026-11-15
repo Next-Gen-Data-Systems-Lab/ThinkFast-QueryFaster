@@ -45,6 +45,15 @@ Checked on the laptop before upload: client request and response shapes, server 
 
 **Fix.** `gcc` and `gxx` (conda-forge) and the pinned `flashinfer-cubin` and `flashinfer-jit-cache` 0.7.2.post1 wheels added to the locked gpu environment. Neither fault could be seen on the laptop: vLLM does not start without a GPU.
 
+**Attempt 2 (failed in setup; no model call was made).** Same command and configs at code commit `780dd39` (the fix above, nothing else changed). Job id `20918.0`, submitted 2026-11-15 15:53; started 16:32 on `gpu5001` (H200, driver 590.48.01) after 39 minutes idle; ran 2 min 32 s; exit 1.
+
+- Worked: the 20 GB environment installed in under a minute; the compiler fault is gone; the language-model server selected the FlashInfer kernels and finished graph compilation (17.7 s).
+- Failed: the embedding server stopped with `Available KV cache memory: -17.73 GiB`. vLLM measures its memory use as the change in device-wide free memory during startup; the two servers started together, so the embedder's profile included the other server's 16.7 GiB of weights.
+- From the same number: the embedder's own use outside the cache is at most 17.6 GiB, against 16.8 GiB at the design's 0.12 share. So 0.12 cannot be guaranteed to leave any cache even when the server starts alone.
+- Not reached: the language-model server was still in its first profiling pass, more than 12 s in, when the job ended. FlashInfer builds a kernel for this model at first use; whether that completes is not yet known.
+
+**Fix 2.** The language-model server starts first and the embedder only after it is healthy. Embedder share 0.15 (21.1 GiB, leaving at least 3.5 GiB of cache) with `--max-model-len 8192`, which needs 1.1 GiB for one full-length input (the model's default 40,960-token limit would need 5.6 GiB). The limit changes no embedding: under the embedder's tokenizer the longest capped document is 1,076 tokens at the 1,024 cap and 4,610 at a 4,096 cap. Design H6 (open) updated.
+
 ---
 
 ## 2026-11-14 - P1 data build, CRUMB part (run `build_crumb`)

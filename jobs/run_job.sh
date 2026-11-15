@@ -30,6 +30,17 @@ python -c "import torch, vllm; print('torch', torch.__version__, 'vllm', vllm.__
 
 python -m pytest -q tests
 
+fetch() { python -c "import sys, httpx; print(httpx.get(sys.argv[1]).raise_for_status().text)" "$1"; }
+
+wait_healthy() {
+    local port="$1" n_servers="$2"
+    until fetch "http://localhost:$port/health" > /dev/null 2>&1; do
+        [[ $(jobs -r | wc -l) -eq $n_servers ]] || { echo "a server exited; see logs/" >&2; tail -n 50 "logs/${JOB}"_*_server.log >&2; exit 1; }
+        sleep 10
+    done
+}
+
+# vLLM sizes its cache from device-wide free memory, so the servers start one at a time.
 vllm serve Qwen/Qwen3.5-9B --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a \
     --port 8000 --language-model-only --enable-prefix-caching \
     --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder \
@@ -37,18 +48,11 @@ vllm serve Qwen/Qwen3.5-9B --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a \
     --gpu-memory-utilization 0.78 \
     --max-num-batched-tokens "$BATCHED_TOKENS" --max-num-seqs "$MAX_SEQS" \
     > "logs/${JOB}_llm_server.log" 2>&1 &
+wait_healthy 8000 1
 vllm serve Qwen/Qwen3-Embedding-8B --revision 1d8ad4ca9b3dd8059ad90a75d4983776a23d44af \
-    --port 8001 --runner pooling --convert embed \
-    --gpu-memory-utilization 0.12 > "logs/${JOB}_embed_server.log" 2>&1 &
-
-fetch() { python -c "import sys, httpx; print(httpx.get(sys.argv[1]).raise_for_status().text)" "$1"; }
-
-for port in 8000 8001; do
-    until fetch "http://localhost:$port/health" > /dev/null 2>&1; do
-        [[ $(jobs -r | wc -l) -eq 2 ]] || { echo "a server exited; see logs/" >&2; tail -n 50 "logs/${JOB}"_*_server.log >&2; exit 1; }
-        sleep 10
-    done
-done
+    --port 8001 --runner pooling --convert embed --max-model-len 8192 \
+    --gpu-memory-utilization 0.15 > "logs/${JOB}_embed_server.log" 2>&1 &
+wait_healthy 8001 2
 
 for run in ${RUNS//,/ }; do
     echo "=== $run $(date -Is) ==="

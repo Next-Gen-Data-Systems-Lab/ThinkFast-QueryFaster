@@ -107,6 +107,12 @@ default sized for chat makes a batch-size sweep measure nothing.
 **A second engine in one process runs out of memory.** Tearing an engine down
 may not free the GPU. Use one process per engine configuration.
 
+**Two servers on one GPU must start one at a time.** vLLM sizes its cache from
+the change in device-wide free memory during its own startup, so a second
+server loading at the same moment is charged to the first. Start one, wait
+for `/health`, then start the next; cap the small model's `--max-model-len`
+so one full-length request fits in its share.
+
 **Reserved memory is not used memory.** Engines preallocate a fraction of the
 card; peak allocation reports the reservation.
 
@@ -159,4 +165,6 @@ Add failures met in this project below.
 
 | Date | Seen | Cause | Fix |
 |---|---|---|---|
-| | | | |
+| 2026-11-15 | Job 20909: both servers stop with `Failed to find C compiler` | Triton compiles a driver module at startup; the pixi image has no compiler | conda `gcc`, `gxx` in the gpu environment |
+| 2026-11-15 | Job 20909: `FlashInfer kernels are disabled` | precompiled kernel wheels not installed | pinned `flashinfer-cubin`, `flashinfer-jit-cache` |
+| 2026-11-15 | Job 20918: embedding server reports `Available KV cache memory: -17.73 GiB` | both servers started together; the embedder's memory profile counted the other server's weights | start in sequence, wait for `/health` between; embedder share 0.15 with `--max-model-len 8192` |
