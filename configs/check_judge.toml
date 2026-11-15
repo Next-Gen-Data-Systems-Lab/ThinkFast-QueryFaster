@@ -1,0 +1,26 @@
+task = "judge"
+run = "check_judge"
+data_dir = "data/crumb_1k"
+results_dir = "results"
+cap_tokens = 1024
+
+[engine]
+llm_url = "http://localhost:8000"
+embed_url = "http://localhost:8001"
+llm_model = "Qwen/Qwen3.5-9B"
+llm_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+embed_model = "Qwen/Qwen3-Embedding-8B"
+timeout_s = 600.0
+max_retries = 3
+
+[judge]
+cache = "check_decisions.jsonl"
+instruction = "Is the subject of this document a correct answer to the request \"{query}\"?"
+concurrency = 64
+split = "dev"
+query_ids = []
+gold = true
+base_size = 100
+top_k = 0
+top_corpus_size = 0
+returned_from = []

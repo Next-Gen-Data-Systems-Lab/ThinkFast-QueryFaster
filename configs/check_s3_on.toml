@@ -1,0 +1,67 @@
+task = "agent"
+run = "check_s3_on"
+data_dir = "data/crumb_1k"
+results_dir = "results"
+cap_tokens = 1024
+
+[engine]
+llm_url = "http://localhost:8000"
+embed_url = "http://localhost:8001"
+llm_model = "Qwen/Qwen3.5-9B"
+llm_revision = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+embed_model = "Qwen/Qwen3-Embedding-8B"
+timeout_s = 600.0
+max_retries = 3
+
+[index]
+bm25_k1 = 1.5
+bm25_b = 0.75
+query_instruction = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:{query}"
+embed_batch = 64
+
+[rank]
+fusion = "rrf"
+rrf_constant = 60
+corpus_sizes = [100, 300, 1000]
+
+[agent]
+arm = "s3_on"
+split = "dev"
+corpus_size = 100
+seeds = [0]
+slots = 4
+query_limit = 4
+system_prompt = """
+You are given a request and a searchable collection of documents. Your goal is \
+to find every document in the collection that satisfies the request.
+
+Tools:
+- search(query): returns documents you have not been shown before. Each result \
+starts with the document id in square brackets.
+- mark_relevant(ids): record the ids of documents that satisfy the request. \
+Marks are final.
+- finish(): call it alone, when you believe you have found every match.
+
+Vary your searches: different wordings and different aspects of the request \
+reach different documents. There is no limit on searches, and missing a match \
+is worse than one more search."""
+thinking = true
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+presence_penalty = 1.5
+reply_tokens = 8192
+results_per_search = 5
+result_tokens = 1024
+read_tool = false
+unseen_only = true
+answer = "marks"
+nudge = true
+compact = true
+step_cap = 150
+stall_steps = 10
+prompt_token_limit = 24000
+step_result_tokens = 8000
+judge_cache = ""
+judge_instruction = ""
+judge_threshold = 0.0
