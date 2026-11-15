@@ -82,6 +82,13 @@ What this needs, all checked on 2026-11-15:
   and `awk` but no `curl` and no `git`: use Python for HTTP in job scripts.
 - The locked torch wheels are CUDA 13 builds, so the submit file must require
   `CUDADriverVersion >= 13.0`.
+- vLLM needs a C compiler at startup (Triton builds a driver module) and the
+  image has none: the gpu feature carries conda-forge `gcc` and `gxx`. These
+  are the only conda packages besides `python` allowed there.
+- vLLM's precompiled FlashInfer kernels are separate packages:
+  `flashinfer-cubin` and `flashinfer-jit-cache`, pinned to the version of
+  `flashinfer-python` that vLLM requires, from FlashInfer's own index. Without
+  them vLLM logs "FlashInfer kernels are disabled" and timings change.
 - Verify a changed lockfile first on the laptop:
   `docker run --platform linux/amd64 ghcr.io/prefix-dev/pixi:<version>` with
   the project mounted, then `pixi install --frozen -e gpu` and the unit tests.

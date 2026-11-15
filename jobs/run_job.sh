@@ -45,7 +45,7 @@ fetch() { python -c "import sys, httpx; print(httpx.get(sys.argv[1]).raise_for_s
 
 for port in 8000 8001; do
     until fetch "http://localhost:$port/health" > /dev/null 2>&1; do
-        [[ $(jobs -r | wc -l) -eq 2 ]] || { echo "a server exited; see logs/" >&2; tail -50 "logs/${JOB}"_*_server.log >&2; exit 1; }
+        [[ $(jobs -r | wc -l) -eq 2 ]] || { echo "a server exited; see logs/" >&2; tail -n 50 "logs/${JOB}"_*_server.log >&2; exit 1; }
         sleep 10
     done
 done

@@ -39,8 +39,17 @@ vulture = ">=2.13"
 [tool.pixi.feature.gpu]
 platforms = ["linux-64-cuda"]
 
+[tool.pixi.feature.gpu.dependencies]
+gcc = "*"
+gxx = "*"
+
+[tool.pixi.feature.gpu.pypi-options]
+extra-index-urls = ["https://flashinfer.ai/whl/cu130"]
+
 [tool.pixi.feature.gpu.pypi-dependencies]
 vllm = "==0.33.0"
+flashinfer-cubin = { version = "==0.7.2.post1", index = "https://flashinfer.ai/whl" }
+flashinfer-jit-cache = { version = "==0.7.2.post1+cu130", index = "https://flashinfer.ai/whl/cu130" }
 bm25s = ">=0.3"
 PyStemmer = ">=3"
 polars = ">=1"

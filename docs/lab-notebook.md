@@ -15,7 +15,7 @@ before submitting. Index of result files: `results/README.md`.
 
 **The one change.** Not applicable.
 
-**Held fixed.** GPU `H200$`, CUDA driver >= 13.0; image `ghcr.io/prefix-dev/pixi:0.84.2`; vLLM 0.33.0 from `pixi.lock`; judge and agent `Qwen/Qwen3.5-9B` at c2022362; embedder `Qwen/Qwen3-Embedding-8B` at 1d8ad4ca; dataset `data/crumb_1k` (the first 1,000 base documents of the 100K build plus all gold, 2,120 documents); text cap 1,024 tokens (provisional, P2 decides); development queries only; code commit: recorded at upload.
+**Held fixed.** GPU `H200$`, CUDA driver >= 13.0; image `ghcr.io/prefix-dev/pixi:0.84.2`; vLLM 0.33.0 from `pixi.lock`; judge and agent `Qwen/Qwen3.5-9B` at c2022362; embedder `Qwen/Qwen3-Embedding-8B` at 1d8ad4ca; dataset `data/crumb_1k` (the first 1,000 base documents of the 100K build plus all gold, 2,120 documents); text cap 1,024 tokens (provisional, P2 decides); development queries only; code commit `15068ec`.
 
 **Prediction.** Environment install under 10 minutes; both servers healthy within 15. Judge: 47 queries x (100 base + gold), about 5,000 pairs; label mass above 0.9 on most pairs; mean yes-probability clearly higher on gold than on base documents. Agent: 4 development queries at N = 100, one seed; every run ends by a rule of F10 and calls `finish`; under 10% of steps malformed; reasoning present with thinking on; cached prompt tokens above zero after the first step.
 
@@ -32,6 +32,18 @@ condor_submit RUNS=check_index,check_rank,check_judge,check_s3_off,check_s3_on j
 Checked on the laptop before upload: client request and response shapes, server flags and parser names against the vLLM 0.33.0 source; the agent's messages rendered through the model's own chat template; the locked environment installed in the job's container image.
 
 ### After the run
+
+**Job.** id `20909.0`, submitted 2026-11-15 13:04 from `learn.chtc.wisc.edu`; started 13:11 on `dbrundage-chtcgpu5000` (H200, driver 590.48.01, CUDA 13.1); ran 1 min 46 s; exit 1.
+
+**Result (attempt 1, failed in setup; no model call was made).**
+
+- Worked: the locked environment installed on the node in about a minute; torch 2.14.0+cu130 saw the H200; the 13 unit tests passed; every server flag was accepted; both models downloaded in about 30 s each and loaded (16.7 GiB and 14.1 GiB).
+- Failed: both servers stopped at their first profiling pass with `Failed to find C compiler`. Triton compiles a small driver module at startup and the container image has no compiler.
+- Also seen: `FlashInfer kernels are disabled` because the precompiled kernel packages were not installed. vLLM would have run without its intended kernels, which changes timings.
+- Recorded for P4: with prefix caching on, vLLM set this model's cache block to 576 tokens ("attention block size 576 to match the mamba page size").
+- Script fault: `tail -50` with several files is rejected by the image's `tail`; now `tail -n 50`.
+
+**Fix.** `gcc` and `gxx` (conda-forge) and the pinned `flashinfer-cubin` and `flashinfer-jit-cache` 0.7.2.post1 wheels added to the locked gpu environment. Neither fault could be seen on the laptop: vLLM does not start without a GPU.
 
 ---
 

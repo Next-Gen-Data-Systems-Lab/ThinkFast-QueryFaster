@@ -117,7 +117,7 @@ environment. Start from `assets/pyproject.toml`.
   the lockfile in the same change.
 - Prefer conda-forge for the `default` environment. The `gpu` environment
   takes vLLM and everything it pulls from PyPI, and no conda package other
-  than `python` may reach it (reference file explains why).
+  than `python` and the compilers may reach it (reference file explains why).
 - Pin exactly what affects a measured number (`vllm`, `torch`, `transformers`):
   `==`. Everything else gets a lower bound only.
 - Run everything through pixi tasks so teammates type the same commands:
