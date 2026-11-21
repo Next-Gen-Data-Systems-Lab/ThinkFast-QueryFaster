@@ -1,0 +1,46 @@
+[workspace]
+name = "thinkfast-queryfaster"
+requires-pixi = ">=0.84"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", { name = "linux-64-cuda", platform = "linux-64", cuda = "13", glibc = "2.35" }]
+
+[dependencies]
+python = "3.14.*"
+
+[feature.local]
+platforms = ["osx-arm64", "linux-64"]
+
+[feature.local.dependencies]
+numpy = ">=2"
+polars = ">=1"
+tokenizers = ">=0.23"
+huggingface_hub = "*"
+httpx = ">=0.28"
+pytest = ">=8"
+ruff = ">=0.8"
+
+[feature.gpu]
+platforms = ["linux-64-cuda"]
+
+[feature.gpu.dependencies]
+gcc = "*"
+gxx = "*"
+
+[feature.gpu.pypi-options]
+extra-index-urls = ["https://flashinfer.ai/whl/cu130"]
+
+[feature.gpu.pypi-dependencies]
+vllm = "==0.33.0"
+flashinfer-cubin = { version = "==0.7.2.post1", index = "https://flashinfer.ai/whl" }
+flashinfer-jit-cache = { version = "==0.7.2.post1+cu130", index = "https://flashinfer.ai/whl/cu130" }
+polars = ">=1"
+pytest = ">=8"
+
+[environments]
+default = ["local"]
+gpu = ["gpu"]
+
+[tasks]
+fmt = "ruff format ."
+lint = "ruff check ."
+test = "pytest -q"

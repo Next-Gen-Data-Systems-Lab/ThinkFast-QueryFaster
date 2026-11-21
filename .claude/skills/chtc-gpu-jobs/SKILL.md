@@ -10,8 +10,8 @@ costs hours of queue and run time, so most of this skill is about not wasting
 one: catch mistakes before submitting, and never mistake a dead connection or a
 half-written file for a finished run.
 
-What to run - model, data, engine, GPU model - is decided by an approved design
-(`experiment-design`), and each run is planned through `experiment-workflow`.
+What to run - model, data, engine, GPU model - is decided by the research plan
+(`docs/design/2026-11-20-research-plan.md`).
 This skill is only about getting that run onto the cluster and back. Job files
 from earlier experiments in this project are not a starting point; write the
 job from the templates here and the design.
@@ -79,7 +79,7 @@ limits in CHTC's GPU documentation.
 
 ## The loop
 
-1. **Plan the run** with `experiment-workflow`: approved design, one question,
+1. **Plan the run**: approved plan, one question,
    one change, a unique run name.
 2. **Run the unit tests locally** (`pixi run test`). Nothing is mocked; code
    that needs the engine is first run as the smallest real configuration.
@@ -139,7 +139,7 @@ rsync -av 'chtc:<project dir>/results/<run name>*' results/
 rsync -av 'chtc:<project dir>/logs/<cluster>_*' <scratch>/logs/
 ```
 
-Then validate (`experiment-workflow`) before reporting anything.
+Then validate the outputs before reporting anything.
 
 ## When a job fails
 

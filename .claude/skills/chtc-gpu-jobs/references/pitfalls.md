@@ -168,3 +168,4 @@ Add failures met in this project below.
 | 2026-11-15 | Job 20909: both servers stop with `Failed to find C compiler` | Triton compiles a driver module at startup; the pixi image has no compiler | conda `gcc`, `gxx` in the gpu environment |
 | 2026-11-15 | Job 20909: `FlashInfer kernels are disabled` | precompiled kernel wheels not installed | pinned `flashinfer-cubin`, `flashinfer-jit-cache` |
 | 2026-11-15 | Job 20918: embedding server reports `Available KV cache memory: -17.73 GiB` | both servers started together; the embedder's memory profile counted the other server's weights | start in sequence, wait for `/health` between; embedder share 0.15 with `--max-model-len 8192` |
+| 2026-11-15 | Job 20923: agent run dies with `IndexError` in `bm25s.get_scores` | the model searched for stopwords only; the token list was empty | empty token list scores zero for every document |
