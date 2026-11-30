@@ -1,4 +1,12 @@
 .pixi/
 data/
-results/
+tests/
 __pycache__/
+articles/
+work/
+index/
+logs/
+paper/project_context.md
+paper/
+jobs/
+results/
