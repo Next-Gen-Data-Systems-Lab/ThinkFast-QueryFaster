@@ -1,112 +1,127 @@
 # ThinkFast-QueryFaster
 
-Some queries need every matching article in a collection. This project measures the GPU time an LLM search agent spends on such a query, where inside the inference engine that time goes, and how it compares with a decision model that reads every article.
+Some queries need every matching article in a collection, such as "French comedy films of the 1960s". There are two ways to answer them with a language model on a GPU:
 
-## What was run
+- **Scan:** a decision model reads every article and says yes or no.
+- **Agent:** an LLM searches the collection with a shell and search indexes, and decides which articles match.
 
-| Item                   | Value                                                                                                                                                                                                                                                                                                             |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task                   | Find every article that matches a query. CRUMB film and book queries.                                                                                                                                                                                                                                             |
-| Collection             | 10,000 whole Wikipedia articles.                                                                                                                                                                                                                                                                                  |
-| Queries                | 100 result queries with 831 listed matches (8.3 per query). 47 other queries were used to choose settings.                                                                                                                                                                                                        |
-| Agent                  | Qwen3.5-9B with a shell, alone or with BM25 search, vector search, or both. Reasoning off and on. Three repeats, 12 searches at a time.                                                                                                                                                                           |
-| Agent sampling         | The model card's values: temperature 0.7, top-p 0.8, top-k 20 with reasoning off; 1.0, 0.95, 20 with reasoning on. No fixed seed, hence the repeats. Replies are at most 8,192 tokens.                                                                                                                            |
-| Scan                   | One request per article, 32 at a time, asking `Does this article match the query "<query>"?`. JEV-9B (Qwen3.5-9B with a trained adapter) and Qwen3.5-9B itself as a reference. Nothing is sampled: the probability of yes is read from the model's scores, and an article is an answer when it is at least 0.5. |
-| Equal-concurrency runs | JEV-9B scan at 1 and 12 at a time (5 queries each); BM25 agent with reasoning at 1 and 32 at a time (100 queries, one run each).                                                                                                                                                                                  |
-| Engine, hardware       | vLLM 0.33.0 on one H200. Every forward pass is recorded inside the engine (`thinkfast/passes.py`); recording slows the engine by 0.57%.                                                                                                                                                                         |
-| Cost                   | GPU-seconds per query, excluding model loading and index building.                                                                                                                                                                                                                                                |
+This project measures what each costs in GPU time, where inside the inference engine that time goes, and how many matches each finds.
 
-Agent costs are at steady state, that is, while all of a run's searches are live. A run's last few searches share the GPU with fewer others and would otherwise inflate the number.
+![The agent is about 10 times cheaper than the scan and finds fewer matches](docs/figures/headline.svg)
+
+## In short
+
+- **The agent is 10 to 12 times cheaper than the scan** (21 to 26 against 255 GPU-seconds per query) **but finds fewer matches** (52 to 61% against 72%).
+- **The agent's cost is almost all writing.** Output is 1.2% of its tokens but 86% of its GPU time, because the GPU produces output one token per step but reads input thousands of tokens at a time.
+- **The agent is only cheap when many searches share the GPU.** Run alone, it costs 135 GPU-seconds and the scan only 2.9 times more.
+- **The agent finds most matches and then drops them.** Its searches return 73 to 81% of the matches; its final answers keep 56 to 61%.
+
+## How it was measured
+
+```mermaid
+flowchart LR
+    Q["100 queries<br/>10,000 Wikipedia articles"] --> S["Scan<br/>JEV-9B judges every article"]
+    Q --> A["Agent<br/>Qwen3.5-9B with a shell,<br/>BM25 and vector search"]
+    S --> E
+    A --> E
+    A --> L["Agent's step log<br/>actions and tool output"]
+    subgraph E["vLLM on one H200 GPU"]
+        P["Plugin times every forward pass<br/>on the GPU with CUDA events"]
+    end
+    P --> R["Pass records<br/>which requests, how many tokens,<br/>how long on the GPU"]
+    R --> J["Join by request id<br/>label every token: reasoning,<br/>action, tool output, ..."]
+    L --> J
+    J --> D["Split shared passes<br/>equal share of the fixed cost<br/>plus each request's own cost"]
+    D --> T["GPU time per query,<br/>by activity"]
+```
+
+1. **Run both plans on the same engine and GPU.** vLLM 0.33.0 on one H200, the same 9B base model for both.
+2. **Time every forward pass on the GPU itself.** A plugin (`thinkfast/passes.py`) puts CUDA events between the parts of each pass. It records who was in the pass and how many tokens each request read or wrote. Recording slows the engine by 0.57%.
+3. **Label every token with what the agent was doing.** Input is labelled by its position in the prompt: instructions, tool output, the agent's own last reply, or recomputed conversation. Output is reasoning if unconstrained, an action if constrained to the JSON schema, and discarded if the reply could not be parsed.
+4. **Split shared passes fairly.** A pass serves about 11 requests at once. Each pays an equal share of the pass's fixed cost plus the cost it adds, following the rule of [StepSplit](https://arxiv.org/abs/2611.13802) (arXiv:2611.13802, not re-verified).
+5. **Check the records against independent sources.** All 172,629 passes of five check runs match vLLM's own per-pass log. Every request's token counts match what the client received, and the per-request totals match vLLM's request timers.
+
+| Item | Value |
+| --- | --- |
+| Task | Find every matching article. CRUMB film and book queries; 100 result queries with 8.3 listed matches each, 47 more to choose settings. |
+| Collection | 10,000 whole Wikipedia articles. |
+| Agent | Qwen3.5-9B with a shell alone, or with BM25, vector search or both. Reasoning on and off. 12 searches at a time, three repeats, replies of at most 8,192 tokens. |
+| Scan | One request per article, 32 at a time: `Does this article match the query "<query>"?`. JEV-9B (Qwen3.5-9B with a trained adapter), and Qwen3.5-9B as a zero-shot reference. An article is an answer when the probability of yes is at least 0.5. |
+| Cost | GPU-seconds per query at steady state (while all searches are live), excluding model loading and index building. |
 
 ## Results
 
-### Cost and recall
+### Why the agent's cost is almost all writing
 
-| System                       | GPU-s per query | Elapsed s per query | Recall | Articles answered per query |
-| ---------------------------- | --------------- | ------------------- | ------ | --------------------------- |
-| JEV-9B scan                  | 255.4           | 256                 | 0.721  | 37.5                        |
-| Qwen3.5-9B scan              | 202.9           | 203                 | 0.679  | 16.7                        |
-| Agent, reasoning on: shell   | 25.6            | 297                 | 0.525  | 8.6                         |
-| Agent, reasoning on: BM25    | 22.9            | 268                 | 0.571  | 8.3                         |
-| Agent, reasoning on: vector  | 23.1            | 274                 | 0.608  | 9.1                         |
-| Agent, reasoning on: both    | 21.1            | 246                 | 0.565  | 8.2                         |
-| Agent, reasoning off: shell  | 7.4             | 81                  | 0.410  | 10.8                        |
-| Agent, reasoning off: BM25   | 4.2             | 38                  | 0.492  | 17.2                        |
-| Agent, reasoning off: vector | 3.4             | 30                  | 0.530  | 17.3                        |
-| Agent, reasoning off: both   | 3.4             | 34                  | 0.513  | 17.2                        |
+![Output is about 1% of the agent's tokens but 86% of its GPU time](docs/figures/tokens-against-time.svg)
 
-- **With reasoning, the agent costs 10 to 12 times less GPU time than the JEV-9B scan and finds fewer matches** (recall 0.53 to 0.61 against 0.72).
-- **It is cheaper because it reads few articles, not because it is fast.** Judging one given article costs the agent's model 37.5 ms without reasoning and 233.4 ms with it, against 25.5 ms for JEV-9B.
-- **The agent loses matches it has seen.** Its index searches return 0.73 to 0.83 of the listed matches; its final answers hold 0.49 to 0.61.
-- **An index adds recall at no extra cost.** With reasoning, mean recall is 0.04 to 0.08 higher with an index than with the shell alone.
-- **The scan answers far more articles:** 37.5 per query for 8.3 listed matches. With a cut-off that keeps 95% of the practice queries' matches instead of 0.5, JEV-9B reaches 0.93 recall with 290 answers per query.
-- **JEV-9B's scan is 26% slower than the Qwen3.5-9B scan** on almost the same number of tokens. JEV-9B is the same model with an adapter that the server applies on every pass. The scan was not rerun with the adapter merged into the weights, so the adapter as the cause is inferred.
+- **Writing is limited by memory.** Every pass must read the model's 15.9 GB of weights, about 5 ms, however few tokens it produces. With about 11 searches sharing a pass, each output token costs 0.95 ms.
+- **Reading is limited by arithmetic.** Thousands of input tokens share one pass, so each costs about 0.034 ms. Cached input needs no pass at all.
+- **So one output token costs as much as 28 input tokens.** Counting tokens ranks the agent's costs in the wrong order.
 
 ### Where the agent's GPU time goes
 
-| Reasoning | Tokens: cached / new input / output | GPU time: input / reasoning / tool calls / discarded replies |
-| --------- | ----------------------------------- | ------------------------------------------------------------ |
-| on        | 93.4% / 5.4% / 1.2%                 | 14.0% / 69.9% / 13.0% / 2.9%                                 |
-| off       | 88.0% / 10.5% / 1.5%                | 20.6% / 0% / 35.7% / 43.2%                                   |
+![Most of the agent's GPU time goes to writing, not to reading](docs/figures/gpu-by-activity.svg)
 
-- **Output is 1.2% of the tokens and 86% of the GPU time.** Cached input needs no forward pass, so counting tokens says little about cost.
-- **Without reasoning, 34 to 48% of the GPU time is thrown away.** It goes to the 1.2% of replies that run to the 8,192-token limit and are not carried out. The share varies from 11% to 76% between repeats.
-- **Two smaller costs follow simple rules.** The cache keeps whole blocks of 576 tokens, so each step recomputes half a block on average (2 to 3% of the GPU time). vLLM runs one extra pass after the last token of every reply (0.2%).
-- **Sub-agents** do 5 to 28% of the work with reasoning, depending on the setup.
+- **With reasoning, reasoning alone is 70% of the GPU time.** Choosing a better index changes the cost by at most 4.5 GPU-seconds; reasoning adds 15 to 17.
+- **Without reasoning, 43% of the GPU time is thrown away.** It goes to the 1.2% of replies that run to the 8,192-token limit and cannot be parsed. One such reply costs more than a whole average search, so this share swings from 11% to 76% between repeats.
+- **Smaller costs follow simple rules.** The cache reuses whole blocks of 576 tokens, so each step recomputes about half a block (2 to 3% of GPU time). vLLM runs one extra pass after every reply (0.2%).
 
-### What a forward pass costs
+### Where the time goes inside the inference engine
 
-- **Generating is bound by memory.** A pass that only generates tokens for n requests takes about 5.0 ms + n × (0.07 ms + 9.6 ns × context tokens). The fixed 5.0 ms is 1.4 to 1.6 times the 3.31 ms needed to read the weights once; the context cost is 1.3 to 1.5 times the time to read one token's keys and values.
-- **Reading input is bound by computation.** In a full scan pass an input token costs 24 to 30 microseconds, 1.7 to 2.2 times the H200's arithmetic limit.
-- **So an output token costs about 28 input tokens at this load:** 0.95 ms against about 0.03 ms. Of the 0.95 ms, 0.46 ms is the pass's fixed cost shared among 11 requests and 0.42 ms is the request's own context. The ratio falls with larger batches and shorter contexts.
-- **Checks.** The formula predicts a pass's duration within 1.4 to 2.9%, and within 1.7 to 4.1% with another repeat's constants. It reproduces the cost of a search (23.1 against 23.2 GPU-s). At other concurrency it predicts the BM25 agent's cost per output token within 2% at 32 at a time and 5.4% too low at 1.
+![Where the agent's GPU time goes inside the inference engine](docs/figures/engine.svg)
 
-### Where the agent's elapsed time goes
+- **86% of the agent's GPU time is in passes that only write output.** In these passes about 11 searches each produce one token.
+- **Inside such a pass, 91% is the model's layers.** Scoring all 248,320 vocabulary words takes 6%, mostly reading the 2 GB output matrix. The structured-output mask costs 0.1%.
+- **The layers' time is split almost evenly between two memory reads:**
+  - **Fixed cost per pass (48%):** reading the weights, about 5 ms per pass shared by every request in it.
+  - **Context (44%):** each request reading its conversation's cached keys and values, 10 ns per token of context.
 
-With reasoning, a search takes 246 to 297 s at 12 at a time. Output tokens take 82% of it, since each waits for one pass (10.6 ms). Waiting behind other searches' input takes 8.8% and tools 5.9%.
+  This split comes from a three-constant model fitted to 4.1 million passes, not from timing the kernels. It predicts a pass's duration within 1.4 to 2.9%.
+- **The CPU is never the bottleneck for the agent.** The engine loop spends 2.8 ms per pass while the GPU spends 8.5 ms, and the GPU sits idle 0.1 to 0.2% of the time.
+- **The forward pass is timed as one piece.** Splitting it by layer type (attention, linear attention, feed-forward) would need a kernel profile, which was not run.
 
-### Same number of requests at a time
+### How batching changes the comparison
 
-Batching changes both costs, so both systems were also run at equal concurrency (JEV-9B scan; BM25 agent with reasoning).
+![Run alone, the agent loses most of its advantage](docs/figures/batching.svg)
 
-| Requests at a time | Scan, GPU-s per query | Agent, GPU-s per query | Scan ÷ agent | Scan, elapsed s | Agent, elapsed s |
-| ------------------ | --------------------- | ---------------------- | ------------- | --------------- | ---------------- |
-| 1                  | 392.8                 | 135.0                  | 2.9           | 442             | 155              |
-| 12                 | 266.9                 | 22.9                   | 12            | 268             | 268              |
-| 32                 | 255.4                 | 16.9                   | 15            | 256             | 448              |
+- **The agent needs company to be cheap.** Alone, every output token pays a pass's whole fixed cost (5.8 ms instead of 0.9 ms). The agent costs 8 times more at 1 at a time than at 32.
+- **The scan barely cares.** Its passes are already full of input at 12 at a time. Alone, it costs 54% more, because small passes are held up by the CPU issuing work rather than by the GPU.
+- **So the two plans can only be compared at a stated concurrency.** The break-even collection size is about 660 to 3,400 articles depending on concurrency, assuming the agent's cost does not grow with the collection.
 
-- **The agent depends on batching far more than the scan.** Alone, every output token pays its pass's whole fixed cost: 5.80 ms against 0.905 ms at 12. The agent costs about 8 times more at 1 than at 32; the scan costs 54% more.
-- **The agent at 1 is one run with a wide spread.** 135.0 GPU-s is the mean of 100 searches, with a 95% interval of 110 to 165, so the ratio is 2.4 to 3.6.
-- **The scan gains little beyond 12 at a time.** A pass then already holds 3,332 tokens, and it can never hold more than 8,192, about nine articles.
-- **Without batching the scan is held back by the CPU.** A pass of up to 256 tokens takes 17.6 ms and one of 513 to 2,048 tokens about 50 ms, however little it holds, and 91% of the passes hold at most 2,048 tokens. The engine's own timer shows the CPU needs that long to issue the pass. vLLM replays a recorded CUDA graph only for passes of up to 512 tokens, which fits the jump at 513; this cause is read from its source and was not tested by changing the limit.
-- **Elapsed time goes the other way for the agent:** a search is fastest alone.
+### Where the agent loses recall
 
-### Break-even collection size
+![The agent's searches find the matches; its answers drop many of them](docs/figures/recall-lost.svg)
 
-The scan's cost grows with the collection; the agent's is assumed not to. The two cost the same at (agent GPU-s) ÷ (scan GPU-s per article): 830 to 1,000 articles for the main runs, and 3,400, 860 and 660 articles at 1, 12 and 32 requests at a time. Below that size the scan is cheaper. Only one collection size was measured.
+- **The agent's searches already return as many matches as the scan finds,** but 12 to 24 percentage points are lost when the agent decides which retrieved articles are matches.
+- **That judging step is the job a decision model does.** Running JEV-9B over the 71 to 132 articles the agent retrieves would cost 1.8 to 3.4 GPU-seconds; this combination was not run.
 
-The numbers are in [docs/analysis/2026-11-28-breakdown-tables.md](docs/analysis/2026-11-28-breakdown-tables.md).
+### The cost model in one line each
 
-## How this fits earlier work
+- **Scan:** articles × tokens per article × 30.5 µs per input token. This gives 255 GPU-seconds, as measured.
+- **Agent:** input tokens × 0.035 ms, plus output tokens × (5.0 ms ÷ requests per pass + 0.07 ms + 10 ns × context length). This gives 23.1 against the measured 23.2 GPU-seconds per search.
 
-- **Two regimes.** [Splitwise](https://arxiv.org/abs/2311.18677) (ISCA 2024) describes the prompt phase as compute-intensive and token generation as memory-bound. This study measures both per pass.
-- **Generation above the memory floor.** A [2026 preprint](https://arxiv.org/abs/2605.30571) finds that generation for one request on an H100 reaches 27% of its memory floor and points to CPU-side launch cost. Here a one-request pass takes 5.5 ms before any context cost, about 60% of the floor; vLLM replays a CUDA graph for these passes.
-- **Tokens against cost.** A [study of coding agents](https://arxiv.org/abs/2604.22750) finds that input tokens, not output tokens, drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite, because cached input needs no pass.
-- **Reasoning.** [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (TPCTC 2026) reports that inference spend is often dominated by internal thinking. Here reasoning is 70% of the GPU time.
-- **Seen but not reported.** [Harness-1](https://arxiv.org/abs/2606.02373) (preprint) scores the evidence a search agent finds separately from the evidence it selects for its final output. The same gap appears here.
-- **Adapter cost does not match.** A [2026 preprint](https://arxiv.org/abs/2609.04526) reports that serving an adapter unmerged costs 5.6% on input, in one run of a different setup. The 26% here is much larger and is not explained.
+All numbers are in [docs/analysis/2026-11-28-breakdown-tables.md](docs/analysis/2026-11-28-breakdown-tables.md).
 
 ## Limits
 
-- One model family, one GPU, one engine version, one collection size.
+- One model family, one GPU, one engine version and one collection size.
 - The equal-concurrency runs are one run each, with one agent setup; the scans among them use 5 queries.
-- Two causes are inferred, not tested: the CUDA graph limit behind the scan's small-pass cost, and the adapter behind JEV-9B's 26%.
-- The break-even sizes assume the agent's cost does not grow with the collection.
+- Two causes are inferred, not tested. vLLM's CUDA-graph size limit is taken to explain the cost of the scan's small passes. JEV-9B's unmerged adapter is taken to explain why it is 26% slower than the base model.
+- Recall is measured against CRUMB's lists, which are incomplete, so precision is not reported.
+- The engine is timed per part of a forward pass, not per kernel or layer.
+
+## How this fits earlier work
+
+- [Splitwise](https://arxiv.org/abs/2311.18677) (ISCA 2024) found that prompt processing is compute-bound and token generation memory-bound. This study measures both per pass, for agents.
+- A [study of coding agents](https://arxiv.org/abs/2604.22750) finds that input tokens drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite.
+- [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
+- [Harness-1](https://arxiv.org/abs/2606.02373) scores the evidence a search agent finds separately from what it reports. The same gap appears here.
 
 ## Setup
 
 ```bash
-pixi install          # laptop: analysis and unit tests
+pixi install          # laptop: analysis, figures and unit tests
 pixi install -e gpu   # Linux with CUDA: vLLM and the runs
 pixi run test
 ```
@@ -123,27 +138,28 @@ python -m thinkfast.run classify --name <run> --split eval --queries 5 --concurr
 
 Each run writes its settings, per-step records and pass records to `results/`.
 
-| Job on one H200                                              | Wall-clock time |
-| ------------------------------------------------------------ | --------------- |
-| Two agent setups, reasoning off and on, 100 queries          | 1.8 to 2.4 h    |
-| JEV-9B scan, 100 queries                                     | 7.2 h           |
-| Qwen3.5-9B scan, 100 queries                                 | 5.7 h           |
-| One-article check, 5 queries, 300 articles                   | 11 min          |
-| BM25 agent at 1 at a time, reasoning off and on, 100 queries | 5.0 h           |
+| Job on one H200 | Wall-clock time |
+| --- | --- |
+| Two agent setups, reasoning off and on, 100 queries | 1.8 to 2.4 h |
+| JEV-9B scan, 100 queries | 7.2 h |
+| Qwen3.5-9B scan, 100 queries | 5.7 h |
+| One-article check, 5 queries, 300 articles | 11 min |
+| BM25 agent at 1 at a time, reasoning off and on, 100 queries | 5.0 h |
 
 ## Analysis
 
 ```bash
 pixi run python -m thinkfast.breakdown --agents rec_r1 rec_r2 rec_r3 \
     --scans rec_jev rec_qwen --classify rec --cutoff-from practice2 \
-    --levels match_c1_jev match_c12_jev match_c1:search_bm25 match_c32:search_bm25   # the tables
-pixi run python -m thinkfast.check_passes 2026 rec_r1:search_bm25      # pass records against vLLM's own counts
+    --levels match_c1_jev match_c12_jev match_c1:search_bm25 match_c32:search_bm25 \
+    > docs/analysis/2026-11-28-breakdown-tables.md                          # the tables, about 3 minutes
+pixi run python -m thinkfast.figures docs/analysis/2026-11-28-breakdown-tables.md docs/figures   # the figures
+pixi run python -m thinkfast.check_passes 2026 rec_r1:search_bm25          # pass records against vLLM's own counts
 pixi run python -m thinkfast.overhead 2026 classify ovh1_1on,ovh1_3on ovh1_2off,ovh1_4off
 ```
 
 ## Documents
 
 - [Research plan](docs/design/2026-11-20-research-plan.md): the design and every decision, with its reason.
-- [Breakdown tables](docs/analysis/2026-11-28-breakdown-tables.md): the current results.
+- [Breakdown tables](docs/analysis/2026-11-28-breakdown-tables.md): every number above.
 - `paper/main.tex`: the write-up, with the cost model.
-- [Earlier report](docs/analysis/2026-11-26-analysis-report.md) and [cost model](docs/analysis/2026-11-26-cost-model.md): the runs of 2026-11-25, made before passes were recorded. Their scan recall uses a different cut-off (0.95 recall on the practice queries), so it does not match the table above. The code that produced them was removed; `results/rec.code-081cd0f2161b.tgz` holds it.
