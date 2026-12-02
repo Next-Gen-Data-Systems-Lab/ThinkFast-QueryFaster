@@ -41,13 +41,13 @@ flowchart LR
 4. **Split shared passes fairly.** A pass serves about 11 requests at once. Each pays an equal share of the pass's fixed cost plus the cost it adds, following the rule of [StepSplit](https://arxiv.org/abs/2611.13802) (arXiv:2611.13802, not re-verified).
 5. **Check the records against independent sources.** All 172,629 passes of five check runs match vLLM's own per-pass log. Every request's token counts match what the client received, and the per-request totals match vLLM's request timers.
 
-| Item | Value |
-| --- | --- |
-| Task | Find every matching article. CRUMB film and book queries; 100 result queries with 8.3 listed matches each, 47 more to choose settings. |
-| Collection | 10,000 whole Wikipedia articles. |
-| Agent | Qwen3.5-9B with a shell alone, or with BM25, vector search or both. Reasoning on and off. 12 searches at a time, three repeats, replies of at most 8,192 tokens. |
-| Scan | One request per article, 32 at a time: `Does this article match the query "<query>"?`. JEV-9B (Qwen3.5-9B with a trained adapter), and Qwen3.5-9B as a zero-shot reference. An article is an answer when the probability of yes is at least 0.5. |
-| Cost | GPU-seconds per query at steady state (while all searches are live), excluding model loading and index building. |
+| Item       | Value                                                                                                                                                                                                                                              |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task       | Find every matching article. CRUMB film and book queries; 100 result queries with 8.3 listed matches each, 47 more to choose settings.                                                                                                             |
+| Collection | 10,000 whole Wikipedia articles.                                                                                                                                                                                                                   |
+| Agent      | Qwen3.5-9B with a shell alone, or with BM25, vector search or both. Reasoning on and off. 12 searches at a time, three repeats, replies of at most 8,192 tokens.                                                                                   |
+| Scan       | One request per article, 32 at a time: `Does this article match the query "<query>"?`. JEV-9B (Qwen3.5-9B with a trained adapter), and Qwen3.5-9B as a zero-shot reference. An article is an answer when the probability of yes is at least 0.5. |
+| Cost       | GPU-seconds per query at steady state (while all searches are live), excluding model loading and index building.                                                                                                                                   |
 
 ## Results
 
@@ -74,6 +74,7 @@ flowchart LR
 - **86% of the agent's GPU time is in passes that only write output.** In these passes about 11 searches each produce one token.
 - **Inside such a pass, 91% is the model's layers.** Scoring all 248,320 vocabulary words takes 6%, mostly reading the 2 GB output matrix. The structured-output mask costs 0.1%.
 - **The layers' time is split almost evenly between two memory reads:**
+
   - **Fixed cost per pass (48%):** reading the weights, about 5 ms per pass shared by every request in it.
   - **Context (44%):** each request reading its conversation's cached keys and values, 10 ns per token of context.
 
@@ -96,7 +97,7 @@ flowchart LR
 - **The agent's searches already return as many matches as the scan finds,** but 12 to 24 percentage points are lost when the agent decides which retrieved articles are matches.
 - **That judging step is the job a decision model does.** Running JEV-9B over the 71 to 132 articles the agent retrieves would cost 1.8 to 3.4 GPU-seconds; this combination was not run.
 
-### The cost model in one line each
+### The cost model 
 
 - **Scan:** articles × tokens per article × 30.5 µs per input token. This gives 255 GPU-seconds, as measured.
 - **Agent:** input tokens × 0.035 ms, plus output tokens × (5.0 ms ÷ requests per pass + 0.07 ms + 10 ns × context length). This gives 23.1 against the measured 23.2 GPU-seconds per search.
@@ -117,10 +118,3 @@ All numbers are in [docs/analysis/2026-11-28-breakdown-tables.md](docs/analysis/
 - A [study of coding agents](https://arxiv.org/abs/2604.22750) finds that input tokens drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite.
 - [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
 - [Harness-1](https://arxiv.org/abs/2606.02373) scores the evidence a search agent finds separately from what it reports. The same gap appears here.
-
-## What is in this repository
-
-- [Breakdown tables](docs/analysis/2026-11-28-breakdown-tables.md): every number above.
-- [Results](results/README.md): what each run captured: settings, per-query summaries and the agent's answers.
-- [Research plan](docs/design/2026-11-20-research-plan.md): the design and every decision, with its reason.
-- `thinkfast/`: the code that ran the experiments and computed the tables.
