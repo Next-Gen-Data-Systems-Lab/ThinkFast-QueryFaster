@@ -1,0 +1,24 @@
+# Only the runs behind the README's results are tracked; everything else stays local.
+*
+!.gitignore
+!README.md
+
+!rec_*
+!rec.code-*.tgz
+!match_*
+!match.code-*.tgz
+!ovh1_*
+!ovh1.code-*.tgz
+!practice2_jev.*
+!practice2_qwen.*
+!practice2.code-*.tgz
+
+# Raw per-pass, per-step and per-article records: too large for git.
+*.passes.jsonl*
+*.steps.jsonl
+rec_jev.jsonl
+rec_qwen.jsonl
+practice2_jev.jsonl
+practice2_qwen.jsonl
+match_c1_jev.jsonl
+match_c12_jev.jsonl

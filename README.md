@@ -118,48 +118,9 @@ All numbers are in [docs/analysis/2026-11-28-breakdown-tables.md](docs/analysis/
 - [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
 - [Harness-1](https://arxiv.org/abs/2606.02373) scores the evidence a search agent finds separately from what it reports. The same gap appears here.
 
-## Setup
+## What is in this repository
 
-```bash
-pixi install          # laptop: analysis, figures and unit tests
-pixi install -e gpu   # Linux with CUDA: vLLM and the runs
-pixi run test
-```
-
-## Running
-
-`jobs/run_job.sh` starts the servers, runs the unit tests and then the stages; `jobs/gpu_job.sub` submits it to HTCondor. Each stage is one of:
-
-```bash
-python -m thinkfast.run search   --name <run> --split eval --queries 100 --concurrency 12 [--thinking] [--indexes bm25 vector]
-python -m thinkfast.run decide   --name <run> --split eval --queries 100 --concurrency 32 --model jev|qwen
-python -m thinkfast.run classify --name <run> --split eval --queries 5 --concurrency 32 --docs data/collection/check_docs.txt [--thinking]
-```
-
-Each run writes its settings, per-step records and pass records to `results/`.
-
-| Job on one H200 | Wall-clock time |
-| --- | --- |
-| Two agent setups, reasoning off and on, 100 queries | 1.8 to 2.4 h |
-| JEV-9B scan, 100 queries | 7.2 h |
-| Qwen3.5-9B scan, 100 queries | 5.7 h |
-| One-article check, 5 queries, 300 articles | 11 min |
-| BM25 agent at 1 at a time, reasoning off and on, 100 queries | 5.0 h |
-
-## Analysis
-
-```bash
-pixi run python -m thinkfast.breakdown --agents rec_r1 rec_r2 rec_r3 \
-    --scans rec_jev rec_qwen --classify rec --cutoff-from practice2 \
-    --levels match_c1_jev match_c12_jev match_c1:search_bm25 match_c32:search_bm25 \
-    > docs/analysis/2026-11-28-breakdown-tables.md                          # the tables, about 3 minutes
-pixi run python -m thinkfast.figures docs/analysis/2026-11-28-breakdown-tables.md docs/figures   # the figures
-pixi run python -m thinkfast.check_passes 2026 rec_r1:search_bm25          # pass records against vLLM's own counts
-pixi run python -m thinkfast.overhead 2026 classify ovh1_1on,ovh1_3on ovh1_2off,ovh1_4off
-```
-
-## Documents
-
-- [Research plan](docs/design/2026-11-20-research-plan.md): the design and every decision, with its reason.
 - [Breakdown tables](docs/analysis/2026-11-28-breakdown-tables.md): every number above.
-- `paper/main.tex`: the write-up, with the cost model.
+- [Results](results/README.md): what each run captured: settings, per-query summaries and the agent's answers.
+- [Research plan](docs/design/2026-11-20-research-plan.md): the design and every decision, with its reason.
+- `thinkfast/`: the code that ran the experiments and computed the tables.
