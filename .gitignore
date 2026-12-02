@@ -6,7 +6,5 @@ articles/
 work/
 index/
 logs/
-paper/project_context.md
-paper/
-jobs/
-results/
+.env
+.DS_Store
