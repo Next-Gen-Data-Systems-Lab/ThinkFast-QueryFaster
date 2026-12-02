@@ -113,10 +113,10 @@ All numbers are in [docs/analysis/2026-11-28-breakdown-tables.md](docs/analysis/
 
 ## How this fits earlier work
 
-- [Splitwise](https://arxiv.org/abs/2311.18677) (ISCA 2024) found that prompt computation is compute-intensive and token generation memory-intensive. This study measures both per pass, for agents.
-- A [study of coding agents](https://arxiv.org/abs/2604.22750) on SWE-bench Verified finds that input tokens drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite.
-- [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (accepted at TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
-- [Harness-1](https://arxiv.org/abs/2606.02373) trains a search agent whose harness keeps the candidates it finds apart from the set it curates, and reports the curated set's recall. Here the two are compared: the agent's searches return more matches than it records.
+- [Splitwise](https://arxiv.org/abs/2311.18677) (ISCA 2024) found that prompt processing is compute-bound and token generation memory-bound. This study measures both per pass, for agents.
+- A [study of coding agents](https://arxiv.org/abs/2604.22750) finds that input tokens drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite.
+- [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
+- [Harness-1](https://arxiv.org/abs/2606.02373) scores the evidence a search agent finds separately from what it reports. The same gap appears here.
 
 ## Setup
 
