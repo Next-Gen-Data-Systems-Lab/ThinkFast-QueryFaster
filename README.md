@@ -94,10 +94,23 @@ built for yes/no decisions, because an agent cannot tell what it missed.
   serving engine (vLLM 0.6.3) wrote garbage once a conversation passed 8,192
   tokens. The findings, table, report and deck use the reruns. The plain 7B, 32B
   and keyword agents never reached 8,192 tokens and stand as they were.
-- **Failed, to retry:** Kev scanning all of arXiv at 1M hit the 24-hour limit
-  after running out of memory; it needs more memory or splitting.
-- **To do:** rehearse the talk; compile the report on Overleaf.
-- **Not planned before Dec 7:** query rewriting, hosted Jev, corpora that change
+- **Done (Nov 28): where does an agent's time go?** On CRUMB (film and
+  book queries with AND, OR and NOT over 10,000 Wikipedia articles), an agent
+  decides every article, either reading it through shell commands or with it in
+  the prompt, and with or without thinking. We count its tokens and seconds, fit a
+  cost formula, and compare it with Qwen3.5, Kev and JEV as decision models.
+  Every agent finds about half the matches (recall 0.49 to 0.56) against Kev's
+  0.80. The agents take 250 to 840 s per query against 30 s for Kev with
+  articles packed together. Most of the agent's time (70 to 90%) goes to
+  reading prompts, and a formula built from engine measurements alone predicts
+  it within 8 to 11%. Even the best-case agent costs 1.2x the Qwen scan per
+  article. The thinking agent's time includes a repeated read that a better
+  harness would avoid (about a third of its time).
+- **Not retried:** Kev scanning all of arXiv at 1M hit the 24-hour limit after
+  running out of memory. The report's scale table uses the top-20K replay instead.
+- **To do:** the CRUMB section and the final talk (Dec 8, 12 minutes plus
+  questions); compile the report on Overleaf.
+- **Not planned before Dec 9:** query rewriting, hosted Jev, corpora that change
   over time.
 
 ## Code
@@ -147,5 +160,7 @@ condor_submit DATASET=20newsgroups ARMS=agent BATCHES=32 TAG=myrun GPU='H200$' L
 
 20 Newsgroups and NFCorpus download on first use. SYNERGY is built locally with
 `python -m src.synergy_build` (needs network and a free `OPENALEX_API_KEY` in
-`.env`); arXiv builds itself on first use into `data/arxiv/`. 20 Newsgroups is
+`.env`); arXiv builds itself on first use into `data/arxiv/`. CRUMB is built
+locally with `pip install tokenizers` and `python -m src.crumb_build` (about 2
+minutes, downloads 1.9 GB) into `data/crumb/`. 20 Newsgroups is
 loaded without headers, which would give the topic away.

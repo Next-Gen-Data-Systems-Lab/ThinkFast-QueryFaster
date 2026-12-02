@@ -178,7 +178,8 @@ def main(argv=None):
     if not args.max_model_len:
         # Noisy text can run close to one token per character.
         # SYNERGY prompts also carry eligibility criteria of up to 2,754 characters.
-        long_query = any(n.startswith("synergy") for n in D.expand(args.dataset))
+        # CRUMB articles run to 7,500 tokens whatever --max-chars says.
+        long_query = any(n.startswith(("synergy", "crumb")) for n in D.expand(args.dataset))
         args.max_model_len = (8192 if args.max_chars > 2000 or long_query
                               else 4096 if "agent" in arms else 2048)
         # Prompts that list many documents need more room: about 2,000 tokens of

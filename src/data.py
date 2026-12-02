@@ -473,6 +473,49 @@ def load_arxiv(max_chars: int = 2000) -> Corpus:
                   meta={"max_chars": max_chars, "revision": ARXIV_REVISION})
 
 
+# --------------------------------------------------------------------------
+# CRUMB set-operation queries over Wikipedia articles (built by src.crumb_build)
+# --------------------------------------------------------------------------
+
+def crumb_dir() -> "Path":
+    import os
+    from pathlib import Path
+    return Path(os.environ.get("CRUMB_DIR",
+                               Path(__file__).resolve().parent.parent / "data" / "crumb"))
+
+
+def load_crumb(max_chars: int = 2000, roles: tuple = ("results", "settings")) -> Corpus:
+    """One fixed 10,000-article collection; film and book queries with AND, OR, NOT.
+
+    `max_chars` is ignored: src.crumb_build already cut every article to its
+    first 7,500 Qwen3.5 tokens, and every system must read the same text, whatever
+    its job script passes. Query roles: results (20), settings (10), spare (117).
+    """
+    import gzip
+    import json
+
+    root = crumb_dir()
+    with gzip.open(root / "docs.jsonl.gz", "rt") as fh:
+        docs = [Doc(r["id"], r["text"]) for r in map(json.loads, fh)]
+    # The build sorts articles by id; no arm may see matching articles grouped.
+    random.Random(0).shuffle(docs)
+    rows = json.loads((root / "queries.json").read_text())
+    queries = [Query(f"crb_{q['id']}", q["text"], frozenset(q["gold"]))
+               for q in rows if q["role"] in roles]
+    meta = json.loads((root / "meta.json").read_text())
+    return Corpus(name="crumb" if roles == ("results", "settings") else f"crumb_{'_'.join(roles)}",
+                  docs=docs, queries=queries,
+                  meta={"cap_tokens": meta["cap_tokens"], "text_sha256": meta["text_sha256"],
+                        "roles": list(roles)})
+
+
+def crumb_roles() -> dict[str, str]:
+    """Query id -> role (results, settings or spare)."""
+    import json
+    rows = json.loads((crumb_dir() / "queries.json").read_text())
+    return {f"crb_{q['id']}": q["role"] for q in rows}
+
+
 def _synergy_loader(review: str, query: str):
     def loader(max_chars: int = 2000) -> Corpus:
         return load_synergy(review, max_chars=max_chars, query=query)
@@ -485,6 +528,8 @@ LOADERS = {
     "nfcorpus": load_nfcorpus,
     "synthetic": load_synthetic,
     "arxiv": load_arxiv,
+    "crumb": load_crumb,
+    "crumb_all": lambda max_chars=2000: load_crumb(roles=("results", "settings", "spare")),
 }
 for _key in SYNERGY_KEYS:
     LOADERS[f"synergy_{_key}"] = _synergy_loader(_key, "criteria")

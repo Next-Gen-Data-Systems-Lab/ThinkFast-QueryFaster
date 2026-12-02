@@ -3,7 +3,8 @@
 CS 839 project: for a query that asks for *all* matching documents, when is it
 better to classify every document in parallel than to let an LLM agent search?
 
-- **Dates:** midterm presentation (8 minutes) on Nov 10, 2026. Final report
+- **Dates:** midterm presentation (8 minutes) on Nov 10, 2026. Final
+  presentation Dec 8, 2026: 12 minutes plus 3 minutes of questions. Final report
   due Dec 9, 2026.
 - **Source of truth:** the plan (`Plan - Open-Source Jev Alternative vs. Agentic
   Search.md`) over the older proposal. Update rate is future work.
@@ -46,6 +47,30 @@ Keep this file and `README.md` updated with progress as work happens.
   t = 0.5. The list-wise scan ("no tools") is no faster than pointwise and loses
   precision. `agents_compare` and `synergy_compare` now report the held-out
   threshold at equal time.
+
+- CRUMB agent-cost study (decided Nov 28; Ayesha's plan on the `aysha` branch,
+  `docs/design/2026-11-20-research-plan.md`, cut down): where an agent's GPU time
+  goes when it decides every article, against decision models. One 10,000-article
+  collection (`python -m src.crumb_build`: the 1,120 articles matching 147 queries
+  plus random ones, cut at 7,500 Qwen3.5 tokens, under Kev's trained 7,552).
+  20 results and 10 settings queries; thinking on for 5. Qwen3.5-9B on vLLM 0.32
+  (the plan said 0.33; 0.32 is the image that works), 256 sequences at once.
+  Systems: Qwen3.5 scan, agent with the article inline, agent with bash, agent
+  with bash and thinking, Kev, JEV. `src.crumb_compare` checks the time formula
+  (coefficients from calibration runs, not fitted on the agent) against measured
+  time; the plan's bar is a median error of 25% or less. Runs must end by about
+  Dec 5 to leave time for the talk. The current report stays the body; this
+  becomes one section. All runs done Nov 28 (jobs 12683703-04, 12685881-83;
+  `results/crumb_compare.json`): the formula passes for every agent (7.5-11%).
+  Prompt-cache hits are near zero: a reusable prefix shorter than one 528-token
+  block (hybrid "align" mode) can't hit, and the thinking agent's second call
+  (the JSON answer after `</think>`) re-reads its whole prompt because lockstep
+  rounds over 10,000 conversations evict the cache. That repeat read is about
+  274 of its 836 s per query, of which whole 528-token blocks (about half) can be
+  saved. Rerun as TAG `crumbthink2` with `--think-group 512` (now the default):
+  each group of 512 conversations makes its reasoning call and then its answer
+  call. `crumb_compare` reports it as `agent_tool_think_crumbthink2`, plus each
+  agent's `cached_share`.
 
 ## Running on CHTC
 
@@ -151,6 +176,15 @@ MEMORY DISK`. `AVOID` is a regular expression on machine names to keep a job off
   repo code runs. Compare with `python -m src.kev_compare --model jev`.
 - `src/kev_scan.py` runs only in Kev's environment through `chtc/run_kev_scan.sh`, pinned
   to a commit whose code was read. Kev's code has not been run on this Mac.
+- CRUMB job: `condor_submit TAG=... MODES=calib,scan,tool,inline,tool_think chtc/crumb_agent.sub`
+  (also `MAX_QUERIES THINK_QUERIES MAX_DOCS MAX_NUM_SEQS LENGTH`). It needs CUDA 13, so
+  only gpu5000/gpu5001 run it. It transfers `data/crumb` (to `./crumb`, hence
+  `CRUMB_DIR`). Each job runs its own calibration, so the formula's coefficients
+  match that job's GPU. Conversations of one query run in lockstep rounds, so the
+  engine idles while commands run; that time is counted. The agent's bash commands
+  run in the job's sandbox with a 10 s timeout. The `crumb` loader ignores
+  `max_chars`, since articles are already cut and every system must read the same
+  text; Kev and JEV jobs read it through `DATASET=crumb SIZES=10000`.
 - `SearchAgent._steps` is a generator, so `find` and `run_many` share one loop.
   A batched row's `wall_s` is latency; cost is `batch_wall_s` over calls.
 - The local test command is under "Test offline" in the README. There is no system

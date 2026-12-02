@@ -56,6 +56,8 @@ All runs are on one H200 unless the file's `gpu` field says otherwise.
 
 | Files | What they will hold |
 |---|---|
+| `crumb_{crumbq35,crumbtool,crumbthink}.*` | CRUMB agent-cost study (`src.crumb_agent`, `chtc/crumb_agent.sub`): Qwen3.5-9B as the scan and as an agent deciding each of 10,000 articles, with the article in its prompt (`agent_inline`), through bash (`agent_tool`) and with thinking on (`agent_tool_think`, 5 queries). `.jsonl` one row per (system, query); `.rounds.jsonl` tokens and seconds per engine call; `.convs.jsonl.gz` one row per conversation; `.calib.jsonl` the timing runs behind the formula; `.scores.jsonl` the scan's P(yes). Read by `python -m src.crumb_compare`. Jobs: crumbq35 12685881 (scan, inline), crumbtool 12685882, crumbthink 12685883 (all done Nov 28). |
+| `crumb_kev9b_{separate,packed}`, `crumb_jev9b_separate` | Kev-9B (job 12683703) and JEV-9B (job 12683704) scanning the same 10,000 CRUMB articles, 30 queries. |
 | `arxiv_kev9b1m_packed` | Kev scanning all of arXiv 1M. Its full scores file is about 1 GB, over GitHub's 100 MB limit, so it is not committed; a compact copy will be. |
 
 Agent and list-wise files from before Nov 8 (`agentdry`, `agentfull`, `agentk`,
@@ -80,6 +82,7 @@ and in `results_old_nov8/` on the access point.
 | `listwise_compare.json` | `python -m src.listwise_compare` (list-wise against pointwise scan, and both against the agents) |
 | `scale_compare.json` | `python -m src.scale_compare` (arXiv) |
 | `index_costs.json` | `python -m src.index_costs` (HNSW against exact search) |
+| `crumb_compare.json` | `python -m src.crumb_compare` (CRUMB: totals, formula coefficients and check, time breakdown, best case, speed ratios) |
 
 `python -m src.summarize_runs results` prints the numbers in the deck and the
 report's first tables.
