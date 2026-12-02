@@ -38,7 +38,7 @@ flowchart LR
 1. **Run both plans on the same engine and GPU.** vLLM 0.33.0 on one H200, the same 9B base model for both.
 2. **Time every forward pass on the GPU itself.** A plugin (`thinkfast/passes.py`) puts CUDA events between the parts of each pass. It records who was in the pass and how many tokens each request read or wrote. Recording slows the engine by 0.57%.
 3. **Label every token with what the agent was doing.** Input is labelled by its position in the prompt: instructions, tool output, the agent's own last reply, or recomputed conversation. Output is reasoning if unconstrained, an action if constrained to the JSON schema, and discarded if the reply could not be parsed.
-4. **Split shared passes fairly.** A pass serves about 11 requests at once. Each pays an equal share of the pass's fixed cost plus the cost it adds, following the rule of [StepSplit](https://arxiv.org/abs/2611.13802) (arXiv:2611.13802, not re-verified).
+4. **Split shared passes fairly.** A pass serves about 11 requests at once. Each pays an equal share of the pass's fixed cost plus the cost it adds, following the rule [StepSplit](https://arxiv.org/abs/2611.13802) uses to split a pass's energy between its requests, applied here to GPU time.
 5. **Check the records against independent sources.** All 172,629 passes of five check runs match vLLM's own per-pass log. Every request's token counts match what the client received, and the per-request totals match vLLM's request timers.
 
 | Item | Value |
@@ -113,10 +113,10 @@ All numbers are in [docs/analysis/2026-11-28-breakdown-tables.md](docs/analysis/
 
 ## How this fits earlier work
 
-- [Splitwise](https://arxiv.org/abs/2311.18677) (ISCA 2024) found that prompt processing is compute-bound and token generation memory-bound. This study measures both per pass, for agents.
-- A [study of coding agents](https://arxiv.org/abs/2604.22750) finds that input tokens drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite.
-- [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
-- [Harness-1](https://arxiv.org/abs/2606.02373) scores the evidence a search agent finds separately from what it reports. The same gap appears here.
+- [Splitwise](https://arxiv.org/abs/2311.18677) (ISCA 2024) found that prompt computation is compute-intensive and token generation memory-intensive. This study measures both per pass, for agents.
+- A [study of coding agents](https://arxiv.org/abs/2604.22750) on SWE-bench Verified finds that input tokens drive an agent's cost. By tokens this agent agrees (98.8% input); by GPU time it is the opposite.
+- [The Reasoning Tax](https://arxiv.org/abs/2608.26235) (accepted at TPCTC 2026) reports that internal thinking often dominates inference spend. Here it is 70% of the GPU time.
+- [Harness-1](https://arxiv.org/abs/2606.02373) trains a search agent whose harness keeps the candidates it finds apart from the set it curates, and reports the curated set's recall. Here the two are compared: the agent's searches return more matches than it records.
 
 ## Setup
 
