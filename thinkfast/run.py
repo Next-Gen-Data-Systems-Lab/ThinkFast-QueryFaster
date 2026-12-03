@@ -7,6 +7,7 @@ import time
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from functools import partial
+from itertools import pairwise
 from pathlib import Path
 
 import httpx
@@ -120,6 +121,76 @@ async def run_search(args: argparse.Namespace) -> None:
             **{name: after[name] - before[name] for name in after},
         }
     )
+
+
+def busy_seconds(samples: list[tuple[float, float]], start: float, end: float) -> float:
+    """GPU busy seconds between start and end, from (time, utilisation %) samples: each
+    sample's utilisation holds until the next one."""
+    busy = 0.0
+    for (t, used), (t_next, _) in pairwise(samples):
+        overlap = min(t_next, end) - max(t, start)
+        busy += max(overlap, 0.0) * used / 100
+    return busy
+
+
+async def run_embed(args: argparse.Namespace) -> None:
+    """What the vector index costs: embedding the collection, then each search query the
+    agents issued, one at a time as in a search step. GPU busy time comes from NVML."""
+    import threading
+
+    import pynvml
+
+    pynvml.nvmlInit()
+    device = pynvml.nvmlDeviceGetHandleByIndex(int(os.environ["CUDA_VISIBLE_DEVICES"]))
+    samples, stop = [], threading.Event()
+
+    def poll() -> None:
+        while not stop.is_set():
+            used = pynvml.nvmlDeviceGetUtilizationRates(device).gpu
+            samples.append((time.perf_counter(), float(used)))
+            stop.wait(0.02)
+
+    threading.Thread(target=poll, daemon=True).start()
+    entries = index.chunks(data.load_docs(COLLECTION))
+    queries = [row["query"] for row in data.read_rows(args.search_queries)]
+    rows = data.Rows(RESULTS / f"{args.name}.jsonl")
+    metrics = httpx.AsyncClient(
+        base_url=engine.EMBED_URL.removesuffix("/v1/embeddings")
+    )
+    async with engine.connect() as client, metrics:
+        embed = partial(engine.embed, client)
+
+        async def phase(name: str, work: Awaitable, **fields) -> object:
+            before, started = await engine.totals(metrics), time.perf_counter()
+            result = await work
+            ended, after = time.perf_counter(), await engine.totals(metrics)
+            await asyncio.sleep(0.1)
+            rows.write(
+                {
+                    "phase": name,
+                    **fields,
+                    "seconds": ended - started,
+                    "gpu_busy_s": busy_seconds(samples, started, ended),
+                    **{k: after[k] - before[k] for k in after},
+                }
+            )
+            return result
+
+        for repeat in range(args.repeats):
+            vectors = await phase(
+                "collection",
+                index.embed_chunks(entries, embed),
+                repeat=repeat,
+                chunks=len(entries),
+            )
+
+        async def each(rank: Callable) -> None:
+            for query in queries:
+                await rank(query)
+
+        rank = index.Vectors(vectors, embed).scores
+        await phase("queries", each(rank), queries=len(queries))
+    stop.set()
 
 
 def select(args: argparse.Namespace) -> tuple[list[dict], dict[str, str]]:
@@ -270,14 +341,24 @@ def main() -> None:
             sub.add_argument("--indexes", nargs="*", choices=search.INDEXES, default=[])
         else:
             sub.add_argument("--docs", type=Path)
+    embed_parser = commands.add_parser("embed")
+    embed_parser.add_argument("--name", required=True)
+    embed_parser.add_argument("--search-queries", type=Path, required=True)
+    embed_parser.add_argument("--repeats", type=int, required=True)
+    embed_parser.set_defaults(indexes=["vector"])
     args = parser.parse_args()
-    runners = {"search": run_search, "classify": run_classify, "decide": run_decide}
+    runners = {
+        "search": run_search,
+        "classify": run_classify,
+        "decide": run_decide,
+        "embed": run_embed,
+    }
     if args.command == "build":
         data.build(CRUMB, COLLECTION)
     elif args.command == "report":
         report(args)
     else:
-        if args.command != "decide" and not shell.BWRAP:
+        if args.command in ("search", "classify") and not shell.BWRAP:
             parser.error("bubblewrap (bwrap) is needed to run the agent's commands")
         data.Rows(RESULTS / f"{args.name}.settings.jsonl").write(settings(args))
         asyncio.run(runners[args.command](args))

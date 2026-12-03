@@ -2,7 +2,7 @@
 set -euo pipefail
 
 RUN="${1:?run name}"
-STAGES="${2:?comma-separated stages: search, search_bm25, search_vector, search_both, classify, qwen, jev, kev}"
+STAGES="${2:?comma-separated stages: search, search_bm25, search_vector, search_both, embed, classify, qwen, jev, kev}"
 SPLIT="${3:?dev or eval}"
 QUERIES="${4:?number of queries}"
 CONCURRENCY="${5:?requests in flight}"
@@ -133,6 +133,12 @@ stage_search_both() {
     serve_qwen
     serve_embedder
     search search_both --indexes bm25 vector
+}
+
+# What the vector index costs on the GPU: the collection, three times, then each logged search query.
+stage_embed() {
+    serve_embedder
+    python -m thinkfast.run embed --name "${RUN}_embed" --search-queries data/vector_queries.jsonl --repeats 3
 }
 
 # The agent model judging one given article at a time, for the speed ratio.
