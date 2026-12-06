@@ -1,0 +1,2785 @@
+{
+  "writing_terms_s": {
+    "equation 3": [
+      0.004746401617742708,
+      9.041738928606031e-05,
+      1.0499201184198832e-08
+    ],
+    "fixed and writers": [
+      0.005480404806920027,
+      0.0006556225559589931,
+      0.0
+    ],
+    "per decode row": [
+      0.0,
+      0.0012188903446906083,
+      0.0
+    ]
+  },
+  "g_s_per_token": {
+    "equation 3": {
+      "search": 3.670315071102174e-05,
+      "search_bm25": 3.313570519050401e-05,
+      "search_vector": 3.122151022984318e-05,
+      "search_both": 2.9465712245764713e-05
+    },
+    "fixed and writers": {
+      "search": 3.6645887704055174e-05,
+      "search_bm25": -1.406461378374937e-05,
+      "search_vector": -3.367029041787587e-05,
+      "search_both": -4.8134864765341336e-05
+    },
+    "per decode row": {
+      "search": 3.635317465655185e-05,
+      "search_bm25": -1.7158515391285688e-06,
+      "search_vector": 1.6515523118565014e-06,
+      "search_both": -2.0331213948009356e-05
+    }
+  },
+  "runs": {
+    "rec_r1_search_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 9.801948186879788,
+          "total_error": -0.0003250828848780918,
+          "query_mean_absolute_s": 0.22967396763813155,
+          "query_absolute_share": 0.023431461099290167,
+          "query_median_absolute_share": 0.04463314204669665,
+          "query_largest_absolute_share": 0.2547206998561707,
+          "decode_pass_median_absolute_share": 0.04160702299967921,
+          "prefill_pass_median_absolute_share": 0.5061950225830826,
+          "mixed_pass_median_absolute_share": 0.19736953105136865,
+          "decode_share_of_time": 0.8580146415052887,
+          "prefill_share_of_time": 0.00046816668647536473,
+          "mixed_share_of_time": 0.14151719180823608
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 9.801948186879788,
+          "total_error": -0.0003250828848780918,
+          "query_mean_absolute_s": 0.22967396763813155,
+          "query_absolute_share": 0.023431461099290167,
+          "query_median_absolute_share": 0.04463314204669665,
+          "query_largest_absolute_share": 0.2547206998561707,
+          "decode_pass_median_absolute_share": 0.04160702299967921,
+          "prefill_pass_median_absolute_share": 0.5061950225830826,
+          "mixed_pass_median_absolute_share": 0.19736953105136865,
+          "decode_share_of_time": 0.8580146415052887,
+          "prefill_share_of_time": 0.00046816668647536473,
+          "mixed_share_of_time": 0.14151719180823608
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 9.801948186879788,
+          "total_error": 0.21613398110360937,
+          "query_mean_absolute_s": 2.244467165521085,
+          "query_absolute_share": 0.22898174145884323,
+          "query_median_absolute_share": 0.5103953076403906,
+          "query_largest_absolute_share": 0.9367811383238694,
+          "decode_pass_median_absolute_share": 0.21268545145112677,
+          "prefill_pass_median_absolute_share": 0.5069654403078327,
+          "mixed_pass_median_absolute_share": 0.2128604722262546,
+          "decode_share_of_time": 0.8580146415052887,
+          "prefill_share_of_time": 0.00046816668647536473,
+          "mixed_share_of_time": 0.14151719180823608
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 9.801948186879788,
+          "total_error": 0.21613398110360937,
+          "query_mean_absolute_s": 2.244467165521085,
+          "query_absolute_share": 0.22898174145884323,
+          "query_median_absolute_share": 0.5103953076403906,
+          "query_largest_absolute_share": 0.9367811383238694,
+          "decode_pass_median_absolute_share": 0.21268545145112677,
+          "prefill_pass_median_absolute_share": 0.5069654403078327,
+          "mixed_pass_median_absolute_share": 0.2128604722262546,
+          "decode_share_of_time": 0.8580146415052887,
+          "prefill_share_of_time": 0.00046816668647536473,
+          "mixed_share_of_time": 0.14151719180823608
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 9.801948186879788,
+          "total_error": 0.06286991457408364,
+          "query_mean_absolute_s": 1.988317500436015,
+          "query_absolute_share": 0.20284921553629914,
+          "query_median_absolute_share": 0.3968732353833502,
+          "query_largest_absolute_share": 1.0528745214653255,
+          "decode_pass_median_absolute_share": 0.24205535813663498,
+          "prefill_pass_median_absolute_share": 0.5109036079313717,
+          "mixed_pass_median_absolute_share": 0.21591329515553723,
+          "decode_share_of_time": 0.8580146415052887,
+          "prefill_share_of_time": 0.00046816668647536473,
+          "mixed_share_of_time": 0.14151719180823608
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 9.801948186879788,
+          "total_error": 0.06286991457408364,
+          "query_mean_absolute_s": 1.988317500436015,
+          "query_absolute_share": 0.20284921553629914,
+          "query_median_absolute_share": 0.3968732353833502,
+          "query_largest_absolute_share": 1.0528745214653255,
+          "decode_pass_median_absolute_share": 0.24205535813663498,
+          "prefill_pass_median_absolute_share": 0.5109036079313717,
+          "mixed_pass_median_absolute_share": 0.21591329515553723,
+          "decode_share_of_time": 0.8580146415052887,
+          "prefill_share_of_time": 0.00046816668647536473,
+          "mixed_share_of_time": 0.14151719180823608
+        }
+      }
+    },
+    "rec_r1_search_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 25.846433602481028,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 0.39182692420969983,
+          "query_absolute_share": 0.01515980619361303,
+          "query_median_absolute_share": 0.01576146615901639,
+          "query_largest_absolute_share": 0.10541825444053045,
+          "decode_pass_median_absolute_share": 0.02713957498308689,
+          "prefill_pass_median_absolute_share": 0.5841176999645592,
+          "mixed_pass_median_absolute_share": 0.18949450271035936,
+          "decode_share_of_time": 0.8445326262150123,
+          "prefill_share_of_time": 4.57654105329532e-05,
+          "mixed_share_of_time": 0.1554216083744549
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 25.846433602481028,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 0.39182692420969983,
+          "query_absolute_share": 0.01515980619361303,
+          "query_median_absolute_share": 0.01576146615901639,
+          "query_largest_absolute_share": 0.10541825444053045,
+          "decode_pass_median_absolute_share": 0.02713957498308689,
+          "prefill_pass_median_absolute_share": 0.5841176999645592,
+          "mixed_pass_median_absolute_share": 0.18949450271035936,
+          "decode_share_of_time": 0.8445326262150123,
+          "prefill_share_of_time": 4.57654105329532e-05,
+          "mixed_share_of_time": 0.1554216083744549
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 25.846433602481028,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 4.874066977125605,
+          "query_absolute_share": 0.188577931179555,
+          "query_median_absolute_share": 0.19261570703264091,
+          "query_largest_absolute_share": 1.018654266480639,
+          "decode_pass_median_absolute_share": 0.06951114076878655,
+          "prefill_pass_median_absolute_share": 0.5847665453792676,
+          "mixed_pass_median_absolute_share": 0.18938381595141246,
+          "decode_share_of_time": 0.8445326262150123,
+          "prefill_share_of_time": 4.57654105329532e-05,
+          "mixed_share_of_time": 0.1554216083744549
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 25.846433602481028,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 4.874066977125605,
+          "query_absolute_share": 0.188577931179555,
+          "query_median_absolute_share": 0.19261570703264091,
+          "query_largest_absolute_share": 1.018654266480639,
+          "decode_pass_median_absolute_share": 0.06951114076878655,
+          "prefill_pass_median_absolute_share": 0.5847665453792676,
+          "mixed_pass_median_absolute_share": 0.18938381595141246,
+          "decode_share_of_time": 0.8445326262150123,
+          "prefill_share_of_time": 4.57654105329532e-05,
+          "mixed_share_of_time": 0.1554216083744549
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 25.846433602481028,
+          "total_error": -2.220446049250313e-16,
+          "query_mean_absolute_s": 6.058421575391272,
+          "query_absolute_share": 0.23440067858374536,
+          "query_median_absolute_share": 0.20851367868941073,
+          "query_largest_absolute_share": 1.1541825588457502,
+          "decode_pass_median_absolute_share": 0.12304516490016892,
+          "prefill_pass_median_absolute_share": 0.5880832681425129,
+          "mixed_pass_median_absolute_share": 0.19295100733827084,
+          "decode_share_of_time": 0.8445326262150123,
+          "prefill_share_of_time": 4.57654105329532e-05,
+          "mixed_share_of_time": 0.1554216083744549
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 25.846433602481028,
+          "total_error": -2.220446049250313e-16,
+          "query_mean_absolute_s": 6.058421575391272,
+          "query_absolute_share": 0.23440067858374536,
+          "query_median_absolute_share": 0.20851367868941073,
+          "query_largest_absolute_share": 1.1541825588457502,
+          "decode_pass_median_absolute_share": 0.12304516490016892,
+          "prefill_pass_median_absolute_share": 0.5880832681425129,
+          "mixed_pass_median_absolute_share": 0.19295100733827084,
+          "decode_share_of_time": 0.8445326262150123,
+          "prefill_share_of_time": 4.57654105329532e-05,
+          "mixed_share_of_time": 0.1554216083744549
+        }
+      }
+    },
+    "rec_r1_search_bm25_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.96027969037357,
+          "total_error": -0.008057581749567055,
+          "query_mean_absolute_s": 0.2530698838561939,
+          "query_absolute_share": 0.06390202299886616,
+          "query_median_absolute_share": 0.09298935716289514,
+          "query_largest_absolute_share": 0.3068605491312814,
+          "decode_pass_median_absolute_share": 0.06420155730694888,
+          "prefill_pass_median_absolute_share": 0.26977826853760384,
+          "mixed_pass_median_absolute_share": 0.2664182002559185,
+          "decode_share_of_time": 0.823582735169459,
+          "prefill_share_of_time": 0.002915288923167205,
+          "mixed_share_of_time": 0.17350197590737385
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.96027969037357,
+          "total_error": -0.02654758014650227,
+          "query_mean_absolute_s": 0.21500001625501933,
+          "query_absolute_share": 0.05428909901935208,
+          "query_median_absolute_share": 0.04489617860795802,
+          "query_largest_absolute_share": 0.21157807683744526,
+          "decode_pass_median_absolute_share": 0.06420155730694888,
+          "prefill_pass_median_absolute_share": 0.3369533352626445,
+          "mixed_pass_median_absolute_share": 0.19867260566806055,
+          "decode_share_of_time": 0.823582735169459,
+          "prefill_share_of_time": 0.002915288923167205,
+          "mixed_share_of_time": 0.17350197590737385
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.96027969037357,
+          "total_error": 0.2956220498663398,
+          "query_mean_absolute_s": 1.1707460001137469,
+          "query_absolute_share": 0.29562204986671375,
+          "query_median_absolute_share": 0.6670252161646619,
+          "query_largest_absolute_share": 0.8774704382809666,
+          "decode_pass_median_absolute_share": 0.11594098821097767,
+          "prefill_pass_median_absolute_share": 0.27091753563827026,
+          "mixed_pass_median_absolute_share": 0.3723453664667399,
+          "decode_share_of_time": 0.823582735169459,
+          "prefill_share_of_time": 0.002915288923167205,
+          "mixed_share_of_time": 0.17350197590737385
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.96027969037357,
+          "total_error": 0.03279054036616991,
+          "query_mean_absolute_s": 0.43958426211012425,
+          "query_absolute_share": 0.11099828711053977,
+          "query_median_absolute_share": 0.22489898630455496,
+          "query_largest_absolute_share": 0.7417440368167662,
+          "decode_pass_median_absolute_share": 0.11594098821097767,
+          "prefill_pass_median_absolute_share": 1.2851585972226327,
+          "mixed_pass_median_absolute_share": 1.0469232302965674,
+          "decode_share_of_time": 0.823582735169459,
+          "prefill_share_of_time": 0.002915288923167205,
+          "mixed_share_of_time": 0.17350197590737385
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.96027969037357,
+          "total_error": -0.11090212107234443,
+          "query_mean_absolute_s": 2.113805798709698,
+          "query_absolute_share": 0.5337516448264563,
+          "query_median_absolute_share": 0.687516650238384,
+          "query_largest_absolute_share": 0.9756511801193728,
+          "decode_pass_median_absolute_share": 0.7935825077787946,
+          "prefill_pass_median_absolute_share": 0.27674116179103325,
+          "mixed_pass_median_absolute_share": 0.3690788109398565,
+          "decode_share_of_time": 0.823582735169459,
+          "prefill_share_of_time": 0.002915288923167205,
+          "mixed_share_of_time": 0.17350197590737385
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.96027969037357,
+          "total_error": -0.3082131183342921,
+          "query_mean_absolute_s": 1.6395707174214391,
+          "query_absolute_share": 0.4140037688264343,
+          "query_median_absolute_share": 0.1761188690976059,
+          "query_largest_absolute_share": 0.7050212994081645,
+          "decode_pass_median_absolute_share": 0.7935825077787946,
+          "prefill_pass_median_absolute_share": 1.0347887133954248,
+          "mixed_pass_median_absolute_share": 0.6915498778310333,
+          "decode_share_of_time": 0.823582735169459,
+          "prefill_share_of_time": 0.002915288923167205,
+          "mixed_share_of_time": 0.17350197590737385
+        }
+      }
+    },
+    "rec_r1_search_bm25_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.697686000331114,
+          "total_error": 0.013408605730834244,
+          "query_mean_absolute_s": 0.5499792375129172,
+          "query_absolute_share": 0.020600258670586524,
+          "query_median_absolute_share": 0.0237989613016373,
+          "query_largest_absolute_share": 0.08861056281061219,
+          "decode_pass_median_absolute_share": 0.028444800698109268,
+          "prefill_pass_median_absolute_share": 0.22846113735173224,
+          "mixed_pass_median_absolute_share": 0.1808561072624681,
+          "decode_share_of_time": 0.8508260499185347,
+          "prefill_share_of_time": 0.00023756113132630087,
+          "mixed_share_of_time": 0.14893638895013897
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.697686000331114,
+          "total_error": 2.220446049250313e-16,
+          "query_mean_absolute_s": 0.3915158382190375,
+          "query_absolute_share": 0.014664785487932624,
+          "query_median_absolute_share": 0.013586030832605483,
+          "query_largest_absolute_share": 0.05582166874229944,
+          "decode_pass_median_absolute_share": 0.028444800698109268,
+          "prefill_pass_median_absolute_share": 0.3034525973800772,
+          "mixed_pass_median_absolute_share": 0.14905613315552502,
+          "decode_share_of_time": 0.8508260499185347,
+          "prefill_share_of_time": 0.00023756113132630087,
+          "mixed_share_of_time": 0.14893638895013897
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.697686000331114,
+          "total_error": 0.1906005619293023,
+          "query_mean_absolute_s": 7.2273036697764335,
+          "query_absolute_share": 0.2707089921458662,
+          "query_median_absolute_share": 0.29994552142536046,
+          "query_largest_absolute_share": 1.0170876650121012,
+          "decode_pass_median_absolute_share": 0.19490418222731723,
+          "prefill_pass_median_absolute_share": 0.22966486603471786,
+          "mixed_pass_median_absolute_share": 0.20051615417749474,
+          "decode_share_of_time": 0.8508260499185347,
+          "prefill_share_of_time": 0.00023756113132630087,
+          "mixed_share_of_time": 0.14893638895013897
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.697686000331114,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 5.471703960658493,
+          "query_absolute_share": 0.2049504949826226,
+          "query_median_absolute_share": 0.22206059268722406,
+          "query_largest_absolute_share": 0.8712836390069844,
+          "decode_pass_median_absolute_share": 0.19490418222731723,
+          "prefill_pass_median_absolute_share": 1.2956529865171094,
+          "mixed_pass_median_absolute_share": 1.0517452290876517,
+          "decode_share_of_time": 0.8508260499185347,
+          "prefill_share_of_time": 0.00023756113132630087,
+          "mixed_share_of_time": 0.14893638895013897
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.697686000331114,
+          "total_error": 0.1430862951876548,
+          "query_mean_absolute_s": 7.384673682906656,
+          "query_absolute_share": 0.27660351098649794,
+          "query_median_absolute_share": 0.34655653676101406,
+          "query_largest_absolute_share": 1.181911598285782,
+          "decode_pass_median_absolute_share": 0.31495304964904397,
+          "prefill_pass_median_absolute_share": 0.23581800241069673,
+          "mixed_pass_median_absolute_share": 0.2020174750370437,
+          "decode_share_of_time": 0.8508260499185347,
+          "prefill_share_of_time": 0.00023756113132630087,
+          "mixed_share_of_time": 0.14893638895013897
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.697686000331114,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 6.581814786008951,
+          "query_absolute_share": 0.24653128312046685,
+          "query_median_absolute_share": 0.26495504442355733,
+          "query_largest_absolute_share": 1.0634572678310958,
+          "decode_pass_median_absolute_share": 0.31495304964904397,
+          "prefill_pass_median_absolute_share": 1.0360690055029798,
+          "mixed_pass_median_absolute_share": 0.7883968665346355,
+          "decode_share_of_time": 0.8508260499185347,
+          "prefill_share_of_time": 0.00023756113132630087,
+          "mixed_share_of_time": 0.14893638895013897
+        }
+      }
+    },
+    "rec_r1_search_vector_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.9212710913151385,
+          "total_error": 0.00029634667647315815,
+          "query_mean_absolute_s": 0.18794329222938913,
+          "query_absolute_share": 0.04792917598725756,
+          "query_median_absolute_share": 0.058764862255622885,
+          "query_largest_absolute_share": 0.22236031526276892,
+          "decode_pass_median_absolute_share": 0.04044402176329201,
+          "prefill_pass_median_absolute_share": 0.30668100548431754,
+          "mixed_pass_median_absolute_share": 0.2545011867235726,
+          "decode_share_of_time": 0.8243089788693879,
+          "prefill_share_of_time": 0.0030023873564691593,
+          "mixed_share_of_time": 0.172688633774143
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.9212710913151385,
+          "total_error": -0.026847528558706424,
+          "query_mean_absolute_s": 0.15608313509346772,
+          "query_absolute_share": 0.03980421946321476,
+          "query_median_absolute_share": 0.03134846142799353,
+          "query_largest_absolute_share": 0.14805994255873203,
+          "decode_pass_median_absolute_share": 0.04044402176329201,
+          "prefill_pass_median_absolute_share": 0.3703066517418614,
+          "mixed_pass_median_absolute_share": 0.16020153312024166,
+          "decode_share_of_time": 0.8243089788693879,
+          "prefill_share_of_time": 0.0030023873564691593,
+          "mixed_share_of_time": 0.172688633774143
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.9212710913151385,
+          "total_error": 0.30721530865608604,
+          "query_mean_absolute_s": 1.2046745086438855,
+          "query_absolute_share": 0.3072153086564215,
+          "query_median_absolute_share": 0.6020885741025684,
+          "query_largest_absolute_share": 0.831958983654586,
+          "decode_pass_median_absolute_share": 0.13920215737434638,
+          "prefill_pass_median_absolute_share": 0.3077626981903631,
+          "mixed_pass_median_absolute_share": 0.35525599722520884,
+          "decode_share_of_time": 0.8243089788693879,
+          "prefill_share_of_time": 0.0030023873564691593,
+          "mixed_share_of_time": 0.172688633774143
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.9212710913151385,
+          "total_error": -0.04097490420259953,
+          "query_mean_absolute_s": 0.7718300816441203,
+          "query_absolute_share": 0.19683160477059952,
+          "query_median_absolute_share": 0.3621980093431405,
+          "query_largest_absolute_share": 1.2719348098999428,
+          "decode_pass_median_absolute_share": 0.13920215737434638,
+          "prefill_pass_median_absolute_share": 1.6790817533800853,
+          "mixed_pass_median_absolute_share": 1.5494767992617142,
+          "decode_share_of_time": 0.8243089788693879,
+          "prefill_share_of_time": 0.0030023873564691593,
+          "mixed_share_of_time": 0.172688633774143
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.9212710913151385,
+          "total_error": -0.10042524591147295,
+          "query_mean_absolute_s": 1.7823385595591044,
+          "query_absolute_share": 0.4545308187201436,
+          "query_median_absolute_share": 0.6042588442936067,
+          "query_largest_absolute_share": 0.8861244879251297,
+          "decode_pass_median_absolute_share": 0.7824802164843092,
+          "prefill_pass_median_absolute_share": 0.31329201956591685,
+          "mixed_pass_median_absolute_share": 0.35044832222361566,
+          "decode_share_of_time": 0.8243089788693879,
+          "prefill_share_of_time": 0.0030023873564691593,
+          "mixed_share_of_time": 0.172688633774143
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.9212710913151385,
+          "total_error": -0.27226002978993114,
+          "query_mean_absolute_s": 1.4560900899526228,
+          "query_absolute_share": 0.3713311464686998,
+          "query_median_absolute_share": 0.147253924505805,
+          "query_largest_absolute_share": 0.6214053002967017,
+          "decode_pass_median_absolute_share": 0.7824802164843092,
+          "prefill_pass_median_absolute_share": 0.9666905445181723,
+          "mixed_pass_median_absolute_share": 0.6102560775784899,
+          "decode_share_of_time": 0.8243089788693879,
+          "prefill_share_of_time": 0.0030023873564691593,
+          "mixed_share_of_time": 0.172688633774143
+        }
+      }
+    },
+    "rec_r1_search_vector_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 28.773602588003758,
+          "total_error": 0.01777217578227175,
+          "query_mean_absolute_s": 1.1101909570316082,
+          "query_absolute_share": 0.0385836620088187,
+          "query_median_absolute_share": 0.04253443291081281,
+          "query_largest_absolute_share": 0.10585042787704003,
+          "decode_pass_median_absolute_share": 0.044359292712755,
+          "prefill_pass_median_absolute_share": 0.3151409320882501,
+          "mixed_pass_median_absolute_share": 0.18949342279559264,
+          "decode_share_of_time": 0.8707289503791242,
+          "prefill_share_of_time": 0.0015398373388036434,
+          "mixed_share_of_time": 0.1277312122820721
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 28.773602588003758,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 0.7465297065299241,
+          "query_absolute_share": 0.025944950905840543,
+          "query_median_absolute_share": 0.020504202013164323,
+          "query_largest_absolute_share": 0.14907462128206136,
+          "decode_pass_median_absolute_share": 0.044359292712755,
+          "prefill_pass_median_absolute_share": 0.28419763339299364,
+          "mixed_pass_median_absolute_share": 0.14019536996203127,
+          "decode_share_of_time": 0.8707289503791242,
+          "prefill_share_of_time": 0.0015398373388036434,
+          "mixed_share_of_time": 0.1277312122820721
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 28.773602588003758,
+          "total_error": 0.22797399468485535,
+          "query_mean_absolute_s": 8.858465151519805,
+          "query_absolute_share": 0.30786778000517256,
+          "query_median_absolute_share": 0.39694331442805575,
+          "query_largest_absolute_share": 1.1016405578195796,
+          "decode_pass_median_absolute_share": 0.21274442634662027,
+          "prefill_pass_median_absolute_share": 0.31498577420736684,
+          "mixed_pass_median_absolute_share": 0.2216955119280554,
+          "decode_share_of_time": 0.8707289503791242,
+          "prefill_share_of_time": 0.0015398373388036434,
+          "mixed_share_of_time": 0.1277312122820721
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 28.773602588003758,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 7.794756536825978,
+          "query_absolute_share": 0.2708995689012454,
+          "query_median_absolute_share": 0.28349456826501385,
+          "query_largest_absolute_share": 1.364006060156601,
+          "decode_pass_median_absolute_share": 0.21274442634662027,
+          "prefill_pass_median_absolute_share": 1.792178615236668,
+          "mixed_pass_median_absolute_share": 1.467989090819315,
+          "decode_share_of_time": 0.8707289503791242,
+          "prefill_share_of_time": 0.0015398373388036434,
+          "mixed_share_of_time": 0.1277312122820721
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 28.773602588003758,
+          "total_error": 0.11250707417924977,
+          "query_mean_absolute_s": 12.41785115810987,
+          "query_absolute_share": 0.4315709553619503,
+          "query_median_absolute_share": 0.4937576768682222,
+          "query_largest_absolute_share": 1.262822038985195,
+          "decode_pass_median_absolute_share": 0.5025896336647064,
+          "prefill_pass_median_absolute_share": 0.31607367354807847,
+          "mixed_pass_median_absolute_share": 0.2286857706229647,
+          "decode_share_of_time": 0.8707289503791242,
+          "prefill_share_of_time": 0.0015398373388036434,
+          "mixed_share_of_time": 0.1277312122820721
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 28.773602588003758,
+          "total_error": 0.0,
+          "query_mean_absolute_s": 11.424602014620032,
+          "query_absolute_share": 0.3970514981458441,
+          "query_median_absolute_share": 0.3927972034970844,
+          "query_largest_absolute_share": 1.1768600943766103,
+          "decode_pass_median_absolute_share": 0.5025896336647064,
+          "prefill_pass_median_absolute_share": 0.9611430609252245,
+          "mixed_pass_median_absolute_share": 0.691330049177759,
+          "decode_share_of_time": 0.8707289503791242,
+          "prefill_share_of_time": 0.0015398373388036434,
+          "mixed_share_of_time": 0.1277312122820721
+        }
+      }
+    },
+    "rec_r1_search_both_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 2.0323256251642365,
+          "total_error": 0.042243306524734736,
+          "query_mean_absolute_s": 0.13858739943806003,
+          "query_absolute_share": 0.06819153275541687,
+          "query_median_absolute_share": 0.08115128322241544,
+          "query_largest_absolute_share": 0.27390704716707837,
+          "decode_pass_median_absolute_share": 0.023194338045068593,
+          "prefill_pass_median_absolute_share": 0.3641387299781308,
+          "mixed_pass_median_absolute_share": 0.26745546527904396,
+          "decode_share_of_time": 0.6861565375954147,
+          "prefill_share_of_time": 0.005028327102904729,
+          "mixed_share_of_time": 0.30881513530168053
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 2.0323256251642365,
+          "total_error": -0.02309879590856767,
+          "query_mean_absolute_s": 0.06959989818083188,
+          "query_absolute_share": 0.03424643045339124,
+          "query_median_absolute_share": 0.024860309168669013,
+          "query_largest_absolute_share": 0.09864170657441253,
+          "decode_pass_median_absolute_share": 0.023194338045068593,
+          "prefill_pass_median_absolute_share": 0.4871793493990954,
+          "mixed_pass_median_absolute_share": 0.13969149898019914,
+          "decode_share_of_time": 0.6861565375954147,
+          "prefill_share_of_time": 0.005028327102904729,
+          "mixed_share_of_time": 0.30881513530168053
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 2.0323256251642365,
+          "total_error": 0.46015942629143747,
+          "query_mean_absolute_s": 0.9351937937129321,
+          "query_absolute_share": 0.4601594262914229,
+          "query_median_absolute_share": 0.6364774709582897,
+          "query_largest_absolute_share": 0.8575745589605948,
+          "decode_pass_median_absolute_share": 0.5529129047673452,
+          "prefill_pass_median_absolute_share": 0.3651307790973389,
+          "mixed_pass_median_absolute_share": 0.36768171218134044,
+          "decode_share_of_time": 0.6861565375954147,
+          "prefill_share_of_time": 0.005028327102904729,
+          "mixed_share_of_time": 0.30881513530168053
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 2.0323256251642365,
+          "total_error": -0.3052705858352406,
+          "query_mean_absolute_s": 0.7592942132206847,
+          "query_absolute_share": 0.37360854177062536,
+          "query_median_absolute_share": 0.5537829151675591,
+          "query_largest_absolute_share": 1.7277856796525903,
+          "decode_pass_median_absolute_share": 0.5529129047673452,
+          "prefill_pass_median_absolute_share": 1.8377381975247167,
+          "mixed_pass_median_absolute_share": 1.94284132459486,
+          "decode_share_of_time": 0.6861565375954147,
+          "prefill_share_of_time": 0.005028327102904729,
+          "mixed_share_of_time": 0.30881513530168053
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 2.0323256251642365,
+          "total_error": 0.2666702197190094,
+          "query_mean_absolute_s": 0.939263377207931,
+          "query_absolute_share": 0.46216185318827907,
+          "query_median_absolute_share": 0.6458581011368525,
+          "query_largest_absolute_share": 0.9342311573515509,
+          "decode_pass_median_absolute_share": 0.7748146783902509,
+          "prefill_pass_median_absolute_share": 0.37020186663428817,
+          "mixed_pass_median_absolute_share": 0.36882202919449797,
+          "decode_share_of_time": 0.6861565375954147,
+          "prefill_share_of_time": 0.005028327102904729,
+          "mixed_share_of_time": 0.30881513530168053
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 2.0323256251642365,
+          "total_error": -0.245096083282895,
+          "query_mean_absolute_s": 0.6661309794918574,
+          "query_absolute_share": 0.3277678395842823,
+          "query_median_absolute_share": 0.24487939446685741,
+          "query_largest_absolute_share": 0.9792794602628002,
+          "decode_pass_median_absolute_share": 0.7748146783902509,
+          "prefill_pass_median_absolute_share": 1.3538440298799488,
+          "mixed_pass_median_absolute_share": 1.195265959965594,
+          "decode_share_of_time": 0.6861565375954147,
+          "prefill_share_of_time": 0.005028327102904729,
+          "mixed_share_of_time": 0.30881513530168053
+        }
+      }
+    },
+    "rec_r1_search_both_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 24.128425781276945,
+          "total_error": 0.02484335595603282,
+          "query_mean_absolute_s": 0.8758748161438038,
+          "query_absolute_share": 0.03630053713754758,
+          "query_median_absolute_share": 0.03909858027358521,
+          "query_largest_absolute_share": 0.09345277962355973,
+          "decode_pass_median_absolute_share": 0.03439227773497325,
+          "prefill_pass_median_absolute_share": 0.3482849375712164,
+          "mixed_pass_median_absolute_share": 0.19152130949897428,
+          "decode_share_of_time": 0.8672345832685895,
+          "prefill_share_of_time": 0.0008244532381841915,
+          "mixed_share_of_time": 0.13194096349322668
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 24.128425781276945,
+          "total_error": -2.220446049250313e-16,
+          "query_mean_absolute_s": 0.4838287092986783,
+          "query_absolute_share": 0.020052228590649188,
+          "query_median_absolute_share": 0.014092723817592134,
+          "query_largest_absolute_share": 0.051894942973588355,
+          "decode_pass_median_absolute_share": 0.03439227773497325,
+          "prefill_pass_median_absolute_share": 0.44145817226082706,
+          "mixed_pass_median_absolute_share": 0.13672443278395205,
+          "decode_share_of_time": 0.8672345832685895,
+          "prefill_share_of_time": 0.0008244532381841915,
+          "mixed_share_of_time": 0.13194096349322668
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 24.128425781276945,
+          "total_error": 0.29101987145430375,
+          "query_mean_absolute_s": 7.602072834950918,
+          "query_absolute_share": 0.315067087420595,
+          "query_median_absolute_share": 0.4184630053243061,
+          "query_largest_absolute_share": 1.0259549349823813,
+          "decode_pass_median_absolute_share": 0.2950685986243095,
+          "prefill_pass_median_absolute_share": 0.34930172123793496,
+          "mixed_pass_median_absolute_share": 0.21710789979380493,
+          "decode_share_of_time": 0.8672345832685895,
+          "prefill_share_of_time": 0.0008244532381841915,
+          "mixed_share_of_time": 0.13194096349322668
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 24.128425781276945,
+          "total_error": -3.3306690738754696e-16,
+          "query_mean_absolute_s": 5.414980799050864,
+          "query_absolute_share": 0.2244232942562194,
+          "query_median_absolute_share": 0.23730850166726947,
+          "query_largest_absolute_share": 0.911454352988736,
+          "decode_pass_median_absolute_share": 0.2950685986243095,
+          "prefill_pass_median_absolute_share": 1.9124278116805427,
+          "mixed_pass_median_absolute_share": 1.8308715557421427,
+          "decode_share_of_time": 0.8672345832685895,
+          "prefill_share_of_time": 0.0008244532381841915,
+          "mixed_share_of_time": 0.13194096349322668
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 24.128425781276945,
+          "total_error": 0.19457580883255154,
+          "query_mean_absolute_s": 9.319394729652704,
+          "query_absolute_share": 0.3862413078305475,
+          "query_median_absolute_share": 0.46670186273244396,
+          "query_largest_absolute_share": 1.1575359814748587,
+          "decode_pass_median_absolute_share": 0.4572776366287421,
+          "prefill_pass_median_absolute_share": 0.35449924511073044,
+          "mixed_pass_median_absolute_share": 0.2208336077361333,
+          "decode_share_of_time": 0.8672345832685895,
+          "prefill_share_of_time": 0.0008244532381841915,
+          "mixed_share_of_time": 0.13194096349322668
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 24.128425781276945,
+          "total_error": -3.3306690738754696e-16,
+          "query_mean_absolute_s": 7.465913171424872,
+          "query_absolute_share": 0.3094239648745853,
+          "query_median_absolute_share": 0.25093324299648245,
+          "query_largest_absolute_share": 0.9864497460337504,
+          "decode_pass_median_absolute_share": 0.4572776366287421,
+          "prefill_pass_median_absolute_share": 1.3853914442644961,
+          "mixed_pass_median_absolute_share": 1.179606029235548,
+          "decode_share_of_time": 0.8672345832685895,
+          "prefill_share_of_time": 0.0008244532381841915,
+          "mixed_share_of_time": 0.13194096349322668
+        }
+      }
+    },
+    "rec_r2_search_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 10.893992764975003,
+          "total_error": -0.005279583318278824,
+          "query_mean_absolute_s": 0.3092736392845101,
+          "query_absolute_share": 0.028389374397130893,
+          "query_median_absolute_share": 0.02808767741427883,
+          "query_largest_absolute_share": 0.29340779842516274,
+          "decode_pass_median_absolute_share": 0.02252475705646837,
+          "prefill_pass_median_absolute_share": 0.38806799990728147,
+          "mixed_pass_median_absolute_share": 0.17284587256614048,
+          "decode_share_of_time": 0.8714631695865672,
+          "prefill_share_of_time": 0.0012311781318659987,
+          "mixed_share_of_time": 0.12730565228156676
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 10.893992764975003,
+          "total_error": -0.005279583318278824,
+          "query_mean_absolute_s": 0.3092736392845101,
+          "query_absolute_share": 0.028389374397130893,
+          "query_median_absolute_share": 0.02808767741427883,
+          "query_largest_absolute_share": 0.29340779842516274,
+          "decode_pass_median_absolute_share": 0.02252475705646837,
+          "prefill_pass_median_absolute_share": 0.38806799990728147,
+          "mixed_pass_median_absolute_share": 0.17284587256614048,
+          "decode_share_of_time": 0.8714631695865672,
+          "prefill_share_of_time": 0.0012311781318659987,
+          "mixed_share_of_time": 0.12730565228156676
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 10.893992764975003,
+          "total_error": 0.18704781553884198,
+          "query_mean_absolute_s": 2.086937369533858,
+          "query_absolute_share": 0.19156772127144417,
+          "query_median_absolute_share": 0.5204194230942312,
+          "query_largest_absolute_share": 0.755453849142684,
+          "decode_pass_median_absolute_share": 0.05802121928182473,
+          "prefill_pass_median_absolute_share": 0.3890227153937057,
+          "mixed_pass_median_absolute_share": 0.20331648883262238,
+          "decode_share_of_time": 0.8714631695865672,
+          "prefill_share_of_time": 0.0012311781318659987,
+          "mixed_share_of_time": 0.12730565228156676
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 10.893992764975003,
+          "total_error": 0.18704781553884198,
+          "query_mean_absolute_s": 2.086937369533858,
+          "query_absolute_share": 0.19156772127144417,
+          "query_median_absolute_share": 0.5204194230942312,
+          "query_largest_absolute_share": 0.755453849142684,
+          "decode_pass_median_absolute_share": 0.05802121928182473,
+          "prefill_pass_median_absolute_share": 0.3890227153937057,
+          "mixed_pass_median_absolute_share": 0.20331648883262238,
+          "decode_share_of_time": 0.8714631695865672,
+          "prefill_share_of_time": 0.0012311781318659987,
+          "mixed_share_of_time": 0.12730565228156676
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 10.893992764975003,
+          "total_error": -0.2084809313737479,
+          "query_mean_absolute_s": 4.618301315483114,
+          "query_absolute_share": 0.42393100630021546,
+          "query_median_absolute_share": 0.3953695575082318,
+          "query_largest_absolute_share": 0.696729818777608,
+          "decode_pass_median_absolute_share": 0.6219003804009481,
+          "prefill_pass_median_absolute_share": 0.38941245216318876,
+          "mixed_pass_median_absolute_share": 0.19375051810305138,
+          "decode_share_of_time": 0.8714631695865672,
+          "prefill_share_of_time": 0.0012311781318659987,
+          "mixed_share_of_time": 0.12730565228156676
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 10.893992764975003,
+          "total_error": -0.2084809313737479,
+          "query_mean_absolute_s": 4.618301315483114,
+          "query_absolute_share": 0.42393100630021546,
+          "query_median_absolute_share": 0.3953695575082318,
+          "query_largest_absolute_share": 0.696729818777608,
+          "decode_pass_median_absolute_share": 0.6219003804009481,
+          "prefill_pass_median_absolute_share": 0.38941245216318876,
+          "mixed_pass_median_absolute_share": 0.19375051810305138,
+          "decode_share_of_time": 0.8714631695865672,
+          "prefill_share_of_time": 0.0012311781318659987,
+          "mixed_share_of_time": 0.12730565228156676
+        }
+      }
+    },
+    "rec_r2_search_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.178913015081502,
+          "total_error": 0.01418028910711766,
+          "query_mean_absolute_s": 0.6304765304776037,
+          "query_absolute_share": 0.024083373137547378,
+          "query_median_absolute_share": 0.032130255297231264,
+          "query_largest_absolute_share": 0.11610812598237094,
+          "decode_pass_median_absolute_share": 0.03317206589934449,
+          "prefill_pass_median_absolute_share": 0.5535333716549887,
+          "mixed_pass_median_absolute_share": 0.18920892266351544,
+          "decode_share_of_time": 0.8327236538202362,
+          "prefill_share_of_time": 0.0004479943969122321,
+          "mixed_share_of_time": 0.1668283517828514
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.178913015081502,
+          "total_error": 0.01418028910711766,
+          "query_mean_absolute_s": 0.6304765304776037,
+          "query_absolute_share": 0.024083373137547378,
+          "query_median_absolute_share": 0.032130255297231264,
+          "query_largest_absolute_share": 0.11610812598237094,
+          "decode_pass_median_absolute_share": 0.03317206589934449,
+          "prefill_pass_median_absolute_share": 0.5535333716549887,
+          "mixed_pass_median_absolute_share": 0.18920892266351544,
+          "decode_share_of_time": 0.8327236538202362,
+          "prefill_share_of_time": 0.0004479943969122321,
+          "mixed_share_of_time": 0.1668283517828514
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.178913015081502,
+          "total_error": -0.03993545774002749,
+          "query_mean_absolute_s": 5.937345598267686,
+          "query_absolute_share": 0.22679878247225985,
+          "query_median_absolute_share": 0.24806951696476834,
+          "query_largest_absolute_share": 1.0951606379813557,
+          "decode_pass_median_absolute_share": 0.091940222724133,
+          "prefill_pass_median_absolute_share": 0.5542299336981372,
+          "mixed_pass_median_absolute_share": 0.19433060851188244,
+          "decode_share_of_time": 0.8327236538202362,
+          "prefill_share_of_time": 0.0004479943969122321,
+          "mixed_share_of_time": 0.1668283517828514
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.178913015081502,
+          "total_error": -0.03993545774002749,
+          "query_mean_absolute_s": 5.937345598267686,
+          "query_absolute_share": 0.22679878247225985,
+          "query_median_absolute_share": 0.24806951696476834,
+          "query_largest_absolute_share": 1.0951606379813557,
+          "decode_pass_median_absolute_share": 0.091940222724133,
+          "prefill_pass_median_absolute_share": 0.5542299336981372,
+          "mixed_pass_median_absolute_share": 0.19433060851188244,
+          "decode_share_of_time": 0.8327236538202362,
+          "prefill_share_of_time": 0.0004479943969122321,
+          "mixed_share_of_time": 0.1668283517828514
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.178913015081502,
+          "total_error": -0.025679978060869302,
+          "query_mean_absolute_s": 6.5834410318299525,
+          "query_absolute_share": 0.2514787771378159,
+          "query_median_absolute_share": 0.2735880206421703,
+          "query_largest_absolute_share": 1.2562776291510913,
+          "decode_pass_median_absolute_share": 0.11474184666434907,
+          "prefill_pass_median_absolute_share": 0.5577905709965629,
+          "mixed_pass_median_absolute_share": 0.19779250102380774,
+          "decode_share_of_time": 0.8327236538202362,
+          "prefill_share_of_time": 0.0004479943969122321,
+          "mixed_share_of_time": 0.1668283517828514
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.178913015081502,
+          "total_error": -0.025679978060869302,
+          "query_mean_absolute_s": 6.5834410318299525,
+          "query_absolute_share": 0.2514787771378159,
+          "query_median_absolute_share": 0.2735880206421703,
+          "query_largest_absolute_share": 1.2562776291510913,
+          "decode_pass_median_absolute_share": 0.11474184666434907,
+          "prefill_pass_median_absolute_share": 0.5577905709965629,
+          "mixed_pass_median_absolute_share": 0.19779250102380774,
+          "decode_share_of_time": 0.8327236538202362,
+          "prefill_share_of_time": 0.0004479943969122321,
+          "mixed_share_of_time": 0.1668283517828514
+        }
+      }
+    },
+    "rec_r2_search_bm25_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 15.884202406474602,
+          "total_error": -0.017617482183606592,
+          "query_mean_absolute_s": 0.5271531309406525,
+          "query_absolute_share": 0.03318725847548837,
+          "query_median_absolute_share": 0.050737156576141376,
+          "query_largest_absolute_share": 0.22353937606502317,
+          "decode_pass_median_absolute_share": 0.0295416807008172,
+          "prefill_pass_median_absolute_share": 0.36932322570731163,
+          "mixed_pass_median_absolute_share": 0.21734020791053815,
+          "decode_share_of_time": 0.9381021827721826,
+          "prefill_share_of_time": 0.005694272264042472,
+          "mixed_share_of_time": 0.056203544963774894
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 15.884202406474602,
+          "total_error": -0.023810795482059555,
+          "query_mean_absolute_s": 0.4846430620709009,
+          "query_absolute_share": 0.030511010226950342,
+          "query_median_absolute_share": 0.02879201048350509,
+          "query_largest_absolute_share": 0.14486920729986677,
+          "decode_pass_median_absolute_share": 0.0295416807008172,
+          "prefill_pass_median_absolute_share": 0.39881075572823965,
+          "mixed_pass_median_absolute_share": 0.15640574928120926,
+          "decode_share_of_time": 0.9381021827721826,
+          "prefill_share_of_time": 0.005694272264042472,
+          "mixed_share_of_time": 0.056203544963774894
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 15.884202406474602,
+          "total_error": 0.04465006096088797,
+          "query_mean_absolute_s": 1.6568197880002373,
+          "query_absolute_share": 0.10430613672644205,
+          "query_median_absolute_share": 0.5640502950418969,
+          "query_largest_absolute_share": 0.8311779434383341,
+          "decode_pass_median_absolute_share": 0.08386437188422353,
+          "prefill_pass_median_absolute_share": 0.3682919190861469,
+          "mixed_pass_median_absolute_share": 0.29537594730984973,
+          "decode_share_of_time": 0.9381021827721826,
+          "prefill_share_of_time": 0.005694272264042472,
+          "mixed_share_of_time": 0.056203544963774894
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 15.884202406474602,
+          "total_error": -0.04338660881566192,
+          "query_mean_absolute_s": 1.4164091862194317,
+          "query_absolute_share": 0.08917093537174209,
+          "query_median_absolute_share": 0.22767452165461688,
+          "query_largest_absolute_share": 0.817067239336646,
+          "decode_pass_median_absolute_share": 0.08386437188422353,
+          "prefill_pass_median_absolute_share": 1.2551777450642467,
+          "mixed_pass_median_absolute_share": 1.0879733564430853,
+          "decode_share_of_time": 0.9381021827721826,
+          "prefill_share_of_time": 0.005694272264042472,
+          "mixed_share_of_time": 0.056203544963774894
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 15.884202406474602,
+          "total_error": -0.5758371898007122,
+          "query_mean_absolute_s": 10.486700905296521,
+          "query_absolute_share": 0.6601968822193992,
+          "query_median_absolute_share": 0.48844501256603956,
+          "query_largest_absolute_share": 0.9115652326255551,
+          "decode_pass_median_absolute_share": 0.807248863733526,
+          "prefill_pass_median_absolute_share": 0.37325486728759927,
+          "mixed_pass_median_absolute_share": 0.283657062809444,
+          "decode_share_of_time": 0.9381021827721826,
+          "prefill_share_of_time": 0.005694272264042472,
+          "mixed_share_of_time": 0.056203544963774894
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 15.884202406474602,
+          "total_error": -0.6419274509808339,
+          "query_mean_absolute_s": 10.450415876662094,
+          "query_absolute_share": 0.6579125353125859,
+          "query_median_absolute_share": 0.17184918118037562,
+          "query_largest_absolute_share": 0.7656838493136613,
+          "decode_pass_median_absolute_share": 0.807248863733526,
+          "prefill_pass_median_absolute_share": 1.0311311162433585,
+          "mixed_pass_median_absolute_share": 0.7713347572008156,
+          "decode_share_of_time": 0.9381021827721826,
+          "prefill_share_of_time": 0.005694272264042472,
+          "mixed_share_of_time": 0.056203544963774894
+        }
+      }
+    },
+    "rec_r2_search_bm25_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.99220484517704,
+          "total_error": 0.0011360484435622986,
+          "query_mean_absolute_s": 1.1082555122792417,
+          "query_absolute_share": 0.041058354389202995,
+          "query_median_absolute_share": 0.03386070196966373,
+          "query_largest_absolute_share": 0.09104895370452176,
+          "decode_pass_median_absolute_share": 0.051832557468418194,
+          "prefill_pass_median_absolute_share": 0.23383269151432895,
+          "mixed_pass_median_absolute_share": 0.18959368023226103,
+          "decode_share_of_time": 0.8753272258961433,
+          "prefill_share_of_time": 0.0027542355858398014,
+          "mixed_share_of_time": 0.12191853851801691
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.99220484517704,
+          "total_error": -0.010512352563923022,
+          "query_mean_absolute_s": 0.8791838424694224,
+          "query_absolute_share": 0.032571768312825114,
+          "query_median_absolute_share": 0.019345638878398855,
+          "query_largest_absolute_share": 0.0851363574219793,
+          "decode_pass_median_absolute_share": 0.051832557468418194,
+          "prefill_pass_median_absolute_share": 0.20131398712957183,
+          "mixed_pass_median_absolute_share": 0.1457298453164195,
+          "decode_share_of_time": 0.8753272258961433,
+          "prefill_share_of_time": 0.0027542355858398014,
+          "mixed_share_of_time": 0.12191853851801691
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.99220484517704,
+          "total_error": 0.23582331377852728,
+          "query_mean_absolute_s": 7.2687865726025045,
+          "query_absolute_share": 0.26929206466441313,
+          "query_median_absolute_share": 0.36534431237599785,
+          "query_largest_absolute_share": 1.014315734261588,
+          "decode_pass_median_absolute_share": 0.20224095748991883,
+          "prefill_pass_median_absolute_share": 0.23190770772843985,
+          "mixed_pass_median_absolute_share": 0.21852476265418191,
+          "decode_share_of_time": 0.8753272258961433,
+          "prefill_share_of_time": 0.0027542355858398014,
+          "mixed_share_of_time": 0.12191853851801691
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.99220484517704,
+          "total_error": 0.07024369855432289,
+          "query_mean_absolute_s": 5.541251585200789,
+          "query_absolute_share": 0.205290809586861,
+          "query_median_absolute_share": 0.24724054820453403,
+          "query_largest_absolute_share": 0.881327192797488,
+          "decode_pass_median_absolute_share": 0.20224095748991883,
+          "prefill_pass_median_absolute_share": 1.3774853288459576,
+          "mixed_pass_median_absolute_share": 1.05209545587023,
+          "decode_share_of_time": 0.8753272258961433,
+          "prefill_share_of_time": 0.0027542355858398014,
+          "mixed_share_of_time": 0.12191853851801691
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.99220484517704,
+          "total_error": 0.06577104196883266,
+          "query_mean_absolute_s": 11.969233333122634,
+          "query_absolute_share": 0.4434329615448694,
+          "query_median_absolute_share": 0.4557158634461044,
+          "query_largest_absolute_share": 1.1425672823415234,
+          "decode_pass_median_absolute_share": 0.5405021912775814,
+          "prefill_pass_median_absolute_share": 0.22531463833415682,
+          "mixed_pass_median_absolute_share": 0.22583686461831778,
+          "decode_share_of_time": 0.8753272258961433,
+          "prefill_share_of_time": 0.0027542355858398014,
+          "mixed_share_of_time": 0.12191853851801691
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.99220484517704,
+          "total_error": -0.058531706465963285,
+          "query_mean_absolute_s": 10.688519280097216,
+          "query_absolute_share": 0.3959854091729388,
+          "query_median_absolute_share": 0.3143366510655206,
+          "query_largest_absolute_share": 0.9926367468416804,
+          "decode_pass_median_absolute_share": 0.5405021912775814,
+          "prefill_pass_median_absolute_share": 1.0460523689066508,
+          "mixed_pass_median_absolute_share": 0.7594457515042454,
+          "decode_share_of_time": 0.8753272258961433,
+          "prefill_share_of_time": 0.0027542355858398014,
+          "mixed_share_of_time": 0.12191853851801691
+        }
+      }
+    },
+    "rec_r2_search_vector_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 12.540856284362931,
+          "total_error": 0.02234509192608214,
+          "query_mean_absolute_s": 0.2864903698574176,
+          "query_absolute_share": 0.022844562074652085,
+          "query_median_absolute_share": 0.0667383036440479,
+          "query_largest_absolute_share": 0.23681631432763178,
+          "decode_pass_median_absolute_share": 0.02577591217988369,
+          "prefill_pass_median_absolute_share": 0.29868088152336475,
+          "mixed_pass_median_absolute_share": 0.2573372949475371,
+          "decode_share_of_time": 0.9393194600092463,
+          "prefill_share_of_time": 0.0030309339576421405,
+          "mixed_share_of_time": 0.05764960603311141
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 12.540856284362931,
+          "total_error": 0.012967746961339843,
+          "query_mean_absolute_s": 0.21765885834241583,
+          "query_absolute_share": 0.017355980597099585,
+          "query_median_absolute_share": 0.029837416058237205,
+          "query_largest_absolute_share": 0.21031802382965128,
+          "decode_pass_median_absolute_share": 0.02577591217988369,
+          "prefill_pass_median_absolute_share": 0.20595106279410663,
+          "mixed_pass_median_absolute_share": 0.18556639867026106,
+          "decode_share_of_time": 0.9393194600092463,
+          "prefill_share_of_time": 0.0030309339576421405,
+          "mixed_share_of_time": 0.05764960603311141
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 12.540856284362931,
+          "total_error": 0.11076435174290666,
+          "query_mean_absolute_s": 1.3890798166197567,
+          "query_absolute_share": 0.11076435174141949,
+          "query_median_absolute_share": 0.5865596358383542,
+          "query_largest_absolute_share": 0.827452511949938,
+          "decode_pass_median_absolute_share": 0.08416196380113142,
+          "prefill_pass_median_absolute_share": 0.29665472379779145,
+          "mixed_pass_median_absolute_share": 0.3532494761624694,
+          "decode_share_of_time": 0.9393194600092463,
+          "prefill_share_of_time": 0.0030309339576421405,
+          "mixed_share_of_time": 0.05764960603311141
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 12.540856284362931,
+          "total_error": -0.00952428468182942,
+          "query_mean_absolute_s": 0.8988314910483132,
+          "query_absolute_share": 0.07167225831054805,
+          "query_median_absolute_share": 0.3561832036548523,
+          "query_largest_absolute_share": 1.147595609820198,
+          "decode_pass_median_absolute_share": 0.08416196380113142,
+          "prefill_pass_median_absolute_share": 2.0572832420342144,
+          "mixed_pass_median_absolute_share": 1.6055992959009466,
+          "decode_share_of_time": 0.9393194600092463,
+          "prefill_share_of_time": 0.0030309339576421405,
+          "mixed_share_of_time": 0.05764960603311141
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 12.540856284362931,
+          "total_error": -0.45910096154172253,
+          "query_mean_absolute_s": 6.8630831355996955,
+          "query_absolute_share": 0.5472579367771925,
+          "query_median_absolute_share": 0.6292746894078742,
+          "query_largest_absolute_share": 0.9220183882361215,
+          "decode_pass_median_absolute_share": 0.6371226964264016,
+          "prefill_pass_median_absolute_share": 0.2862975519691929,
+          "mixed_pass_median_absolute_share": 0.364663323346202,
+          "decode_share_of_time": 0.9393194600092463,
+          "prefill_share_of_time": 0.0030309339576421405,
+          "mixed_share_of_time": 0.05764960603311141
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 12.540856284362931,
+          "total_error": -0.5184644102537858,
+          "query_mean_absolute_s": 6.752997899285257,
+          "query_absolute_share": 0.5384798092061347,
+          "query_median_absolute_share": 0.17237280562360907,
+          "query_largest_absolute_share": 0.6700887381639125,
+          "decode_pass_median_absolute_share": 0.6371226964264016,
+          "prefill_pass_median_absolute_share": 0.9481394855524712,
+          "mixed_pass_median_absolute_share": 0.596559507374335,
+          "decode_share_of_time": 0.9393194600092463,
+          "prefill_share_of_time": 0.0030309339576421405,
+          "mixed_share_of_time": 0.05764960603311141
+        }
+      }
+    },
+    "rec_r2_search_vector_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 23.466560216224345,
+          "total_error": 0.03403982634104308,
+          "query_mean_absolute_s": 0.9272263825240904,
+          "query_absolute_share": 0.03951266713061011,
+          "query_median_absolute_share": 0.05464971658411625,
+          "query_largest_absolute_share": 0.13402724876412941,
+          "decode_pass_median_absolute_share": 0.042978348593674484,
+          "prefill_pass_median_absolute_share": 0.19319547782099528,
+          "mixed_pass_median_absolute_share": 0.17349861514985854,
+          "decode_share_of_time": 0.8424093191084334,
+          "prefill_share_of_time": 0.00015100353135406186,
+          "mixed_share_of_time": 0.1574396773602125
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 23.466560216224345,
+          "total_error": 0.01341143354029306,
+          "query_mean_absolute_s": 0.6591132492630152,
+          "query_absolute_share": 0.02808733973747531,
+          "query_median_absolute_share": 0.03462141387500742,
+          "query_largest_absolute_share": 0.09949985958056443,
+          "decode_pass_median_absolute_share": 0.042978348593674484,
+          "prefill_pass_median_absolute_share": 0.3136922810517399,
+          "mixed_pass_median_absolute_share": 0.15140401509309948,
+          "decode_share_of_time": 0.8424093191084334,
+          "prefill_share_of_time": 0.00015100353135406186,
+          "mixed_share_of_time": 0.1574396773602125
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 23.466560216224345,
+          "total_error": 0.15787823954087776,
+          "query_mean_absolute_s": 7.311361303943677,
+          "query_absolute_share": 0.3115651052636482,
+          "query_median_absolute_share": 0.35328439761166763,
+          "query_largest_absolute_share": 1.230610799443811,
+          "decode_pass_median_absolute_share": 0.1997993908560577,
+          "prefill_pass_median_absolute_share": 0.1944542267861165,
+          "mixed_pass_median_absolute_share": 0.18843877466969527,
+          "decode_share_of_time": 0.8424093191084334,
+          "prefill_share_of_time": 0.00015100353135406186,
+          "mixed_share_of_time": 0.1574396773602125
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 23.466560216224345,
+          "total_error": -0.10673410552755325,
+          "query_mean_absolute_s": 7.631448944560855,
+          "query_absolute_share": 0.32520526546044926,
+          "query_median_absolute_share": 0.3388296182118814,
+          "query_largest_absolute_share": 1.4541399026018997,
+          "decode_pass_median_absolute_share": 0.1997993908560577,
+          "prefill_pass_median_absolute_share": 1.740136529043679,
+          "mixed_pass_median_absolute_share": 1.4409342484763417,
+          "decode_share_of_time": 0.8424093191084334,
+          "prefill_share_of_time": 0.00015100353135406186,
+          "mixed_share_of_time": 0.1574396773602125
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 23.466560216224345,
+          "total_error": 0.19230689462975037,
+          "query_mean_absolute_s": 7.650507362212904,
+          "query_absolute_share": 0.3260174176240575,
+          "query_median_absolute_share": 0.39945150286052067,
+          "query_largest_absolute_share": 1.4075896940480395,
+          "decode_pass_median_absolute_share": 0.2804248439896125,
+          "prefill_pass_median_absolute_share": 0.200888612005137,
+          "mixed_pass_median_absolute_share": 0.1954986362419745,
+          "decode_share_of_time": 0.8424093191084334,
+          "prefill_share_of_time": 0.00015100353135406186,
+          "mixed_share_of_time": 0.1574396773602125
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 23.466560216224345,
+          "total_error": 0.061718487927865606,
+          "query_mean_absolute_s": 7.077520775297756,
+          "query_absolute_share": 0.30160026480593816,
+          "query_median_absolute_share": 0.39258942137785335,
+          "query_largest_absolute_share": 1.2110454128721513,
+          "decode_pass_median_absolute_share": 0.2804248439896125,
+          "prefill_pass_median_absolute_share": 0.9636957632244667,
+          "mixed_pass_median_absolute_share": 0.7207654825468697,
+          "decode_share_of_time": 0.8424093191084334,
+          "prefill_share_of_time": 0.00015100353135406186,
+          "mixed_share_of_time": 0.1574396773602125
+        }
+      }
+    },
+    "rec_r2_search_both_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 15.471958565025746,
+          "total_error": 0.008842662365803333,
+          "query_mean_absolute_s": 0.19305080457475396,
+          "query_absolute_share": 0.012477463907584587,
+          "query_median_absolute_share": 0.07336708741970879,
+          "query_largest_absolute_share": 0.20125928015486347,
+          "decode_pass_median_absolute_share": 0.018985588658921648,
+          "prefill_pass_median_absolute_share": 0.4212138605331253,
+          "mixed_pass_median_absolute_share": 0.23954991473309603,
+          "decode_share_of_time": 0.9361672169221642,
+          "prefill_share_of_time": 0.006234396105377185,
+          "mixed_share_of_time": 0.05759838697245862
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 15.471958565025746,
+          "total_error": -0.003703189210816582,
+          "query_mean_absolute_s": 0.13898690481955214,
+          "query_absolute_share": 0.00898314872260131,
+          "query_median_absolute_share": 0.025090073159386,
+          "query_largest_absolute_share": 0.11129019546178065,
+          "decode_pass_median_absolute_share": 0.018985588658921648,
+          "prefill_pass_median_absolute_share": 0.5216504069597123,
+          "mixed_pass_median_absolute_share": 0.11868429685468265,
+          "decode_share_of_time": 0.9361672169221642,
+          "prefill_share_of_time": 0.006234396105377185,
+          "mixed_share_of_time": 0.05759838697245862
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 15.471958565025746,
+          "total_error": 0.09484288760840265,
+          "query_mean_absolute_s": 1.7612819745458834,
+          "query_absolute_share": 0.11383704054942598,
+          "query_median_absolute_share": 0.6287664424947748,
+          "query_largest_absolute_share": 0.858891688802935,
+          "decode_pass_median_absolute_share": 0.06850137158397672,
+          "prefill_pass_median_absolute_share": 0.4221168629755421,
+          "mixed_pass_median_absolute_share": 0.3276825502738788,
+          "decode_share_of_time": 0.9361672169221642,
+          "prefill_share_of_time": 0.006234396105377185,
+          "mixed_share_of_time": 0.05759838697245862
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 15.471958565025746,
+          "total_error": -0.05212164164337285,
+          "query_mean_absolute_s": 1.6789556549110545,
+          "query_absolute_share": 0.10851603873256961,
+          "query_median_absolute_share": 0.537425659278117,
+          "query_largest_absolute_share": 1.3846183869770703,
+          "decode_pass_median_absolute_share": 0.06850137158397672,
+          "prefill_pass_median_absolute_share": 1.7814266554802143,
+          "mixed_pass_median_absolute_share": 1.9556428817625164,
+          "decode_share_of_time": 0.9361672169221642,
+          "prefill_share_of_time": 0.006234396105377185,
+          "mixed_share_of_time": 0.05759838697245862
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 15.471958565025746,
+          "total_error": -0.5211844687306073,
+          "query_mean_absolute_s": 10.422736335641254,
+          "query_absolute_share": 0.6736533252617237,
+          "query_median_absolute_share": 0.623176963293097,
+          "query_largest_absolute_share": 0.9377137545860786,
+          "decode_pass_median_absolute_share": 0.8019522568644214,
+          "prefill_pass_median_absolute_share": 0.42673276791705317,
+          "mixed_pass_median_absolute_share": 0.33071210297351505,
+          "decode_share_of_time": 0.9361672169221642,
+          "prefill_share_of_time": 0.006234396105377185,
+          "mixed_share_of_time": 0.05759838697245862
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 15.471958565025746,
+          "total_error": -0.619444913991472,
+          "query_mean_absolute_s": 10.27706637807683,
+          "query_absolute_share": 0.6642382304014188,
+          "query_median_absolute_share": 0.34667951292172366,
+          "query_largest_absolute_share": 0.7793453238040823,
+          "decode_pass_median_absolute_share": 0.8019522568644214,
+          "prefill_pass_median_absolute_share": 1.3300591493234035,
+          "mixed_pass_median_absolute_share": 1.2165065749773283,
+          "decode_share_of_time": 0.9361672169221642,
+          "prefill_share_of_time": 0.006234396105377185,
+          "mixed_share_of_time": 0.05759838697245862
+        }
+      }
+    },
+    "rec_r2_search_both_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 24.991335641583905,
+          "total_error": 0.03365587487590105,
+          "query_mean_absolute_s": 0.9115277272993368,
+          "query_absolute_share": 0.03647374995766996,
+          "query_median_absolute_share": 0.046274345608540615,
+          "query_largest_absolute_share": 0.13787560722180958,
+          "decode_pass_median_absolute_share": 0.03623417514267141,
+          "prefill_pass_median_absolute_share": 0.389272373298016,
+          "mixed_pass_median_absolute_share": 0.1905985952401728,
+          "decode_share_of_time": 0.8507309765318045,
+          "prefill_share_of_time": 0.002338997169813725,
+          "mixed_share_of_time": 0.1469300262983816
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 24.991335641583905,
+          "total_error": 0.006402537058683322,
+          "query_mean_absolute_s": 0.4596499656167732,
+          "query_absolute_share": 0.01839237294912507,
+          "query_median_absolute_share": 0.01853011326040975,
+          "query_largest_absolute_share": 0.06370894798507104,
+          "decode_pass_median_absolute_share": 0.03623417514267141,
+          "prefill_pass_median_absolute_share": 0.4267184249476855,
+          "mixed_pass_median_absolute_share": 0.14208931779011014,
+          "decode_share_of_time": 0.8507309765318045,
+          "prefill_share_of_time": 0.002338997169813725,
+          "mixed_share_of_time": 0.1469300262983816
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 24.991335641583905,
+          "total_error": 0.2617311900818238,
+          "query_mean_absolute_s": 8.332215880432484,
+          "query_absolute_share": 0.3334041845513945,
+          "query_median_absolute_share": 0.4274592032441189,
+          "query_largest_absolute_share": 1.0009231430148449,
+          "decode_pass_median_absolute_share": 0.26763816076943914,
+          "prefill_pass_median_absolute_share": 0.38866504378563804,
+          "mixed_pass_median_absolute_share": 0.21333410833166017,
+          "decode_share_of_time": 0.8507309765318045,
+          "prefill_share_of_time": 0.002338997169813725,
+          "mixed_share_of_time": 0.1469300262983816
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 24.991335641583905,
+          "total_error": -0.0575196745076445,
+          "query_mean_absolute_s": 5.961378492037157,
+          "query_absolute_share": 0.23853781076501657,
+          "query_median_absolute_share": 0.24585037661281983,
+          "query_largest_absolute_share": 1.6362020971219495,
+          "decode_pass_median_absolute_share": 0.26763816076943914,
+          "prefill_pass_median_absolute_share": 1.9365065014361362,
+          "mixed_pass_median_absolute_share": 1.7991744377170211,
+          "decode_share_of_time": 0.8507309765318045,
+          "prefill_share_of_time": 0.002338997169813725,
+          "mixed_share_of_time": 0.1469300262983816
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 24.991335641583905,
+          "total_error": 0.18621876195034193,
+          "query_mean_absolute_s": 9.139609488530247,
+          "query_absolute_share": 0.365711125631979,
+          "query_median_absolute_share": 0.48443074092415084,
+          "query_largest_absolute_share": 1.1443429216267846,
+          "decode_pass_median_absolute_share": 0.4364438656969377,
+          "prefill_pass_median_absolute_share": 0.38556053911806754,
+          "mixed_pass_median_absolute_share": 0.21890995083731457,
+          "decode_share_of_time": 0.8507309765318045,
+          "prefill_share_of_time": 0.002338997169813725,
+          "mixed_share_of_time": 0.1469300262983816
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 24.991335641583905,
+          "total_error": -0.027232281401318725,
+          "query_mean_absolute_s": 7.732130214590951,
+          "query_absolute_share": 0.30939243606192873,
+          "query_median_absolute_share": 0.3095656202974952,
+          "query_largest_absolute_share": 1.0404572559083933,
+          "decode_pass_median_absolute_share": 0.4364438656969377,
+          "prefill_pass_median_absolute_share": 1.3955618061299606,
+          "mixed_pass_median_absolute_share": 1.1717760094577288,
+          "decode_share_of_time": 0.8507309765318045,
+          "prefill_share_of_time": 0.002338997169813725,
+          "mixed_share_of_time": 0.1469300262983816
+        }
+      }
+    },
+    "rec_r3_search_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 6.292927870459773,
+          "total_error": 0.00162456092590757,
+          "query_mean_absolute_s": 0.2415905266030823,
+          "query_absolute_share": 0.03839079861969414,
+          "query_median_absolute_share": 0.045993552957521916,
+          "query_largest_absolute_share": 0.31879570754781167,
+          "decode_pass_median_absolute_share": 0.03484080646725741,
+          "prefill_pass_median_absolute_share": 0.2572335808893669,
+          "mixed_pass_median_absolute_share": 0.18712505054462442,
+          "decode_share_of_time": 0.7836905689048994,
+          "prefill_share_of_time": 0.009504099045443748,
+          "mixed_share_of_time": 0.20680533204965687
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 6.292927870459773,
+          "total_error": 0.00162456092590757,
+          "query_mean_absolute_s": 0.2415905266030823,
+          "query_absolute_share": 0.03839079861969414,
+          "query_median_absolute_share": 0.045993552957521916,
+          "query_largest_absolute_share": 0.31879570754781167,
+          "decode_pass_median_absolute_share": 0.03484080646725741,
+          "prefill_pass_median_absolute_share": 0.2572335808893669,
+          "mixed_pass_median_absolute_share": 0.18712505054462442,
+          "decode_share_of_time": 0.7836905689048994,
+          "prefill_share_of_time": 0.009504099045443748,
+          "mixed_share_of_time": 0.20680533204965687
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 6.292927870459773,
+          "total_error": 0.33230929082690763,
+          "query_mean_absolute_s": 2.0911983978566666,
+          "query_absolute_share": 0.3323092908267954,
+          "query_median_absolute_share": 0.509191457858005,
+          "query_largest_absolute_share": 0.7717146125808656,
+          "decode_pass_median_absolute_share": 0.3767630376505637,
+          "prefill_pass_median_absolute_share": 0.2583924197848868,
+          "mixed_pass_median_absolute_share": 0.22604563311912407,
+          "decode_share_of_time": 0.7836905689048994,
+          "prefill_share_of_time": 0.009504099045443748,
+          "mixed_share_of_time": 0.20680533204965687
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 6.292927870459773,
+          "total_error": 0.33230929082690763,
+          "query_mean_absolute_s": 2.0911983978566666,
+          "query_absolute_share": 0.3323092908267954,
+          "query_median_absolute_share": 0.509191457858005,
+          "query_largest_absolute_share": 0.7717146125808656,
+          "decode_pass_median_absolute_share": 0.3767630376505637,
+          "prefill_pass_median_absolute_share": 0.2583924197848868,
+          "mixed_pass_median_absolute_share": 0.22604563311912407,
+          "decode_share_of_time": 0.7836905689048994,
+          "prefill_share_of_time": 0.009504099045443748,
+          "mixed_share_of_time": 0.20680533204965687
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 6.292927870459773,
+          "total_error": 0.1376102701420756,
+          "query_mean_absolute_s": 1.5648899644300753,
+          "query_absolute_share": 0.24867438442699624,
+          "query_median_absolute_share": 0.4071908827434052,
+          "query_largest_absolute_share": 0.7971855677359552,
+          "decode_pass_median_absolute_share": 0.30499062936738597,
+          "prefill_pass_median_absolute_share": 0.26240979202331993,
+          "mixed_pass_median_absolute_share": 0.2161008610470933,
+          "decode_share_of_time": 0.7836905689048994,
+          "prefill_share_of_time": 0.009504099045443748,
+          "mixed_share_of_time": 0.20680533204965687
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 6.292927870459773,
+          "total_error": 0.1376102701420756,
+          "query_mean_absolute_s": 1.5648899644300753,
+          "query_absolute_share": 0.24867438442699624,
+          "query_median_absolute_share": 0.4071908827434052,
+          "query_largest_absolute_share": 0.7971855677359552,
+          "decode_pass_median_absolute_share": 0.30499062936738597,
+          "prefill_pass_median_absolute_share": 0.26240979202331993,
+          "mixed_pass_median_absolute_share": 0.2161008610470933,
+          "decode_share_of_time": 0.7836905689048994,
+          "prefill_share_of_time": 0.009504099045443748,
+          "mixed_share_of_time": 0.20680533204965687
+        }
+      }
+    },
+    "rec_r3_search_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 29.792781426772343,
+          "total_error": 0.0012166125043082676,
+          "query_mean_absolute_s": 0.6581712283307212,
+          "query_absolute_share": 0.02209163417482321,
+          "query_median_absolute_share": 0.02325205513280751,
+          "query_largest_absolute_share": 0.10448839366377564,
+          "decode_pass_median_absolute_share": 0.033892059088350204,
+          "prefill_pass_median_absolute_share": 0.3301455551244532,
+          "mixed_pass_median_absolute_share": 0.18722208196466578,
+          "decode_share_of_time": 0.8562661515261223,
+          "prefill_share_of_time": 0.003232708656918251,
+          "mixed_share_of_time": 0.14050113981695936
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 29.792781426772343,
+          "total_error": 0.0012166125043082676,
+          "query_mean_absolute_s": 0.6581712283307212,
+          "query_absolute_share": 0.02209163417482321,
+          "query_median_absolute_share": 0.02325205513280751,
+          "query_largest_absolute_share": 0.10448839366377564,
+          "decode_pass_median_absolute_share": 0.033892059088350204,
+          "prefill_pass_median_absolute_share": 0.3301455551244532,
+          "mixed_pass_median_absolute_share": 0.18722208196466578,
+          "decode_share_of_time": 0.8562661515261223,
+          "prefill_share_of_time": 0.003232708656918251,
+          "mixed_share_of_time": 0.14050113981695936
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 29.792781426772343,
+          "total_error": 0.03575082815276209,
+          "query_mean_absolute_s": 5.734230589203974,
+          "query_absolute_share": 0.19247046816686594,
+          "query_median_absolute_share": 0.19493324587909205,
+          "query_largest_absolute_share": 1.0333168202459548,
+          "decode_pass_median_absolute_share": 0.08264699483077076,
+          "prefill_pass_median_absolute_share": 0.3280703072856685,
+          "mixed_pass_median_absolute_share": 0.18908223392649998,
+          "decode_share_of_time": 0.8562661515261223,
+          "prefill_share_of_time": 0.003232708656918251,
+          "mixed_share_of_time": 0.14050113981695936
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 29.792781426772343,
+          "total_error": 0.03575082815276209,
+          "query_mean_absolute_s": 5.734230589203974,
+          "query_absolute_share": 0.19247046816686594,
+          "query_median_absolute_share": 0.19493324587909205,
+          "query_largest_absolute_share": 1.0333168202459548,
+          "decode_pass_median_absolute_share": 0.08264699483077076,
+          "prefill_pass_median_absolute_share": 0.3280703072856685,
+          "mixed_pass_median_absolute_share": 0.18908223392649998,
+          "decode_share_of_time": 0.8562661515261223,
+          "prefill_share_of_time": 0.003232708656918251,
+          "mixed_share_of_time": 0.14050113981695936
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 29.792781426772343,
+          "total_error": -0.032002181966263143,
+          "query_mean_absolute_s": 7.868573248513596,
+          "query_absolute_share": 0.2641100586010664,
+          "query_median_absolute_share": 0.23267234914642498,
+          "query_largest_absolute_share": 1.1051944459767922,
+          "decode_pass_median_absolute_share": 0.17638976691013317,
+          "prefill_pass_median_absolute_share": 0.3261327016953148,
+          "mixed_pass_median_absolute_share": 0.193414979174181,
+          "decode_share_of_time": 0.8562661515261223,
+          "prefill_share_of_time": 0.003232708656918251,
+          "mixed_share_of_time": 0.14050113981695936
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 29.792781426772343,
+          "total_error": -0.032002181966263143,
+          "query_mean_absolute_s": 7.868573248513596,
+          "query_absolute_share": 0.2641100586010664,
+          "query_median_absolute_share": 0.23267234914642498,
+          "query_largest_absolute_share": 1.1051944459767922,
+          "decode_pass_median_absolute_share": 0.17638976691013317,
+          "prefill_pass_median_absolute_share": 0.3261327016953148,
+          "mixed_pass_median_absolute_share": 0.193414979174181,
+          "decode_share_of_time": 0.8562661515261223,
+          "prefill_share_of_time": 0.003232708656918251,
+          "mixed_share_of_time": 0.14050113981695936
+        }
+      }
+    },
+    "rec_r3_search_bm25_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 7.878728151363589,
+          "total_error": -0.05035094970624043,
+          "query_mean_absolute_s": 0.6475771346869008,
+          "query_absolute_share": 0.08219310556803809,
+          "query_median_absolute_share": 0.08401724461324525,
+          "query_largest_absolute_share": 0.21409154686878876,
+          "decode_pass_median_absolute_share": 0.08990295934365244,
+          "prefill_pass_median_absolute_share": 0.2776868457042074,
+          "mixed_pass_median_absolute_share": 0.2870772097415986,
+          "decode_share_of_time": 0.8929963411692248,
+          "prefill_share_of_time": 0.004674880494186347,
+          "mixed_share_of_time": 0.10232877833658885
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 7.878728151363589,
+          "total_error": -0.06177473093472763,
+          "query_mean_absolute_s": 0.6094894116488877,
+          "query_absolute_share": 0.07735885791965068,
+          "query_median_absolute_share": 0.043889207053015314,
+          "query_largest_absolute_share": 0.13260478940778375,
+          "decode_pass_median_absolute_share": 0.08990295934365244,
+          "prefill_pass_median_absolute_share": 0.2885214598928964,
+          "mixed_pass_median_absolute_share": 0.20530055773170322,
+          "decode_share_of_time": 0.8929963411692248,
+          "prefill_share_of_time": 0.004674880494186347,
+          "mixed_share_of_time": 0.10232877833658885
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 7.878728151363589,
+          "total_error": 0.19775721336978935,
+          "query_mean_absolute_s": 1.558075324108056,
+          "query_absolute_share": 0.19775721336931734,
+          "query_median_absolute_share": 0.5950285542370974,
+          "query_largest_absolute_share": 0.7963154419114752,
+          "decode_pass_median_absolute_share": 0.07053411359734957,
+          "prefill_pass_median_absolute_share": 0.2756934421590267,
+          "mixed_pass_median_absolute_share": 0.397551055285206,
+          "decode_share_of_time": 0.8929963411692248,
+          "prefill_share_of_time": 0.004674880494186347,
+          "mixed_share_of_time": 0.10232877833658885
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 7.878728151363589,
+          "total_error": 0.035370521925798704,
+          "query_mean_absolute_s": 0.9457632761527648,
+          "query_absolute_share": 0.12004009504872684,
+          "query_median_absolute_share": 0.20299142604915693,
+          "query_largest_absolute_share": 0.8806599581608744,
+          "decode_pass_median_absolute_share": 0.07053411359734957,
+          "prefill_pass_median_absolute_share": 1.3046638111723698,
+          "mixed_pass_median_absolute_share": 1.0797472573094726,
+          "decode_share_of_time": 0.8929963411692248,
+          "prefill_share_of_time": 0.004674880494186347,
+          "mixed_share_of_time": 0.10232877833658885
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 7.878728151363589,
+          "total_error": -0.4046221331246965,
+          "query_mean_absolute_s": 4.840327794073545,
+          "query_absolute_share": 0.6143539542274752,
+          "query_median_absolute_share": 0.5679060047772164,
+          "query_largest_absolute_share": 0.8292848987270899,
+          "decode_pass_median_absolute_share": 0.7877420608383465,
+          "prefill_pass_median_absolute_share": 0.2689666503914925,
+          "mixed_pass_median_absolute_share": 0.38380222352154975,
+          "decode_share_of_time": 0.8929963411692248,
+          "prefill_share_of_time": 0.004674880494186347,
+          "mixed_share_of_time": 0.10232877833658885
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 7.878728151363589,
+          "total_error": -0.5265279125794287,
+          "query_mean_absolute_s": 4.539112896863802,
+          "query_absolute_share": 0.5761225428343036,
+          "query_median_absolute_share": 0.16248826005947037,
+          "query_largest_absolute_share": 0.7797112836420806,
+          "decode_pass_median_absolute_share": 0.7877420608383465,
+          "prefill_pass_median_absolute_share": 1.037168306030621,
+          "mixed_pass_median_absolute_share": 0.7464429114492367,
+          "decode_share_of_time": 0.8929963411692248,
+          "prefill_share_of_time": 0.004674880494186347,
+          "mixed_share_of_time": 0.10232877833658885
+        }
+      }
+    },
+    "rec_r3_search_bm25_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 25.319020532627206,
+          "total_error": 0.02077354484862859,
+          "query_mean_absolute_s": 0.6767396691085807,
+          "query_absolute_share": 0.026728509036773516,
+          "query_median_absolute_share": 0.02871695283548996,
+          "query_largest_absolute_share": 0.06769356859817549,
+          "decode_pass_median_absolute_share": 0.033654132689975046,
+          "prefill_pass_median_absolute_share": 0.2501166955481253,
+          "mixed_pass_median_absolute_share": 0.19285257261396363,
+          "decode_share_of_time": 0.8494263395361242,
+          "prefill_share_of_time": 0.0007894821739544365,
+          "mixed_share_of_time": 0.14978417828992122
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 25.319020532627206,
+          "total_error": 0.0070851185558971075,
+          "query_mean_absolute_s": 0.43359574559830816,
+          "query_absolute_share": 0.01712529696950786,
+          "query_median_absolute_share": 0.014163674056179014,
+          "query_largest_absolute_share": 0.09281031524317951,
+          "decode_pass_median_absolute_share": 0.033654132689975046,
+          "prefill_pass_median_absolute_share": 0.32300329475157014,
+          "mixed_pass_median_absolute_share": 0.1558163207913098,
+          "decode_share_of_time": 0.8494263395361242,
+          "prefill_share_of_time": 0.0007894821739544365,
+          "mixed_share_of_time": 0.14978417828992122
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 25.319020532627206,
+          "total_error": 0.22645691782407207,
+          "query_mean_absolute_s": 7.452194540108687,
+          "query_absolute_share": 0.29433186526727834,
+          "query_median_absolute_share": 0.3673543427561529,
+          "query_largest_absolute_share": 0.9610149163071688,
+          "decode_pass_median_absolute_share": 0.2505221058748407,
+          "prefill_pass_median_absolute_share": 0.25128663796601275,
+          "mixed_pass_median_absolute_share": 0.21737625314293368,
+          "decode_share_of_time": 0.8494263395361242,
+          "prefill_share_of_time": 0.0007894821739544365,
+          "mixed_share_of_time": 0.14978417828992122
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 25.319020532627206,
+          "total_error": 0.03187876438319304,
+          "query_mean_absolute_s": 5.774102451596386,
+          "query_absolute_share": 0.2280539424562503,
+          "query_median_absolute_share": 0.28369824538963795,
+          "query_largest_absolute_share": 0.8386890410956969,
+          "decode_pass_median_absolute_share": 0.2505221058748407,
+          "prefill_pass_median_absolute_share": 1.2873545964224324,
+          "mixed_pass_median_absolute_share": 1.0406851145937657,
+          "decode_share_of_time": 0.8494263395361242,
+          "prefill_share_of_time": 0.0007894821739544365,
+          "mixed_share_of_time": 0.14978417828992122
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 25.319020532627206,
+          "total_error": 0.20106755692108647,
+          "query_mean_absolute_s": 8.525001846066589,
+          "query_absolute_share": 0.3367034611422228,
+          "query_median_absolute_share": 0.43658345055372905,
+          "query_largest_absolute_share": 1.1166330136149258,
+          "decode_pass_median_absolute_share": 0.38359768265536337,
+          "prefill_pass_median_absolute_share": 0.25726706806712807,
+          "mixed_pass_median_absolute_share": 0.222463694067821,
+          "decode_share_of_time": 0.8494263395361242,
+          "prefill_share_of_time": 0.0007894821739544365,
+          "mixed_share_of_time": 0.14978417828992122
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 25.319020532627206,
+          "total_error": 0.054995232587450094,
+          "query_mean_absolute_s": 7.708084664363469,
+          "query_absolute_share": 0.3044385012615511,
+          "query_median_absolute_share": 0.33311038538357085,
+          "query_largest_absolute_share": 0.9670019294324611,
+          "decode_pass_median_absolute_share": 0.38359768265536337,
+          "prefill_pass_median_absolute_share": 1.0350566204040947,
+          "mixed_pass_median_absolute_share": 0.7695169017061492,
+          "decode_share_of_time": 0.8494263395361242,
+          "prefill_share_of_time": 0.0007894821739544365,
+          "mixed_share_of_time": 0.14978417828992122
+        }
+      }
+    },
+    "rec_r3_search_vector_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 4.0690602167714385,
+          "total_error": -0.026592874369635422,
+          "query_mean_absolute_s": 0.25736190938478615,
+          "query_absolute_share": 0.0632484887601365,
+          "query_median_absolute_share": 0.06607714082035596,
+          "query_largest_absolute_share": 0.1806928789192849,
+          "decode_pass_median_absolute_share": 0.0662247823003456,
+          "prefill_pass_median_absolute_share": 0.2871229079976928,
+          "mixed_pass_median_absolute_share": 0.2235058090087307,
+          "decode_share_of_time": 0.8611975832530213,
+          "prefill_share_of_time": 0.004850321743574459,
+          "mixed_share_of_time": 0.13395209500340438
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 4.0690602167714385,
+          "total_error": -0.04789843870988364,
+          "query_mean_absolute_s": 0.21728227694753197,
+          "query_absolute_share": 0.05339863884342646,
+          "query_median_absolute_share": 0.026042096982039936,
+          "query_largest_absolute_share": 0.11681221468808478,
+          "decode_pass_median_absolute_share": 0.0662247823003456,
+          "prefill_pass_median_absolute_share": 0.29265898777326055,
+          "mixed_pass_median_absolute_share": 0.11399387016415556,
+          "decode_share_of_time": 0.8611975832530213,
+          "prefill_share_of_time": 0.004850321743574459,
+          "mixed_share_of_time": 0.13395209500340438
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 4.0690602167714385,
+          "total_error": 0.2484359926516646,
+          "query_mean_absolute_s": 1.0109010141145933,
+          "query_absolute_share": 0.2484359926520545,
+          "query_median_absolute_share": 0.609246402654432,
+          "query_largest_absolute_share": 0.8285938916243015,
+          "decode_pass_median_absolute_share": 0.12818512165427146,
+          "prefill_pass_median_absolute_share": 0.28667494860558546,
+          "mixed_pass_median_absolute_share": 0.33202872919373194,
+          "decode_share_of_time": 0.8611975832530213,
+          "prefill_share_of_time": 0.004850321743574459,
+          "mixed_share_of_time": 0.13395209500340438
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 4.0690602167714385,
+          "total_error": -0.0248628240585963,
+          "query_mean_absolute_s": 0.7797823655310769,
+          "query_absolute_share": 0.19163696873225214,
+          "query_median_absolute_share": 0.36645987747207154,
+          "query_largest_absolute_share": 0.9330168623811749,
+          "decode_pass_median_absolute_share": 0.12818512165427146,
+          "prefill_pass_median_absolute_share": 1.7628195154821062,
+          "mixed_pass_median_absolute_share": 1.5740410878668523,
+          "decode_share_of_time": 0.8611975832530213,
+          "prefill_share_of_time": 0.004850321743574459,
+          "mixed_share_of_time": 0.13395209500340438
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 4.0690602167714385,
+          "total_error": -0.3386314854463536,
+          "query_mean_absolute_s": 2.5772155631724503,
+          "query_absolute_share": 0.6333687450851557,
+          "query_median_absolute_share": 0.6195796793081034,
+          "query_largest_absolute_share": 0.8632532559100147,
+          "decode_pass_median_absolute_share": 0.776750854413278,
+          "prefill_pass_median_absolute_share": 0.2843851010099461,
+          "mixed_pass_median_absolute_share": 0.33281844089125795,
+          "decode_share_of_time": 0.8611975832530213,
+          "prefill_share_of_time": 0.004850321743574459,
+          "mixed_share_of_time": 0.13395209500340438
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 4.0690602167714385,
+          "total_error": -0.4735067385962918,
+          "query_mean_absolute_s": 2.2266976075796703,
+          "query_absolute_share": 0.5472265066026551,
+          "query_median_absolute_share": 0.16482449855944847,
+          "query_largest_absolute_share": 0.7751117392861064,
+          "decode_pass_median_absolute_share": 0.776750854413278,
+          "prefill_pass_median_absolute_share": 0.9625831461894707,
+          "mixed_pass_median_absolute_share": 0.6127400282629638,
+          "decode_share_of_time": 0.8611975832530213,
+          "prefill_share_of_time": 0.004850321743574459,
+          "mixed_share_of_time": 0.13395209500340438
+        }
+      }
+    },
+    "rec_r3_search_vector_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.236492016828233,
+          "total_error": 0.020152054937937258,
+          "query_mean_absolute_s": 0.7931912135647622,
+          "query_absolute_share": 0.030232365403728746,
+          "query_median_absolute_share": 0.038277156766092654,
+          "query_largest_absolute_share": 0.12529302991148586,
+          "decode_pass_median_absolute_share": 0.03178633089204712,
+          "prefill_pass_median_absolute_share": 0.1786894873015989,
+          "mixed_pass_median_absolute_share": 0.18105057720502132,
+          "decode_share_of_time": 0.8733048554119309,
+          "prefill_share_of_time": 0.0004946351127837036,
+          "mixed_share_of_time": 0.1262005094752853
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.236492016828233,
+          "total_error": 0.002812333695223934,
+          "query_mean_absolute_s": 0.4990966027247588,
+          "query_absolute_share": 0.0190229929521308,
+          "query_median_absolute_share": 0.01873088282247395,
+          "query_largest_absolute_share": 0.08887583206276935,
+          "decode_pass_median_absolute_share": 0.03178633089204712,
+          "prefill_pass_median_absolute_share": 0.199157221422261,
+          "mixed_pass_median_absolute_share": 0.14257185028373964,
+          "decode_share_of_time": 0.8733048554119309,
+          "prefill_share_of_time": 0.0004946351127837036,
+          "mixed_share_of_time": 0.1262005094752853
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.236492016828233,
+          "total_error": 0.21924802004325827,
+          "query_mean_absolute_s": 7.207699585200425,
+          "query_absolute_share": 0.2747204001425715,
+          "query_median_absolute_share": 0.30136403043827936,
+          "query_largest_absolute_share": 1.1283479301201291,
+          "decode_pass_median_absolute_share": 0.20805961758916358,
+          "prefill_pass_median_absolute_share": 0.1768505360667529,
+          "mixed_pass_median_absolute_share": 0.20293724829608062,
+          "decode_share_of_time": 0.8733048554119309,
+          "prefill_share_of_time": 0.0004946351127837036,
+          "mixed_share_of_time": 0.1262005094752853
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.236492016828233,
+          "total_error": -0.0031786297294956745,
+          "query_mean_absolute_s": 6.255834828775795,
+          "query_absolute_share": 0.2384402161982355,
+          "query_median_absolute_share": 0.27703268034132567,
+          "query_largest_absolute_share": 0.8539460805255468,
+          "decode_pass_median_absolute_share": 0.20805961758916358,
+          "prefill_pass_median_absolute_share": 1.8872581360851846,
+          "mixed_pass_median_absolute_share": 1.4769480503063335,
+          "decode_share_of_time": 0.8733048554119309,
+          "prefill_share_of_time": 0.0004946351127837036,
+          "mixed_share_of_time": 0.1262005094752853
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 26.236492016828233,
+          "total_error": 0.13587276703342122,
+          "query_mean_absolute_s": 9.11650849000766,
+          "query_absolute_share": 0.347474368301993,
+          "query_median_absolute_share": 0.38136570943517106,
+          "query_largest_absolute_share": 1.2932510360465175,
+          "decode_pass_median_absolute_share": 0.40971344735755344,
+          "prefill_pass_median_absolute_share": 0.17017195118281897,
+          "mixed_pass_median_absolute_share": 0.21242765244481626,
+          "decode_share_of_time": 0.8733048554119309,
+          "prefill_share_of_time": 0.0004946351127837036,
+          "mixed_share_of_time": 0.1262005094752853
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 26.236492016828233,
+          "total_error": 0.026103353991295375,
+          "query_mean_absolute_s": 8.096365509955103,
+          "query_absolute_share": 0.30859176999585386,
+          "query_median_absolute_share": 0.30548484455640046,
+          "query_largest_absolute_share": 1.1578314269374326,
+          "decode_pass_median_absolute_share": 0.40971344735755344,
+          "prefill_pass_median_absolute_share": 0.9564793410547179,
+          "mixed_pass_median_absolute_share": 0.6960921282213078,
+          "decode_share_of_time": 0.8733048554119309,
+          "prefill_share_of_time": 0.0004946351127837036,
+          "mixed_share_of_time": 0.1262005094752853
+        }
+      }
+    },
+    "rec_r3_search_both_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.0363182440632626,
+          "total_error": 0.013922286068646095,
+          "query_mean_absolute_s": 0.16544470792020746,
+          "query_absolute_share": 0.0544885926380385,
+          "query_median_absolute_share": 0.08508618408490731,
+          "query_largest_absolute_share": 0.22249682979454188,
+          "decode_pass_median_absolute_share": 0.03835709248845123,
+          "prefill_pass_median_absolute_share": 0.3499793253785528,
+          "mixed_pass_median_absolute_share": 0.2577136456757761,
+          "decode_share_of_time": 0.7619011066231646,
+          "prefill_share_of_time": 0.01335735303298466,
+          "mixed_share_of_time": 0.22474154034385097
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.0363182440632626,
+          "total_error": -0.035418689354256516,
+          "query_mean_absolute_s": 0.12371873838086414,
+          "query_absolute_share": 0.04074630142040092,
+          "query_median_absolute_share": 0.02474175955914981,
+          "query_largest_absolute_share": 0.0938499839998926,
+          "decode_pass_median_absolute_share": 0.03835709248845123,
+          "prefill_pass_median_absolute_share": 0.45736945066884216,
+          "mixed_pass_median_absolute_share": 0.12131940323350779,
+          "decode_share_of_time": 0.7619011066231646,
+          "prefill_share_of_time": 0.01335735303298466,
+          "mixed_share_of_time": 0.22474154034385097
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.0363182440632626,
+          "total_error": 0.32452913310375764,
+          "query_mean_absolute_s": 0.9853737275730571,
+          "query_absolute_share": 0.32452913310378495,
+          "query_median_absolute_share": 0.5989332838357926,
+          "query_largest_absolute_share": 0.7843164117019973,
+          "decode_pass_median_absolute_share": 0.15886753258224015,
+          "prefill_pass_median_absolute_share": 0.35099346551906346,
+          "mixed_pass_median_absolute_share": 0.356621268468004,
+          "decode_share_of_time": 0.7619011066231646,
+          "prefill_share_of_time": 0.01335735303298466,
+          "mixed_share_of_time": 0.22474154034385097
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.0363182440632626,
+          "total_error": -0.25346058577381925,
+          "query_mean_absolute_s": 1.046290476715744,
+          "query_absolute_share": 0.3445918354446196,
+          "query_median_absolute_share": 0.6182334753352605,
+          "query_largest_absolute_share": 1.4302019608158216,
+          "decode_pass_median_absolute_share": 0.15886753258224015,
+          "prefill_pass_median_absolute_share": 1.8864353215609941,
+          "mixed_pass_median_absolute_share": 2.022826551248517,
+          "decode_share_of_time": 0.7619011066231646,
+          "prefill_share_of_time": 0.01335735303298466,
+          "mixed_share_of_time": 0.22474154034385097
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.0363182440632626,
+          "total_error": -0.07031083630790824,
+          "query_mean_absolute_s": 1.507348771010675,
+          "query_absolute_share": 0.4964396515279342,
+          "query_median_absolute_share": 0.5641651244237399,
+          "query_largest_absolute_share": 0.8208493239256596,
+          "decode_pass_median_absolute_share": 0.7701206274350432,
+          "prefill_pass_median_absolute_share": 0.3561774763988562,
+          "mixed_pass_median_absolute_share": 0.34538789526297836,
+          "decode_share_of_time": 0.7619011066231646,
+          "prefill_share_of_time": 0.01335735303298466,
+          "mixed_share_of_time": 0.22474154034385097
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.0363182440632626,
+          "total_error": -0.4567546089805343,
+          "query_mean_absolute_s": 1.50264583774911,
+          "query_absolute_share": 0.49489075813681477,
+          "query_median_absolute_share": 0.29813867468572725,
+          "query_largest_absolute_share": 0.8561809013612782,
+          "decode_pass_median_absolute_share": 0.7701206274350432,
+          "prefill_pass_median_absolute_share": 1.3744127310129202,
+          "mixed_pass_median_absolute_share": 1.2660524298862592,
+          "decode_share_of_time": 0.7619011066231646,
+          "prefill_share_of_time": 0.01335735303298466,
+          "mixed_share_of_time": 0.22474154034385097
+        }
+      }
+    },
+    "rec_r3_search_both_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 23.61921943440849,
+          "total_error": 0.028714927298805426,
+          "query_mean_absolute_s": 0.8188452613173531,
+          "query_absolute_share": 0.034668599594974675,
+          "query_median_absolute_share": 0.04275158253577208,
+          "query_largest_absolute_share": 0.104741950002634,
+          "decode_pass_median_absolute_share": 0.033345932485937674,
+          "prefill_pass_median_absolute_share": 0.2051184097158437,
+          "mixed_pass_median_absolute_share": 0.18778982896527455,
+          "decode_share_of_time": 0.8654941296355135,
+          "prefill_share_of_time": 0.0003144181644647894,
+          "mixed_share_of_time": 0.13419145220002188
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 23.61921943440849,
+          "total_error": 0.0030729906034245857,
+          "query_mean_absolute_s": 0.4087914429171551,
+          "query_absolute_share": 0.01730757631734548,
+          "query_median_absolute_share": 0.011770636454478449,
+          "query_largest_absolute_share": 0.04155249468586079,
+          "decode_pass_median_absolute_share": 0.033345932485937674,
+          "prefill_pass_median_absolute_share": 0.23209651783125174,
+          "mixed_pass_median_absolute_share": 0.1264607893165537,
+          "decode_share_of_time": 0.8654941296355135,
+          "prefill_share_of_time": 0.0003144181644647894,
+          "mixed_share_of_time": 0.13419145220002188
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 23.61921943440849,
+          "total_error": 0.3009337945168258,
+          "query_mean_absolute_s": 7.48736664712747,
+          "query_absolute_share": 0.31700313670060837,
+          "query_median_absolute_share": 0.44794646408674177,
+          "query_largest_absolute_share": 0.9704896165488511,
+          "decode_pass_median_absolute_share": 0.29317019884478246,
+          "prefill_pass_median_absolute_share": 0.20479839095186875,
+          "mixed_pass_median_absolute_share": 0.2273650481430022,
+          "decode_share_of_time": 0.8654941296355135,
+          "prefill_share_of_time": 0.0003144181644647894,
+          "mixed_share_of_time": 0.13419145220002188
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 23.61921943440849,
+          "total_error": 0.0005591939944296076,
+          "query_mean_absolute_s": 4.551205726837456,
+          "query_absolute_share": 0.19269077623315747,
+          "query_median_absolute_share": 0.22267507749164672,
+          "query_largest_absolute_share": 0.9190833361163507,
+          "decode_pass_median_absolute_share": 0.29317019884478246,
+          "prefill_pass_median_absolute_share": 2.2544387170664884,
+          "mixed_pass_median_absolute_share": 1.8762853309377105,
+          "decode_share_of_time": 0.8654941296355135,
+          "prefill_share_of_time": 0.0003144181644647894,
+          "mixed_share_of_time": 0.13419145220002188
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 23.61921943440849,
+          "total_error": 0.22584305650531378,
+          "query_mean_absolute_s": 9.132343776530524,
+          "query_absolute_share": 0.3866488391748674,
+          "query_median_absolute_share": 0.5280192190007635,
+          "query_largest_absolute_share": 1.1143419099018665,
+          "decode_pass_median_absolute_share": 0.465996598434157,
+          "prefill_pass_median_absolute_share": 0.20316254134103606,
+          "mixed_pass_median_absolute_share": 0.23409767697651268,
+          "decode_share_of_time": 0.8654941296355135,
+          "prefill_share_of_time": 0.0003144181644647894,
+          "mixed_share_of_time": 0.13419145220002188
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 23.61921943440849,
+          "total_error": 0.025012678300101676,
+          "query_mean_absolute_s": 6.676312809762896,
+          "query_absolute_share": 0.2826644135426776,
+          "query_median_absolute_share": 0.28019352127718444,
+          "query_largest_absolute_share": 0.9315012532500649,
+          "decode_pass_median_absolute_share": 0.465996598434157,
+          "prefill_pass_median_absolute_share": 1.5298500798886432,
+          "mixed_pass_median_absolute_share": 1.201551122610308,
+          "decode_share_of_time": 0.8654941296355135,
+          "prefill_share_of_time": 0.0003144181644647894,
+          "mixed_share_of_time": 0.13419145220002188
+        }
+      }
+    },
+    "match_c1_search_bm25_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 17.72564340433632,
+          "total_error": -0.09776211953560254,
+          "query_mean_absolute_s": 1.732896469340271,
+          "query_absolute_share": 0.09776211953560661,
+          "query_median_absolute_share": 0.10607976641319443,
+          "query_largest_absolute_share": 0.16521387115676828,
+          "decode_pass_median_absolute_share": 0.11462634627839022,
+          "prefill_pass_median_absolute_share": 0.23969657223674284,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9579399489666857,
+          "prefill_share_of_time": 0.04206005103331446,
+          "mixed_share_of_time": 0.0
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 17.72564340433632,
+          "total_error": -0.102191594968699,
+          "query_mean_absolute_s": 1.8114117713356048,
+          "query_absolute_share": 0.10219159496870293,
+          "query_median_absolute_share": 0.11434735055442366,
+          "query_largest_absolute_share": 0.17785882874903955,
+          "decode_pass_median_absolute_share": 0.11462634627839022,
+          "prefill_pass_median_absolute_share": 0.2182137097071588,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9579399489666857,
+          "prefill_share_of_time": 0.04206005103331446,
+          "mixed_share_of_time": 0.0
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 17.72564340433632,
+          "total_error": 0.06646765841855617,
+          "query_mean_absolute_s": 1.178182011053073,
+          "query_absolute_share": 0.06646765841881053,
+          "query_median_absolute_share": 0.10349317555805237,
+          "query_largest_absolute_share": 0.12577968618426463,
+          "decode_pass_median_absolute_share": 0.09045386491786146,
+          "prefill_pass_median_absolute_share": 0.23815881938568526,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9579399489666857,
+          "prefill_share_of_time": 0.04206005103331446,
+          "mixed_share_of_time": 0.0
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 17.72564340433632,
+          "total_error": 0.0035035797105977817,
+          "query_mean_absolute_s": 0.6159202793454654,
+          "query_absolute_share": 0.03474741453925374,
+          "query_median_absolute_share": 0.04317532170555065,
+          "query_largest_absolute_share": 0.23298090348099568,
+          "decode_pass_median_absolute_share": 0.09045386491786146,
+          "prefill_pass_median_absolute_share": 1.3783976478647855,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9579399489666857,
+          "prefill_share_of_time": 0.04206005103331446,
+          "mixed_share_of_time": 0.0
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 17.72564340433632,
+          "total_error": -0.75205271939441,
+          "query_mean_absolute_s": 13.330618325248704,
+          "query_absolute_share": 0.7520527193945191,
+          "query_median_absolute_share": 0.7142618130702126,
+          "query_largest_absolute_share": 0.7891448862093984,
+          "decode_pass_median_absolute_share": 0.7833906341729364,
+          "prefill_pass_median_absolute_share": 0.23513077240802502,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9579399489666857,
+          "prefill_share_of_time": 0.04206005103331446,
+          "mixed_share_of_time": 0.0
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 17.72564340433632,
+          "total_error": -0.799320663733249,
+          "query_mean_absolute_s": 14.16847305105496,
+          "query_absolute_share": 0.7993206637333566,
+          "query_median_absolute_share": 0.802909305806661,
+          "query_largest_absolute_share": 0.8407881297223633,
+          "decode_pass_median_absolute_share": 0.7833906341729364,
+          "prefill_pass_median_absolute_share": 1.0461636697938774,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9579399489666857,
+          "prefill_share_of_time": 0.04206005103331446,
+          "mixed_share_of_time": 0.0
+        }
+      }
+    },
+    "match_c1_search_bm25_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 135.0487465071696,
+          "total_error": -0.09762558348177663,
+          "query_mean_absolute_s": 13.184212676245284,
+          "query_absolute_share": 0.0976255834817787,
+          "query_median_absolute_share": 0.10000194096178996,
+          "query_largest_absolute_share": 0.1180414418214323,
+          "decode_pass_median_absolute_share": 0.10657607971963796,
+          "prefill_pass_median_absolute_share": 0.24469798455073405,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9733653939767378,
+          "prefill_share_of_time": 0.026634606023262095,
+          "mixed_share_of_time": 0.0
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 135.0487465071696,
+          "total_error": -0.1001972524276531,
+          "query_mean_absolute_s": 13.531513343817318,
+          "query_absolute_share": 0.10019725242765519,
+          "query_median_absolute_share": 0.10279455387573386,
+          "query_largest_absolute_share": 0.11878669752583725,
+          "decode_pass_median_absolute_share": 0.10657607971963796,
+          "prefill_pass_median_absolute_share": 0.24236191697108,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9733653939767378,
+          "prefill_share_of_time": 0.026634606023262095,
+          "mixed_share_of_time": 0.0
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 135.0487465071696,
+          "total_error": 0.05565480790888078,
+          "query_mean_absolute_s": 8.38137452897083,
+          "query_absolute_share": 0.062061846153646856,
+          "query_median_absolute_share": 0.062402765167764794,
+          "query_largest_absolute_share": 0.10768583032217442,
+          "decode_pass_median_absolute_share": 0.07442111476923724,
+          "prefill_pass_median_absolute_share": 0.24500342037189624,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9733653939767378,
+          "prefill_share_of_time": 0.026634606023262095,
+          "mixed_share_of_time": 0.0
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 135.0487465071696,
+          "total_error": 0.0190990648271796,
+          "query_mean_absolute_s": 6.1737302512406655,
+          "query_absolute_share": 0.04571482824472491,
+          "query_median_absolute_share": 0.044219063641177885,
+          "query_largest_absolute_share": 0.3647728967000623,
+          "decode_pass_median_absolute_share": 0.07442111476923724,
+          "prefill_pass_median_absolute_share": 1.3479066583340449,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9733653939767378,
+          "prefill_share_of_time": 0.026634606023262095,
+          "mixed_share_of_time": 0.0
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 135.0487465071696,
+          "total_error": -0.7693412263357857,
+          "query_mean_absolute_s": 103.89856825294595,
+          "query_absolute_share": 0.7693412263358539,
+          "query_median_absolute_share": 0.7681583789527497,
+          "query_largest_absolute_share": 0.7887587726536008,
+          "decode_pass_median_absolute_share": 0.7868130696797403,
+          "prefill_pass_median_absolute_share": 0.24355480460797732,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9733653939767378,
+          "prefill_share_of_time": 0.026634606023262095,
+          "mixed_share_of_time": 0.0
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 135.0487465071696,
+          "total_error": -0.7967840932006406,
+          "query_mean_absolute_s": 107.60469302360707,
+          "query_absolute_share": 0.7967840932007038,
+          "query_median_absolute_share": 0.7965380005800389,
+          "query_largest_absolute_share": 0.8657065477093425,
+          "decode_pass_median_absolute_share": 0.7868130696797403,
+          "prefill_pass_median_absolute_share": 1.0424438370192066,
+          "mixed_pass_median_absolute_share": null,
+          "decode_share_of_time": 0.9733653939767378,
+          "prefill_share_of_time": 0.026634606023262095,
+          "mixed_share_of_time": 0.0
+        }
+      }
+    },
+    "match_c32_search_bm25_off": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.4640410577689904,
+          "total_error": 0.004980424324046551,
+          "query_mean_absolute_s": 0.3571515892242067,
+          "query_absolute_share": 0.10310258546826492,
+          "query_median_absolute_share": 0.2318202363983904,
+          "query_largest_absolute_share": 0.43624677626793534,
+          "decode_pass_median_absolute_share": 0.08878297954127373,
+          "prefill_pass_median_absolute_share": 0.3593753104301469,
+          "mixed_pass_median_absolute_share": 0.2738576587349711,
+          "decode_share_of_time": 0.7630095663423452,
+          "prefill_share_of_time": 0.00878695496251406,
+          "mixed_share_of_time": 0.22820347869514077
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.4640410577689904,
+          "total_error": -0.01976121637937578,
+          "query_mean_absolute_s": 0.29440910545764537,
+          "query_absolute_share": 0.08499007388996094,
+          "query_median_absolute_share": 0.1548517811231585,
+          "query_largest_absolute_share": 0.31675279486843566,
+          "decode_pass_median_absolute_share": 0.08878297954127373,
+          "prefill_pass_median_absolute_share": 0.41580550071910705,
+          "mixed_pass_median_absolute_share": 0.20013384623498232,
+          "decode_share_of_time": 0.7630095663423452,
+          "prefill_share_of_time": 0.00878695496251406,
+          "mixed_share_of_time": 0.22820347869514077
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.4640410577689904,
+          "total_error": 0.3269433978137266,
+          "query_mean_absolute_s": 1.1325453535942513,
+          "query_absolute_share": 0.3269433978140154,
+          "query_median_absolute_share": 0.9759128546297096,
+          "query_largest_absolute_share": 1.7575436606720802,
+          "decode_pass_median_absolute_share": 0.08084672042080934,
+          "prefill_pass_median_absolute_share": 0.36037479127446514,
+          "mixed_pass_median_absolute_share": 0.5572305343634426,
+          "decode_share_of_time": 0.7630095663423452,
+          "prefill_share_of_time": 0.00878695496251406,
+          "mixed_share_of_time": 0.22820347869514077
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.4640410577689904,
+          "total_error": -0.02475391626874124,
+          "query_mean_absolute_s": 0.6614810920849159,
+          "query_absolute_share": 0.1909564814774282,
+          "query_median_absolute_share": 0.3827805321962867,
+          "query_largest_absolute_share": 0.9607203692971734,
+          "decode_pass_median_absolute_share": 0.08084672042080934,
+          "prefill_pass_median_absolute_share": 1.2479642415858794,
+          "mixed_pass_median_absolute_share": 0.8232071579551472,
+          "decode_share_of_time": 0.7630095663423452,
+          "prefill_share_of_time": 0.00878695496251406,
+          "mixed_share_of_time": 0.22820347869514077
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 3.4640410577689904,
+          "total_error": -0.039313304457537224,
+          "query_mean_absolute_s": 2.352893531659474,
+          "query_absolute_share": 0.6792337309000742,
+          "query_median_absolute_share": 1.4039383489361352,
+          "query_largest_absolute_share": 2.7658668920489253,
+          "decode_pass_median_absolute_share": 0.785982968698948,
+          "prefill_pass_median_absolute_share": 0.36548386778580544,
+          "mixed_pass_median_absolute_share": 0.7703143267295235,
+          "decode_share_of_time": 0.7630095663423452,
+          "prefill_share_of_time": 0.00878695496251406,
+          "mixed_share_of_time": 0.22820347869514077
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 3.4640410577689904,
+          "total_error": -0.30333700507063033,
+          "query_mean_absolute_s": 1.8749178591685631,
+          "query_absolute_share": 0.5412516271894589,
+          "query_median_absolute_share": 0.540593159465226,
+          "query_largest_absolute_share": 2.1676813907682058,
+          "decode_pass_median_absolute_share": 0.785982968698948,
+          "prefill_pass_median_absolute_share": 1.0302510848940323,
+          "mixed_pass_median_absolute_share": 0.43195714066393354,
+          "decode_share_of_time": 0.7630095663423452,
+          "prefill_share_of_time": 0.00878695496251406,
+          "mixed_share_of_time": 0.22820347869514077
+        }
+      }
+    },
+    "match_c32_search_bm25_on": {
+      "equation 3": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 22.194539672433397,
+          "total_error": 0.033342634910869196,
+          "query_mean_absolute_s": 0.86899854232182,
+          "query_absolute_share": 0.03915370875662514,
+          "query_median_absolute_share": 0.0881696796863784,
+          "query_largest_absolute_share": 0.18972574050933042,
+          "decode_pass_median_absolute_share": 0.03753883679041559,
+          "prefill_pass_median_absolute_share": 0.2112664556768562,
+          "mixed_pass_median_absolute_share": 0.15725519794942402,
+          "decode_share_of_time": 0.81673245234865,
+          "prefill_share_of_time": 3.364200406372189e-05,
+          "mixed_share_of_time": 0.18323390564728623
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 22.194539672433397,
+          "total_error": 0.017309879148738716,
+          "query_mean_absolute_s": 0.7207026712357041,
+          "query_absolute_share": 0.03247207114328433,
+          "query_median_absolute_share": 0.06328181690507013,
+          "query_largest_absolute_share": 0.15447881359585083,
+          "decode_pass_median_absolute_share": 0.03753883679041559,
+          "prefill_pass_median_absolute_share": 0.2879291915746961,
+          "mixed_pass_median_absolute_share": 0.11327993329747753,
+          "decode_share_of_time": 0.81673245234865,
+          "prefill_share_of_time": 3.364200406372189e-05,
+          "mixed_share_of_time": 0.18323390564728623
+        }
+      },
+      "fixed and writers": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 22.194539672433397,
+          "total_error": 0.269813082072468,
+          "query_mean_absolute_s": 7.291771708738702,
+          "query_absolute_share": 0.32853899275934983,
+          "query_median_absolute_share": 0.47959677693097424,
+          "query_largest_absolute_share": 2.095533177640801,
+          "decode_pass_median_absolute_share": 0.22169978950875108,
+          "prefill_pass_median_absolute_share": 0.21249701091716633,
+          "mixed_pass_median_absolute_share": 0.2527446327771299,
+          "decode_share_of_time": 0.81673245234865,
+          "prefill_share_of_time": 3.364200406372189e-05,
+          "mixed_share_of_time": 0.18323390564728623
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 22.194539672433397,
+          "total_error": 0.041910769268226566,
+          "query_mean_absolute_s": 4.867159010639536,
+          "query_absolute_share": 0.2192953349099987,
+          "query_median_absolute_share": 0.24933411662234833,
+          "query_largest_absolute_share": 1.7431401523264942,
+          "decode_pass_median_absolute_share": 0.22169978950875108,
+          "prefill_pass_median_absolute_share": 1.30224197280866,
+          "mixed_pass_median_absolute_share": 0.8522757922405453,
+          "decode_share_of_time": 0.81673245234865,
+          "prefill_share_of_time": 3.364200406372189e-05,
+          "mixed_share_of_time": 0.18323390564728623
+        }
+      },
+      "per decode row": {
+        "shell g": {
+          "queries": 100,
+          "measured_s_per_query": 22.194539672433397,
+          "total_error": 0.4112042072599258,
+          "query_mean_absolute_s": 11.135128823553382,
+          "query_absolute_share": 0.5017057793446241,
+          "query_median_absolute_share": 1.0325784857669218,
+          "query_largest_absolute_share": 3.3989639781755403,
+          "decode_pass_median_absolute_share": 0.42976145329667237,
+          "prefill_pass_median_absolute_share": 0.2187872774189355,
+          "mixed_pass_median_absolute_share": 0.420527906965288,
+          "decode_share_of_time": 0.81673245234865,
+          "prefill_share_of_time": 3.364200406372189e-05,
+          "mixed_share_of_time": 0.18323390564728623
+        },
+        "setup g": {
+          "queries": 100,
+          "measured_s_per_query": 22.194539672433397,
+          "total_error": 0.24011500755466675,
+          "query_mean_absolute_s": 9.886290044142681,
+          "query_absolute_share": 0.44543794059499636,
+          "query_median_absolute_share": 0.7468979669911673,
+          "query_largest_absolute_share": 3.1344179981857705,
+          "decode_pass_median_absolute_share": 0.42976145329667237,
+          "prefill_pass_median_absolute_share": 1.0368728471472286,
+          "mixed_pass_median_absolute_share": 0.4687355259671138,
+          "decode_share_of_time": 0.81673245234865,
+          "prefill_share_of_time": 3.364200406372189e-05,
+          "mixed_share_of_time": 0.18323390564728623
+        }
+      }
+    }
+  }
+}

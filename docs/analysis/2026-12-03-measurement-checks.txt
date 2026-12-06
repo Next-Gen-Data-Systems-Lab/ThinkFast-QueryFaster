@@ -1,0 +1,40 @@
+
+ovh1_1on classify
+PASS  pass numbers are 0..n-1: 52814 passes
+PASS  every pass with tokens has every GPU stretch: 52763 with tokens, 0 missing one, first []
+PASS  no negative time: 0 values, 0 passes
+PASS  totals match vLLM's pass log: passes 52763 vs 52763; reading requests, read tokens, writing requests, written tokens [6036, 3173325, 1036849, 1036849] vs [6036, 3173325, 1036849, 1036849]
+PASS  each pass matches vLLM's pass log: 0 passes differ
+PASS  reasoning off: every request is in the passes: 3028 of 3028
+PASS  reasoning off: first pass starts at the cached prefix: 3028 of 3028
+PASS  reasoning off: tokens read add up to the prompt: 3028 of 3028
+PASS  reasoning off: one writing pass per further token: 3028 of 3028; passes beyond that: median 1  p90 1  p99 1  max 1
+      reasoning off: unformatted tokens minus reasoning tokens: median 0  p90 0  p99 0  max 0  min 0
+      reasoning off: request time by passes minus vLLM's own, seconds: median 0.0005263  p90 0.0006367  p99 0.0008511  max 0.00123
+PASS  reasoning on: every request is in the passes: 2976 of 2976
+PASS  reasoning on: first pass starts at the cached prefix: 2976 of 2976
+PASS  reasoning on: tokens read add up to the prompt: 2976 of 2976
+PASS  reasoning on: one writing pass per further token: 2976 of 2976; passes beyond that: median 1  p90 1  p99 1  max 1
+      reasoning on: unformatted tokens minus reasoning tokens: median 1  p90 1  p99 1  max 1  min 0
+      reasoning on: request time by passes minus vLLM's own, seconds: median 0.0005389  p90 0.000608  p99 0.0007337  max 0.001569
+PASS  GPU stretches add up to the time between the first and last pass: 450.63 s of stretches, 450.61 s of clock, ratio 1.0000
+PASS  a pass's GPU time fits between its schedule and its output: 0 of 52763 exceed by 2 ms
+PASS  a pass's engine-loop time fits in the pass: 0 of 52814
+      share of GPU-queue time: between 1.3%  prepare 2.0%  forward 86.5%  wait 0.9%  logits 6.1%  mask 0.1%  sample 3.1%
+      engine-loop seconds per GPU-queue second: 0.650; schedule 616 us/pass  launch 3115 us/pass  mask 381 us/pass  sample 1074 us/pass  update 358 us/pass  accept 81 us/pass
+
+ovh1_1on qwen
+PASS  pass numbers are 0..n-1: 167 passes
+PASS  every pass with tokens has every GPU stretch: 157 with tokens, 0 missing one, first []
+PASS  no negative time: 0 values, 0 passes
+PASS  totals match vLLM's pass log: passes 157 vs 157; reading requests, read tokens, writing requests, written tokens [1515, 589240, 0, 0] vs [1515, 589240, 0, 0]
+PASS  each pass matches vLLM's pass log: 0 passes differ
+PASS  scan: every request is in the passes: 1500 of 1500
+PASS  scan: first pass starts at the cached prefix: 1500 of 1500
+PASS  scan: tokens read add up to the prompt: 1500 of 1500
+PASS  scan: one writing pass per further token: 1500 of 1500; passes beyond that: median 0  p90 0  p99 0  max 0
+PASS  GPU stretches add up to the time between the first and last pass: 14.59 s of stretches, 14.53 s of clock, ratio 1.0037
+PASS  a pass's GPU time fits between its schedule and its output: 0 of 157 exceed by 2 ms
+PASS  a pass's engine-loop time fits in the pass: 0 of 167
+      share of GPU-queue time: between 1.1%  prepare 0.9%  forward 95.8%  wait 0.0%  logits 0.5%  mask 0.0%  sample 1.8%
+      engine-loop seconds per GPU-queue second: 0.843; schedule 873 us/pass  launch 67976 us/pass  mask 1 us/pass  sample 5524 us/pass  update 399 us/pass  accept 4 us/pass

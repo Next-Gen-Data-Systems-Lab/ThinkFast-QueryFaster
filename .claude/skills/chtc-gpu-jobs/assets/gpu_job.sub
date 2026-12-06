@@ -1,0 +1,82 @@
+# Template: one GPU job in a container on CHTC's GPU Lab.
+#
+# Copy, fill the <placeholders> from the approved design, and submit from the
+# project folder on the access point:
+#
+#   condor_submit RUN=<unique-run-name> GPU='<anchored device regex>' LENGTH=short <this file>
+#
+# Keep comments on their own lines: condor_submit treats a trailing # as part
+# of the value.
+
+# ---- per-run values, overridable on the condor_submit line ----------------
+# A unique name for this run; it names the output files.
+if !defined RUN
+  RUN = unnamed
+endif
+# Regular expression on the GPU device name. Anchor it so variants of the card
+# do not match, and use one device model for everything being compared.
+if !defined GPU
+  GPU = <device regex from the design>
+endif
+# GPU Lab job length: short = 12 h, medium = 24 h, long = 7 days.
+if !defined LENGTH
+  LENGTH = short
+endif
+# Lowest CUDA driver version the container image runs on.
+if !defined CUDA_MIN
+  CUDA_MIN = <from the image's documentation>
+endif
+if !defined MEMORY
+  MEMORY = <RAM, e.g. 48GB: at least the size of the model weights>
+endif
+if !defined DISK
+  DISK = <scratch disk, e.g. 80GB: weights + caches + data + outputs>
+endif
+# Regular expression on machine names to keep the job off. Matches nothing by default.
+if !defined AVOID
+  AVOID = ^$
+endif
+
+universe                = container
+container_image         = docker://<image>:<pinned tag>
+# Needed when the image's entrypoint starts a server; without it the job script
+# is passed to that server as an argument and never runs. Remove otherwise.
+docker_override_entrypoint = true
+
+should_transfer_files   = YES
+# Brings partial results back if the job is evicted.
+when_to_transfer_output = ON_EXIT_OR_EVICT
+
+executable              = <path to the job script, e.g. jobs/run_job.sh>
+# Space-separated; use a placeholder such as "none" instead of an empty value.
+arguments               = $(RUN) <other per-run values>
+
+# Directory names WITHOUT a trailing slash: "pkg/" would copy only its contents.
+transfer_input_files    = <code dir>, <job script>, <requirements file>
+transfer_output_files   = results
+
+# The logs folder must exist on the access point before submitting.
+log                     = logs/$(Cluster)_$(Process).log
+error                   = logs/$(Cluster)_$(Process).err
+output                  = logs/$(Cluster)_$(Process).out
+
+request_cpus            = 4
+request_memory          = $(MEMORY)
+request_disk            = $(DISK)
+request_gpus            = 1
+
+# Whole GPUs only (no MIG slices), enough memory, a driver the image supports,
+# and exactly the device the design names. Check how many machines this matches
+# with condor_status before submitting; too narrow means a long queue.
+requirements = (Target.CUDADriverVersion >= $(CUDA_MIN)) && \
+               (Target.GPUs_GlobalMemoryMb >= <minimum GPU memory in MB>) && \
+               !regexp("MIG", Target.GPUs_DeviceName) && \
+               regexp("$(GPU)", Target.GPUs_DeviceName) && \
+               !regexp("$(AVOID)", Target.Machine)
+
++WantGPULab             = true
++WantFlocking           = false
++WantGlidein            = false
++GPUJobLength           = "$(LENGTH)"
+
+queue 1

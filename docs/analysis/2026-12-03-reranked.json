@@ -1,0 +1,74 @@
+{
+  "rr_r1_search_vector_jev_off": {
+    "queries": 100,
+    "recall": 0.613467439938802,
+    "recall_first_10": 0.5564965972709781,
+    "answers_per_query": 14.58,
+    "gpu_s_per_query": 7.8191003599487,
+    "judge_gpu_s_per_query": 2.3606216325649854,
+    "judge_requests_per_query": 73.59
+  },
+  "rr_r1_search_vector_jev_on": {
+    "queries": 100,
+    "recall": 0.6253736501286811,
+    "recall_first_10": 0.5899945561834107,
+    "answers_per_query": 7.06,
+    "gpu_s_per_query": 35.165791880972,
+    "judge_gpu_s_per_query": 2.033113667439298,
+    "judge_requests_per_query": 47.23
+  },
+  "rr_r2_search_vector_jev_off": {
+    "queries": 100,
+    "recall": 0.6404716354766664,
+    "recall_first_10": 0.5718299251917673,
+    "answers_per_query": 16.35,
+    "gpu_s_per_query": 6.723273555670457,
+    "judge_gpu_s_per_query": 2.297184942000379,
+    "judge_requests_per_query": 70.25
+  },
+  "rr_r2_search_vector_jev_on": {
+    "queries": 100,
+    "recall": 0.6421272009294455,
+    "recall_first_10": 0.5925615631358666,
+    "answers_per_query": 8.24,
+    "gpu_s_per_query": 28.061691569335707,
+    "judge_gpu_s_per_query": 2.24162784996198,
+    "judge_requests_per_query": 50.47
+  },
+  "rr_r3_search_vector_jev_off": {
+    "queries": 100,
+    "recall": 0.6581728544503312,
+    "recall_first_10": 0.5865311602312376,
+    "answers_per_query": 19.97,
+    "gpu_s_per_query": 16.04982292860721,
+    "judge_gpu_s_per_query": 2.531107526545709,
+    "judge_requests_per_query": 80.31
+  },
+  "rr_r3_search_vector_jev_on": {
+    "queries": 100,
+    "recall": 0.6130706119645748,
+    "recall_first_10": 0.5727698525244965,
+    "answers_per_query": 7.24,
+    "gpu_s_per_query": 24.98300316821574,
+    "judge_gpu_s_per_query": 2.02210238182943,
+    "judge_requests_per_query": 50.34
+  },
+  "rr_ctl_search_vector_lora_off": {
+    "queries": 100,
+    "recall": 0.5203661925020284,
+    "recall_first_10": 0.43835905748018744,
+    "answers_per_query": 17.31,
+    "gpu_s_per_query": 4.1707069214171995,
+    "judge_gpu_s_per_query": 0.0,
+    "judge_requests_per_query": 0.0
+  },
+  "rr_ctl_search_vector_lora_on": {
+    "queries": 100,
+    "recall": 0.5832746272045807,
+    "recall_first_10": 0.5226489881377652,
+    "answers_per_query": 9.6,
+    "gpu_s_per_query": 31.778037103892544,
+    "judge_gpu_s_per_query": 0.0,
+    "judge_requests_per_query": 0.0
+  }
+}
