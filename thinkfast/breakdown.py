@@ -301,6 +301,9 @@ def stage(run: str, setup: str) -> tuple[list[dict], dict]:
     runs = []
     for r, thinking in enumerate(THINKING):
         mine, mine_steps = row_run == r, step["run"] == r
+        if not mine_steps.any():
+            runs.append({})
+            continue
         name = f"{run}_{setup}_{thinking}"
         searches = data.read_rows(RESULTS / f"{name}.jsonl")
         at_once = data.read_rows(RESULTS / f"{name}.runs.jsonl")[0]["concurrency"]
@@ -341,7 +344,7 @@ def stage(run: str, setup: str) -> tuple[list[dict], dict]:
                 "context": rows["start"][mine & writing].sum(),
                 "lengths": step["completion"][mine_steps & kept],
                 "returned": {
-                    query: {doc for s in group for doc, _ in s.get("hits", [])}
+                    query: {doc for s in group for doc in s.get("hits", [])}
                     for query, group in by_query[thinking].items()
                 },
                 "replies": np.array(
@@ -388,6 +391,11 @@ def stage(run: str, setup: str) -> tuple[list[dict], dict]:
     return runs, checks
 
 
+def scanned_queries(runs: list[dict]) -> set[str]:
+    """The queries a scan's run records cover: one per record, or a group per record."""
+    return {q for run in runs for q in run.get("query_ids") or [run["query_id"]]}
+
+
 def scan(name: str) -> dict:
     passes, rows, names = load(RESULTS / f"{name}.passes.jsonl.gz")
     queries = data.read_rows(RESULTS / f"{name}.runs.jsonl")
@@ -395,10 +403,10 @@ def scan(name: str) -> dict:
     tokens = np.bincount(rows["of_pass"], rows["tokens"])[held]
     work = passes["gpu"][held, 1:].sum(axis=1)
     return {
-        "queries": len({query["query_id"] for query in queries}),
+        "queries": len(scanned_queries(queries)),
         "at_once": queries[0]["concurrency"],
         "elapsed": sum(query["seconds"] for query in queries),
-        "articles": sum(query["articles"] for query in queries),
+        "articles": sum(query.get("pairs", query["articles"]) for query in queries),
         "seconds": passes["gpu"][:, 1:].sum(),
         "idle": passes["gpu"][1:, 0].sum(),
         "tokens": rows["tokens"].sum(),
@@ -419,7 +427,7 @@ def answered(
     for row in data.read_rows(RESULTS / f"{name}.jsonl"):
         if row["p_yes"] >= cutoff:
             yes[row["query_id"]].add(row["doc_id"])
-    queries = {q["query_id"] for q in data.read_rows(RESULTS / f"{name}.runs.jsonl")}
+    queries = scanned_queries(data.read_rows(RESULTS / f"{name}.runs.jsonl"))
     found = np.mean([score.recall(yes[q], gold[q]) for q in queries])
     return found, np.mean([len(yes[q]) for q in queries])
 

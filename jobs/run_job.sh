@@ -2,7 +2,7 @@
 set -euo pipefail
 
 RUN="${1:?run name}"
-STAGES="${2:?comma-separated stages: search, search_bm25, search_vector, search_both, embed, classify, qwen, jev, kev}"
+STAGES="${2:?comma-separated stages: search, search_bm25, search_vector, search_both, search_vector_jev, search_vector_lora, embed, classify, qwen, jev, jevcache, jevcache_flight, jevcache_flight64, retrieve, retrieved_practice, retrieved, kev}"
 SPLIT="${3:?dev or eval}"
 QUERIES="${4:?number of queries}"
 CONCURRENCY="${5:?requests in flight}"
@@ -98,18 +98,20 @@ serve_qwen() {
 }
 
 # Started only after the language model is healthy: each server sizes itself from free memory.
+# Every article is embedded whole: the longest is 20,806 tokens under this model's tokenizer, and the
+# server refuses anything over its limit rather than cutting it.
 serve_embedder() {
     serve embed http://localhost:8001/health \
         vllm serve Qwen/Qwen3-Embedding-8B --revision "$EMBED_REV" --port 8001 \
-        --runner pooling --convert embed --max-model-len 8192 \
+        --runner pooling --convert embed --max-model-len 24576 \
         --gpu-memory-utilization 0.15
 }
 
 # The search agent over the whole collection, with the given search indexes.
+# Reasoning on only: the user's decision of 2026-12-04.
 search() {
     local name="$1"
     shift
-    python -m thinkfast.run search --name "${RUN}_${name}_off" "${QUERY_ARGS[@]}" "$@"
     python -m thinkfast.run search --name "${RUN}_${name}_on" --thinking "${QUERY_ARGS[@]}" "$@"
 }
 
@@ -135,6 +137,43 @@ stage_search_both() {
     search search_both --indexes bm25 vector
 }
 
+fetch_jev() {
+    python -c "
+from huggingface_hub import snapshot_download
+snapshot_download('autotrust/JEV-9B', revision='$JEV_REV', local_dir='JEV-9B',
+                  ignore_patterns=['vl/*', 'videos/*', 'reports/*'])"
+}
+
+# The agent's model with JEV-9B's adapter on one server. JEV-9B's language weights are bit-identical to
+# Qwen3.5-9B's; its text checkpoint is used because the multimodal one gives wrong adapter probabilities
+# with more than 8 sequences in a batch (JEV-9B's vl/serve.sh). The tokenizer is the agent's own.
+serve_qwen_jev() {
+    serve qwen http://localhost:8000/health \
+        env $(passes) vllm serve JEV-9B --served-model-name Qwen/Qwen3.5-9B --port 8000 \
+        --tokenizer Qwen/Qwen3.5-9B --tokenizer-revision "$QWEN_REV" \
+        --enable-lora --max-lora-rank 32 --lora-modules jev-decision=JEV-9B/adapter_vllm \
+        --logprobs-mode processed_logprobs \
+        --enable-prefix-caching --reasoning-parser qwen3 \
+        --enable-prompt-tokens-details --enable-per-request-metrics \
+        --gpu-memory-utilization 0.78
+}
+
+# The vector agent with JEV-9B reranking each vector search's articles.
+stage_search_vector_jev() {
+    fetch_jev
+    serve_qwen_jev
+    serve_embedder
+    search search_vector_jev --indexes vector --rerank
+}
+
+# The control: the same server, no reranking.
+stage_search_vector_lora() {
+    fetch_jev
+    serve_qwen_jev
+    serve_embedder
+    search search_vector_lora --indexes vector
+}
+
 # What the vector index costs on the GPU: the collection, three times, then each logged search query.
 stage_embed() {
     serve_embedder
@@ -144,7 +183,6 @@ stage_embed() {
 # The agent model judging one given article at a time, for the speed ratio.
 stage_classify() {
     serve_qwen
-    python -m thinkfast.run classify --name "${RUN}_classify_off" "${SELECT[@]}"
     python -m thinkfast.run classify --name "${RUN}_classify_on" --thinking "${SELECT[@]}"
 }
 
@@ -153,17 +191,109 @@ stage_qwen() {
     python -m thinkfast.run decide --name "${RUN}_qwen" --model qwen "${SELECT[@]}"
 }
 
-stage_jev() {
-    python -c "
-from huggingface_hub import snapshot_download
-snapshot_download('autotrust/JEV-9B', revision='$JEV_REV', local_dir='JEV-9B',
-                  ignore_patterns=['vl/*', 'videos/*', 'reports/*'])"
+serve_jev() {
     serve jev http://localhost:8000/health \
         env $(passes) vllm serve JEV-9B --served-model-name autotrust/JEV-9B --port 8000 \
         --enable-lora --max-lora-rank 32 --lora-modules jev-decision=JEV-9B/adapter_vllm \
         --logprobs-mode processed_logprobs --max-model-len 40960 \
-        --enable-per-request-metrics --gpu-memory-utilization 0.90
+        --enable-per-request-metrics --gpu-memory-utilization 0.90 "$@"
+}
+
+stage_jev() {
+    fetch_jev
+    serve_jev
     python -m thinkfast.run decide --name "${RUN}_jev" --model jev "${SELECT[@]}"
+}
+
+# JEV-9B's scan with queries grouped, one setting after another: g<queries per group>_<repeat>, or
+# g<queries per group>_c<requests in flight>_<repeat> (otherwise CONCURRENCY). Within a group the cache
+# can supply each article to all but the first query; it is emptied after each group, as the whole
+# collection would leave it. Each setting gets a fresh server and its own pass records; a setting whose
+# records are compressed is done, and an interrupted one starts again.
+cache_scan() {
+    fetch_jev
+    export VLLM_SERVER_DEV_MODE=1
+    local setting group flight outer="$stage" docs=()
+    [[ "$DOCS" == all ]] || docs=(--docs "$DOCS")
+    for setting in "$@"; do
+        stage="${outer}_${setting}"
+        IFS=_ read -r group flight _ <<< "$setting"
+        [[ "$setting" == *_*_* ]] && flight="${flight#c}" || flight="$CONCURRENCY"
+        [[ ! -f "results/${RUN}_${stage}.passes.jsonl.gz" ]] || continue
+        rm -f "results/${RUN}_${stage}".{jsonl,runs.jsonl,settings.jsonl,passes.jsonl}
+        serve_jev --enable-prefix-caching --enable-prompt-tokens-details
+        python -m thinkfast.run decide --name "${RUN}_${stage}" --model jev --group "${group#g}" \
+            --fresh-cache --split "$SPLIT" --queries "$QUERIES" --concurrency "$flight" \
+            ${docs[@]+"${docs[@]}"}
+        stop_server
+        gzip "results/${RUN}_${stage}.passes.jsonl"
+    done
+}
+
+# Groups of 1, 10 and 100, mirrored.
+stage_jevcache() {
+    cache_scan g1_1 g10_1 g100_1 g100_2 g10_2 g1_2
+}
+
+# Groups of 10 and 100 with 128 and 256 requests in flight, mirrored, and groups of 1 once at 256:
+# with 64 in flight the grouped settings' passes were far from full.
+stage_jevcache_flight() {
+    cache_scan g100_c128_1 g100_c256_1 g10_c128_1 g10_c256_1 g1_c256_1 \
+        g10_c256_2 g10_c128_2 g100_c256_2 g100_c128_2
+}
+
+# Groups of 10 and 100 at 64 in flight with the same client as jevcache_flight: the baseline its 128 and
+# 256 are compared with, since the client's connection reuse changed after cache1.
+stage_jevcache_flight64() {
+    cache_scan g100_c64_1 g10_c64_1
+}
+
+# Each query's first 500 articles under BM25 and under the vector index, on the embedding server alone.
+# Done once per run: a restart keeps the lists already judged.
+stage_retrieve() {
+    [[ ! -s "results/${RUN}_retrieve.jsonl" ]] || return 0
+    serve_embedder
+    python -m thinkfast.run retrieve --name "${RUN}_retrieve" --split "$SPLIT" --queries "$QUERIES"
+}
+
+# Judging only retrieved articles, one setting after another: <judge>_<retriever>_k<articles per query>.
+# One query at a time, the cache emptied after each, so no query finds another's articles; a fresh server
+# and its own pass records per setting. Needs the retrieve stage's file from this run.
+retrieved_scan() {
+    [[ -s "results/${RUN}_retrieve.jsonl" ]] || { echo "no retrieved articles" >&2; return 1; }
+    export VLLM_SERVER_DEV_MODE=1
+    local setting judge retriever k outer="$stage"
+    for setting in "$@"; do
+        stage="${outer}_${setting}"
+        IFS=_ read -r judge retriever k <<< "$setting"
+        [[ ! -f "results/${RUN}_${stage}.passes.jsonl.gz" ]] || continue
+        rm -f "results/${RUN}_${stage}".{jsonl,runs.jsonl,settings.jsonl,passes.jsonl}
+        if [[ "$judge" == jev ]]; then
+            serve_jev --enable-prefix-caching --enable-prompt-tokens-details
+        else
+            serve_qwen
+        fi
+        python -m thinkfast.run decide --name "${RUN}_${stage}" --model "$judge" --fresh-cache \
+            --candidates "results/${RUN}_retrieve.jsonl" --retriever "$retriever" --k "${k#k}" \
+            "${QUERY_ARGS[@]}"
+        stop_server
+        [[ ! -f "results/${RUN}_${stage}.passes.jsonl" ]] || gzip "results/${RUN}_${stage}.passes.jsonl"
+    done
+}
+
+# The practice run: the smallest K with JEV-9B.
+stage_retrieved_practice() {
+    fetch_jev
+    retrieved_scan jev_bm25_k50 jev_vector_k50
+}
+
+# JEV-9B at every K on both retrievers, sizes interleaved; Qwen3.5-9B at K = 500 on both, BM25 at
+# K = 100 to check that its cost follows the tokens, and the vector index's top 50 and 100.
+stage_retrieved() {
+    fetch_jev
+    retrieved_scan jev_bm25_k50 jev_vector_k500 jev_bm25_k200 jev_vector_k100 \
+        jev_bm25_k100 jev_vector_k200 jev_bm25_k500 jev_vector_k50 \
+        qwen_bm25_k500 qwen_vector_k500 qwen_bm25_k100 qwen_vector_k50 qwen_vector_k100
 }
 
 stage_kev() {

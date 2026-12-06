@@ -1,0 +1,378 @@
+{
+  "queries": 47,
+  "sizes": {
+    "top 10": 10.0
+  },
+  "recall": {
+    "bm25 alone": {
+      "top 10": 0.16801933291294993
+    },
+    "vector alone": {
+      "top 10": 0.5086650937714768
+    },
+    "jev full scan": {
+      "top 10": 0.7165179973690614
+    },
+    "bm25 top 50 then jev (from scan)": {
+      "top 10": 0.3991756470479874
+    },
+    "bm25 top 50 then jev": {
+      "top 10": 0.3991756470479874
+    },
+    "bm25 top 100 then jev (from scan)": {
+      "top 10": 0.49576121278248936
+    },
+    "bm25 top 200 then jev (from scan)": {
+      "top 10": 0.5937949757098694
+    },
+    "bm25 top 500 then jev (from scan)": {
+      "top 10": 0.6261803208611719
+    },
+    "vector top 50 then jev (from scan)": {
+      "top 10": 0.6759714280990876
+    },
+    "vector top 50 then jev": {
+      "top 10": 0.6759714280990876
+    },
+    "vector top 100 then jev (from scan)": {
+      "top 10": 0.6885687598453555
+    },
+    "vector top 200 then jev (from scan)": {
+      "top 10": 0.69738205057354
+    },
+    "vector top 500 then jev (from scan)": {
+      "top 10": 0.7162140460012801
+    }
+  },
+  "returned per query": {
+    "bm25 alone": {
+      "top 10": 10.0
+    },
+    "vector alone": {
+      "top 10": 10.0
+    },
+    "jev full scan": {
+      "top 10": 10.0
+    },
+    "bm25 top 50 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "bm25 top 50 then jev": {
+      "top 10": 10.0
+    },
+    "bm25 top 100 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "bm25 top 200 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "bm25 top 500 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "vector top 50 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "vector top 50 then jev": {
+      "top 10": 10.0
+    },
+    "vector top 100 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "vector top 200 then jev (from scan)": {
+      "top 10": 10.0
+    },
+    "vector top 500 then jev (from scan)": {
+      "top 10": 10.0
+    }
+  },
+  "precision against listed matches": {
+    "bm25 alone": {
+      "top 10": 0.11914893617021277
+    },
+    "vector alone": {
+      "top 10": 0.2957446808510638
+    },
+    "jev full scan": {
+      "top 10": 0.3829787234042553
+    },
+    "bm25 top 50 then jev (from scan)": {
+      "top 10": 0.24468085106382978
+    },
+    "bm25 top 50 then jev": {
+      "top 10": 0.24468085106382978
+    },
+    "bm25 top 100 then jev (from scan)": {
+      "top 10": 0.2936170212765957
+    },
+    "bm25 top 200 then jev (from scan)": {
+      "top 10": 0.33191489361702126
+    },
+    "bm25 top 500 then jev (from scan)": {
+      "top 10": 0.35319148936170214
+    },
+    "vector top 50 then jev (from scan)": {
+      "top 10": 0.3723404255319149
+    },
+    "vector top 50 then jev": {
+      "top 10": 0.3723404255319149
+    },
+    "vector top 100 then jev (from scan)": {
+      "top 10": 0.37659574468085105
+    },
+    "vector top 200 then jev (from scan)": {
+      "top 10": 0.38085106382978723
+    },
+    "vector top 500 then jev (from scan)": {
+      "top 10": 0.37446808510638296
+    }
+  },
+  "against agents": {},
+  "against full scans": {
+    "bm25 alone": {
+      "jev full scan": {
+        "top 10": [
+          -0.5484986644561113,
+          -0.6560571195943535,
+          -0.43559963676984953
+        ]
+      }
+    },
+    "vector alone": {
+      "jev full scan": {
+        "top 10": [
+          -0.2078529035975845,
+          -0.3228951131610706,
+          -0.09168642527685088
+        ]
+      }
+    },
+    "jev full scan": {
+      "jev full scan": {
+        "top 10": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bm25 top 50 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.3173423503210737,
+          -0.4357500035425567,
+          -0.1968774960264322
+        ]
+      }
+    },
+    "bm25 top 50 then jev": {
+      "jev full scan": {
+        "top 10": [
+          -0.3173423503210737,
+          -0.4357500035425567,
+          -0.1968774960264322
+        ]
+      }
+    },
+    "bm25 top 100 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.22075678458657183,
+          -0.33889013173587645,
+          -0.10413498440094186
+        ]
+      }
+    },
+    "bm25 top 200 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.12272302165919187,
+          -0.22358052703797382,
+          -0.021501232219317344
+        ]
+      }
+    },
+    "bm25 top 500 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.09033767650788928,
+          -0.1811854546163057,
+          3.680716446669193e-05
+        ]
+      }
+    },
+    "vector top 50 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.04054656926997353,
+          -0.12715611811356492,
+          0.04541586073500966
+        ]
+      }
+    },
+    "vector top 50 then jev": {
+      "jev full scan": {
+        "top 10": [
+          -0.04054656926997353,
+          -0.12715611811356492,
+          0.04541586073500966
+        ]
+      }
+    },
+    "vector top 100 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.027949237523705605,
+          -0.09225310446055128,
+          0.024177155586730052
+        ]
+      }
+    },
+    "vector top 200 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.01913594679552126,
+          -0.0824076130725067,
+          0.030392961057854644
+        ]
+      }
+    },
+    "vector top 500 then jev (from scan)": {
+      "jev full scan": {
+        "top 10": [
+          -0.0003039513677811563,
+          -0.026545086119554206,
+          0.02178318135764944
+        ]
+      }
+    }
+  },
+  "at 0.5": {
+    "jev full scan": {
+      "recall": 0.7295919210812828,
+      "articles_per_query": 17.48936170212766
+    },
+    "bm25 top 50 then jev (from scan)": {
+      "recall": 0.32623889113250815,
+      "articles_per_query": 2.9361702127659575
+    },
+    "bm25 top 50 then jev": {
+      "recall": 0.32623889113250815,
+      "articles_per_query": 2.9574468085106385
+    },
+    "bm25 top 100 then jev (from scan)": {
+      "recall": 0.42695897483131523,
+      "articles_per_query": 4.127659574468085
+    },
+    "bm25 top 200 then jev (from scan)": {
+      "recall": 0.5037317292636441,
+      "articles_per_query": 5.25531914893617
+    },
+    "bm25 top 500 then jev (from scan)": {
+      "recall": 0.5578093301497556,
+      "articles_per_query": 7.1063829787234045
+    },
+    "vector top 50 then jev (from scan)": {
+      "recall": 0.5760936463064122,
+      "articles_per_query": 6.48936170212766
+    },
+    "vector top 50 then jev": {
+      "recall": 0.5760936463064122,
+      "articles_per_query": 6.51063829787234
+    },
+    "vector top 100 then jev (from scan)": {
+      "recall": 0.6289255661596087,
+      "articles_per_query": 8.170212765957446
+    },
+    "vector top 200 then jev (from scan)": {
+      "recall": 0.6565968310649163,
+      "articles_per_query": 10.319148936170214
+    },
+    "vector top 500 then jev (from scan)": {
+      "recall": 0.708315325336602,
+      "articles_per_query": 13.617021276595745
+    }
+  },
+  "judged from": {
+    "bm25 top 50 then jev": "prwhole_ret_retrieved_practice_jev_bm25_k50",
+    "vector top 50 then jev": "prwhole_ret_retrieved_practice_jev_vector_k50"
+  },
+  "agents": {},
+  "candidate recall": {
+    "bm25 top 50": 0.42435295201252643,
+    "bm25 top 100": 0.5433062209657954,
+    "bm25 top 200": 0.6615982126620424,
+    "bm25 top 500": 0.7360796413987902,
+    "vector top 50": 0.7590273792401451,
+    "vector top 100": 0.8411191645234196,
+    "vector top 200": 0.8844776972436545,
+    "vector top 500": 0.9645571922167666
+  },
+  "costs": {
+    "bm25 top 50 then jev": {
+      "queries": 47,
+      "gpu_s_per_query": 1.6012390631056006,
+      "latency_s_per_query": 1.6283850800047845,
+      "tokens_per_article": 1045.9336170212766,
+      "passes": 380,
+      "requests_per_pass": 6.6078947368421055,
+      "estimated_gpu_s_per_query": 1.5927862846310146,
+      "retrieval_s_per_query": 0.0010021182787703707,
+      "staged_latency_s_per_query": 1.6293871982835548
+    },
+    "vector top 50 then jev": {
+      "queries": 47,
+      "gpu_s_per_query": 2.195307118187322,
+      "latency_s_per_query": 2.2234490213004197,
+      "tokens_per_article": 1444.2306382978722,
+      "passes": 496,
+      "requests_per_pass": 5.258064516129032,
+      "estimated_gpu_s_per_query": 2.1993276772917345,
+      "retrieval_s_per_query": 0.010475460529089608,
+      "staged_latency_s_per_query": 2.233924481829509
+    }
+  },
+  "estimated GPU-s per query, from the full scans": {
+    "bm25 top 50 then jev": 1.5927862846310146,
+    "bm25 top 100 then jev": 3.342505769725716,
+    "bm25 top 200 then jev": 7.205478303636089,
+    "bm25 top 500 then jev": 19.975734993949043,
+    "vector top 50 then jev": 2.1993276772917345,
+    "vector top 100 then jev": 4.248131029324019,
+    "vector top 200 then jev": 8.1244585186524,
+    "vector top 500 then jev": 19.69010652486189
+  },
+  "probability checks": {
+    "bm25 top 50 then jev": {
+      "pairs": 2350,
+      "same_prompt_tokens": 2350,
+      "largest_change": 0.01999102798922847,
+      "mean_change": 0.0005980310795671724,
+      "over_tolerance": 0,
+      "decisions_flipped": 1,
+      "flipped_far_from_cutoff": 0,
+      "cached_tokens": 0
+    },
+    "vector top 50 then jev": {
+      "pairs": 2350,
+      "same_prompt_tokens": 2350,
+      "largest_change": 0.02074827135978119,
+      "mean_change": 0.0009495264998853787,
+      "over_tolerance": 0,
+      "decisions_flipped": 1,
+      "flipped_far_from_cutoff": 0,
+      "cached_tokens": 0
+    }
+  },
+  "retrieval per query": [
+    {
+      "bm25_build_s": 0.05393476885287685,
+      "bm25_build_gpu_busy_s": 0.0,
+      "bm25_queries_s": 0.0010030099805048171,
+      "bm25_queries_gpu_busy_s": 0.0,
+      "vector_build_s": 4.136723643426407,
+      "vector_build_gpu_busy_s": 4.036972914868554,
+      "vector_queries_s": 0.010476708491431905,
+      "vector_queries_gpu_busy_s": 0.0038697424399210746
+    }
+  ]
+}

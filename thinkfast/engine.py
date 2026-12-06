@@ -1,6 +1,8 @@
+import asyncio
 import json
 import math
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx
@@ -38,7 +40,11 @@ TOTALS = (
 
 
 def connect() -> httpx.AsyncClient:
-    limits = httpx.Limits(max_connections=None, max_keepalive_connections=None)
+    """Idle connections are dropped before vLLM's 5 s keep-alive closes them, or a request
+    sent on one the server just closed fails with a ReadError the server never logs."""
+    limits = httpx.Limits(
+        max_connections=None, max_keepalive_connections=None, keepalive_expiry=2.0
+    )
     transport = httpx.AsyncHTTPTransport(retries=3, limits=limits)
     return httpx.AsyncClient(base_url=URL, timeout=600, transport=transport)
 
@@ -152,27 +158,52 @@ def jev_p_yes(logprobs: dict[str, float], head: dict) -> float:
 
 
 async def jev(
-    client: httpx.AsyncClient, head: dict, article: str, question: str
+    client: httpx.AsyncClient,
+    head: dict,
+    article: str,
+    question: str,
+    encode: Callable[[str], list[int]] | None = None,
+    cache_salt: str | None = None,
 ) -> dict:
+    """JEV-9B's probability of yes. With `encode`, the prompt is sent as JEV-9B's own
+    token ids, for a server whose tokenizer is another model's; with `cache_salt`, it
+    shares cached prompts only with requests carrying the same salt."""
+    prompt = (
+        f"[kind] noul\n[state] {article}\n[question] {question}\n"
+        "[options]\nfalse\ntrue\n[decision]:"
+    )
     body = {
         "model": "jev-decision",
-        "prompt": f"[kind] noul\n[state] {article}\n[question] {question}\n"
-        "[options]\nfalse\ntrue\n[decision]:",
+        "prompt": encode(prompt) if encode else prompt,
         "max_tokens": 1,
         "temperature": 1.0,
         "logprobs": 2,
         "allowed_token_ids": head["token_ids"],
         "add_special_tokens": False,
         "return_tokens_as_token_ids": True,
+        **({"cache_salt": cache_salt} if cache_salt else {}),
     }
     result, request_s = await post(client, "/v1/completions", body)
+    usage = result["usage"]
     return {
         "request_id": result["id"],
         "p_yes": jev_p_yes(result["choices"][0]["logprobs"]["top_logprobs"][0], head),
         "request_s": request_s,
         **stage_seconds(result["metrics"]),
-        "prompt_tokens": result["usage"]["prompt_tokens"],
+        "prompt_tokens": usage["prompt_tokens"],
+        "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+        or 0,
     }
+
+
+async def reset_cache(client: httpx.AsyncClient) -> None:
+    """Empty the server's prefix cache. vLLM refuses while blocks are held, so retry."""
+    for _ in range(10):
+        result, _ = await post(client, "/reset_prefix_cache", {})
+        if result["success"]:
+            return
+        await asyncio.sleep(1)
+    raise RuntimeError("the prefix cache could not be emptied")
 
 
 def parse_totals(metrics_text: str) -> dict[str, float]:

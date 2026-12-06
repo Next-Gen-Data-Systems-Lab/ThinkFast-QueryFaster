@@ -43,7 +43,9 @@ request_memory          = 96GB
 request_disk            = 150GB
 request_gpus            = 1
 
-requirements = (Target.CUDADriverVersion >= 13.0) && \
+# Only the shared GPU Lab H200s: owner machines such as dbrundage-chtcgpu5000 also take GPU Lab jobs.
+requirements = (Target.Machine == "gpu5000.chtc.wisc.edu" || Target.Machine == "gpu5001.chtc.wisc.edu") && \
+               (Target.CUDADriverVersion >= 13.0) && \
                (Target.GPUs_GlobalMemoryMb >= $(GPUMEM)) && \
                !regexp("MIG", Target.GPUs_DeviceName) && \
                regexp("$(GPU)", Target.GPUs_DeviceName) && \

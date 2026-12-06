@@ -1,4 +1,4 @@
-"""BM25 and vector search over the collection, one entry per chunk of an article."""
+"""BM25 and vector search over the collection, one entry per whole article."""
 
 import asyncio
 from collections.abc import Awaitable, Callable
@@ -7,7 +7,6 @@ from typing import NamedTuple
 import bm25s
 import numpy as np
 
-CHUNK_CHARS = 2000
 EMBED_BATCH = 64
 EMBED_REQUESTS = 8
 QUERY_PREFIX = (
@@ -18,32 +17,18 @@ QUERY_PREFIX = (
 Embed = Callable[[list[str]], Awaitable[np.ndarray]]
 
 
-class Chunk(NamedTuple):
+class Article(NamedTuple):
     doc_id: str
-    line: int
     title: str
     text: str
 
 
-def chunks(docs: dict[str, str]) -> list[Chunk]:
-    """Each article as runs of whole lines of at most CHUNK_CHARS; no text is dropped."""
-    out = []
-    for doc_id, article in docs.items():
-        lines = article.split("\n")
-        title = lines[0].removeprefix("# ")
-        start, size = 0, 0
-        for number, line in enumerate(lines):
-            if size and size + len(line) > CHUNK_CHARS:
-                out.append(_chunk(doc_id, title, lines, start, number))
-                start, size = number, 0
-            size += len(line) + 1
-        out.append(_chunk(doc_id, title, lines, start, len(lines)))
-    return out
-
-
-def _chunk(doc_id: str, title: str, lines: list[str], start: int, end: int) -> Chunk:
-    text = "\n".join(lines[start:end])
-    return Chunk(doc_id, start + 1, title, text if start == 0 else f"{title}\n{text}")
+def articles(docs: dict[str, str]) -> list[Article]:
+    """Every article whole, as it is in the collection."""
+    return [
+        Article(doc_id, text.split("\n", 1)[0].removeprefix("# "), text)
+        for doc_id, text in docs.items()
+    ]
 
 
 def best(scores: np.ndarray, k: int) -> list[int]:
@@ -53,15 +38,25 @@ def best(scores: np.ndarray, k: int) -> list[int]:
     return top[np.argsort(-scores[top], kind="stable")].tolist()
 
 
-def listing(entries: list[Chunk], scores: np.ndarray, order: list[int]) -> list[str]:
+def listing(entries: list[Article], scores: np.ndarray, order: list[int]) -> list[str]:
     return [
-        f"{scores[i]:.4f}\t{entries[i].doc_id}.txt:{entries[i].line}\t{entries[i].title}"
-        for i in order
+        f"{scores[i]:.4f}\t{entries[i].doc_id}.txt\t{entries[i].title}" for i in order
+    ]
+
+
+def judged_listing(
+    entries: list[Article], order: list[int], chance: dict[str, float]
+) -> list[str]:
+    """One line per article, most probable match first; ties keep the ranked order."""
+    ranked = sorted(order, key=lambda i: -chance[entries[i].doc_id])
+    return [
+        f"{chance[entries[i].doc_id]:.3f}\t{entries[i].doc_id}.txt\t{entries[i].title}"
+        for i in ranked
     ]
 
 
 class Bm25:
-    def __init__(self, entries: list[Chunk]) -> None:
+    def __init__(self, entries: list[Article]) -> None:
         self.ranker = bm25s.BM25()
         tokens = bm25s.tokenize([e.text for e in entries], show_progress=False)
         self.ranker.index(tokens, show_progress=False)
@@ -83,7 +78,7 @@ class Vectors:
         return self.vectors @ (await self.embed([f"{QUERY_PREFIX}{query}"]))[0]
 
 
-async def embed_chunks(entries: list[Chunk], embed: Embed) -> np.ndarray:
+async def embed_all(entries: list[Article], embed: Embed) -> np.ndarray:
     texts = [e.text for e in entries]
     batches = [texts[i : i + EMBED_BATCH] for i in range(0, len(texts), EMBED_BATCH)]
     limit = asyncio.Semaphore(EMBED_REQUESTS)

@@ -18,16 +18,19 @@ You have a shell with the standard Unix tools, ripgrep (rg) and Python. You may 
 Reply with one JSON object and nothing else:
 {{"action": "bash", "command": "<shell command>"}} runs the command and shows you its output. Long output is cut, and a command is stopped after {shell.SECONDS} seconds.
 {{"action": "match", "ids": ["<id>"]}} records articles that match the query. Only recorded articles count as found. Matches recorded before the search ends are kept."""
-SEARCH = f"""{{{{"action": "search", "index": "<index>", "query": "<text>", "k": <number>}}}} ranks every chunk of every article against the query and returns the k best. Chunks ranked below k are not returned. Articles are split into chunks of about {index.CHUNK_CHARS} characters. The result is saved in $WORK, best first, one line per chunk: score, file:line, title. The first {SHOWN} lines are shown. Indexes: {{indexes}}."""
+SEARCH = f"""{{{{"action": "search", "index": "<index>", "query": "<text>", "k": <number>}}}} ranks every article against the query and returns the k best. Articles ranked below k are not returned. The result is saved in $WORK, best first, one line per article: score, file, title. The first {SHOWN} lines are shown. Indexes: {{indexes}}."""
+RERANK = """With the vector index, a decision model then judges each of the k articles against the query you were given, and each line gives the probability that the article matches in place of the score, most probable first."""
 AGENT = """{"action": "agent", "task": "<instructions>"} starts a sub-agent with the same tools and a fresh conversation. It knows only what you write in the task, can record matches, and sends you a report when it is done.
 {"action": "finish"} ends the search once you have recorded every match.
-Search however you think best."""
+Search however you think best.
+Missing a match is worse than running one more command."""
 SUB_AGENT = """{"action": "finish", "report": "<what you found>"} ends your task and sends the report to the agent that gave it to you."""
 CUT = "[your reply was cut off at the length limit and was not carried out; send a shorter one]"
 TEXT = {"type": "string"}
 
 Ask = Callable[[list[dict], dict], Awaitable[dict]]
 Scores = Callable[[str], Awaitable[np.ndarray]]
+Judge = Callable[[list[str]], Awaitable[dict[str, dict]]]
 
 
 def form(action: str, **fields: dict) -> dict:
@@ -39,8 +42,9 @@ def form(action: str, **fields: dict) -> dict:
     }
 
 
-def setup(indexes: list[str]) -> dict:
-    """The prompts and reply forms of an agent and its sub-agents, given its search indexes."""
+def setup(indexes: list[str], rerank: bool = False) -> dict:
+    """The prompts and reply forms of an agent and its sub-agents, given its search indexes
+    and whether a decision model reranks the vector index's results."""
     tools, shared = (
         [TOOLS],
         [
@@ -51,6 +55,8 @@ def setup(indexes: list[str]) -> dict:
     if indexes:
         names = ", ".join(f"{name} ({INDEXES[name]})" for name in indexes)
         tools.append(SEARCH.format(indexes=names))
+        if rerank and "vector" in indexes:
+            tools.append(RERANK)
         search = form(
             "search", index={"enum": indexes}, query=TEXT, k={"type": "integer"}
         )
@@ -71,15 +77,19 @@ async def run(
     query: str,
     articles: Path,
     work: Path,
-    entries: list[index.Chunk],
+    entries: list[index.Article],
     rankers: dict[str, Scores],
+    judge: Judge | None = None,
 ) -> tuple[dict, list]:
     """One search. Ends at finish, the step limit or a full context.
 
     Sub-agents share the matches and the step limit; each has its own conversation.
+    With a judge, the vector index's results are reranked by it, each article judged once
+    per search.
     """
-    agent_setup = setup(list(rankers))
+    agent_setup = setup(list(rankers), judge is not None)
     doc_ids = {entry.doc_id for entry in entries}
+    judged: dict[str, dict] = {}
     matches: list[str] = []
     steps: list[dict] = []
     sub_agents = searches = 0
@@ -106,14 +116,29 @@ async def run(
             elif kind == "search":
                 scores = await rankers[action["index"]](action["query"])
                 order = index.best(scores, action["k"])
-                lines = index.listing(entries, scores, order)
+                if judge and action["index"] == "vector":
+                    found = [entries[i].doc_id for i in order]
+                    new = [doc for doc in found if doc not in judged]
+                    judging = time.perf_counter()
+                    judged.update(await judge(new))
+                    step["judge_s"] = time.perf_counter() - judging
+                    step["judged"] = {doc: judged[doc] for doc in new}
+                    chances = {doc: judged[doc]["p_yes"] for doc in found}
+                    lines = index.judged_listing(entries, order, chances)
+                else:
+                    lines = index.listing(entries, scores, order)
                 searches += 1
                 saved = work / f"search_{searches}.tsv"
                 saved.write_text("\n".join(lines) + "\n")
-                step["command_s"] = time.perf_counter() - started
-                step["hits"] = [[entries[i].doc_id, entries[i].line] for i in order]
+                step["command_s"] = (
+                    time.perf_counter() - started - step.get("judge_s", 0.0)
+                )
+                step["hits"] = [entries[i].doc_id for i in order]
                 feedback = "\n".join(
-                    [f"{len(lines)} chunks saved to $WORK/{saved.name}", *lines[:SHOWN]]
+                    [
+                        f"{len(lines)} articles saved to $WORK/{saved.name}",
+                        *lines[:SHOWN],
+                    ]
                 )
             elif kind == "match":
                 ids = [i.removesuffix(".txt") for i in action["ids"]]
@@ -135,6 +160,7 @@ async def run(
                     action["task"],
                     sub_agents,
                 )
+                step["sub_agent_end"] = end
                 report = report or f"[the sub-agent ended without a report: {end}]"
                 feedback = f"{report}\n[{len(matches)} matches recorded so far]"
             elif kind == "finish":

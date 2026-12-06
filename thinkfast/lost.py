@@ -1,6 +1,6 @@
-"""How far each listed match got with the agent, from its step log.
+"""How far each listed match got with the agent, and how its answers compare with the scans'.
 
-python -m thinkfast.lost --agents rec_r1 rec_r2 rec_r3 --scan rec_jev \
+python -m thinkfast.lost --agents rec_r1 rec_r2 rec_r3 --scans rec_jev rec_qwen \
     --figure docs/figures/recall-lost.svg
 
 A listed match falls in the first group that holds it. Recorded matches are split by
@@ -11,6 +11,11 @@ grep -l or head -1); returned by a search below the lines shown and never shown;
 returned or shown. Body text counts as shown when the first 60 characters of one of the
 article's lines appear in shell output; only lines of at least 60 characters that no other
 article has are used.
+
+The scans are compared with the agent at the same number of answers: on each query the
+scan answers as many articles as the agent did, its highest-scored first (ties broken by
+article id). The first scan named is also applied to the articles the agent's searches
+returned, and joined with the agent's answers.
 """
 
 import argparse
@@ -28,6 +33,7 @@ from thinkfast.search import SHOWN
 
 ID = re.compile(r"\b[0-9a-f]{20}\b")
 PROBE = 60
+LISTING = 50
 GROUPS = (
     "recorded after body shown",
     "recorded before any body shown",
@@ -52,30 +58,39 @@ def probes(gold: dict) -> dict[str, list[str]]:
 
 
 def seen(name: str) -> dict:
-    """Per query: ids returned by searches, ids shown, all shell output in order, and
-    for each recorded id the number of shell outputs shown before it was recorded."""
+    """Per query: ids returned by searches; ids shown, apart from shell outputs listing more
+    than LISTING ids; ids shown only in such listings; all shell output in order; and for
+    each recorded id the number of shell outputs shown before it was recorded."""
     found = defaultdict(
-        lambda: {"returned": set(), "shown": set(), "text": [], "recorded_at": {}}
+        lambda: {
+            "returned": set(),
+            "shown": set(),
+            "listed": set(),
+            "text": [],
+            "recorded_at": {},
+        }
     )
     for step in data.read_rows(RESULTS / f"{name}.steps.jsonl"):
         query = found[step["query_id"]]
-        hits = [doc for doc, _ in step.get("hits", [])]
+        hits = list(step.get("hits", []))
         query["returned"].update(hits)
         query["shown"].update(hits[:SHOWN])
         if step.get("action") == "bash":
             query["text"].append(step.get("shown") or "")
-            query["shown"].update(ID.findall(step.get("shown") or ""))
+            ids = set(ID.findall(step.get("shown") or ""))
+            query["listed" if len(ids) > LISTING else "shown"].update(ids)
         for doc in step.get("matched", []):
             query["recorded_at"].setdefault(doc, len(query["text"]))
     return found
 
 
 def shares(name: str, gold: dict, body: dict) -> np.ndarray:
-    """Mean over queries of the share of listed matches in each group."""
+    """Mean over queries of the share of listed matches in each group, and last, the share
+    shown only by id or title whose id appeared only in long listings."""
     queries = seen(name)
     per_query = []
     for row in data.read_rows(RESULTS / f"{name}.jsonl"):
-        query, counts = queries[row["query_id"]], np.zeros(len(GROUPS))
+        query, counts = queries[row["query_id"]], np.zeros(len(GROUPS) + 1)
         text = "\n".join(query["text"])
         for match in gold[row["query_id"]]:
             if match in row["matches"]:
@@ -83,45 +98,65 @@ def shares(name: str, gold: dict, body: dict) -> np.ndarray:
                 group = 0 if any(start in before for start in body[match]) else 1
             elif any(start in text for start in body[match]):
                 group = 2
+            elif match in query["shown"] | query["listed"]:
+                group = 3
+                counts[-1] += match not in query["shown"]
             else:
-                held = (query["shown"], query["returned"])
-                group = next((3 + i for i, s in enumerate(held) if match in s), 5)
+                group = 4 if match in query["returned"] else 5
             counts[group] += 1
         per_query.append(counts / len(gold[row["query_id"]]))
     return np.mean(per_query, axis=0)
 
 
-def judged(name: str, gold: dict, yes: dict) -> np.ndarray:
-    """Recall of the scan's answers among returned articles, and with the agent's added."""
-    queries = seen(name)
-    recalls = []
+def scan(name: str) -> tuple[dict, dict]:
+    """A scan's answers at p_yes >= 0.5, and its articles per query, best first."""
+    yes, scores = defaultdict(set), defaultdict(list)
     for row in data.read_rows(RESULTS / f"{name}.jsonl"):
-        returned = queries[row["query_id"]]["returned"]
-        kept = returned & yes[row["query_id"]]
-        listed = gold[row["query_id"]]
-        recalls.append(
-            [
-                score.recall(set(row["matches"]), listed),
-                score.recall(kept, listed),
-                score.recall(kept | set(row["matches"]), listed),
-                len(kept),
-                len(kept | set(row["matches"])),
-            ]
-        )
-    return np.mean(recalls, axis=0)
+        scores[row["query_id"]].append((row["p_yes"], row["doc_id"]))
+        if row["p_yes"] >= 0.5:
+            yes[row["query_id"]].add(row["doc_id"])
+    ranked = {q: [doc for _, doc in sorted(s, reverse=True)] for q, s in scores.items()}
+    return yes, ranked
 
 
-def same_count(name: str, gold: dict, ranked: dict) -> np.ndarray:
-    """Per query, the scan's recall when it answers as many articles as the agent did,
-    taking its highest-scored ones; with the agent's answers and recall beside it."""
-    found = []
+def compare(name: str, gold: dict, scans: list[tuple[dict, dict]]) -> list[dict]:
+    """Per search: the agent's answers and recall, each scan's recall at the same number
+    of answers, and how the agent's answers combine with the first scan's."""
+    returned = seen(name)
+    (yes, ranked), out = scans[0], []
     for row in data.read_rows(RESULTS / f"{name}.jsonl"):
-        listed, k = gold[row["query_id"]], len(row["matches"])
-        top = set(ranked[row["query_id"]][:k])
-        found.append(
-            [k, score.recall(set(row["matches"]), listed), score.recall(top, listed)]
+        q, mine = row["query_id"], set(row["matches"])
+        if not gold[q]:
+            continue
+        listed, k = gold[q], len(mine)
+        kept = returned[q]["returned"] & yes[q]
+        joined = kept | mine
+        out.append(
+            {
+                "query": q,
+                "answers": k,
+                "agent": score.recall(mine, listed),
+                "scans": [score.recall(set(r[q][:k]), listed) for _, r in scans],
+                "only_agent": len((mine - yes[q]) & listed) / len(listed),
+                "full_or_agent": score.recall(yes[q] | mine, listed),
+                "on_returned": score.recall(kept, listed),
+                "joined": score.recall(joined, listed),
+                "joined_answers": len(joined),
+                "scan_at_joined": score.recall(set(ranked[q][: len(joined)]), listed),
+            }
         )
-    return np.mean(found, axis=0)
+    return out
+
+
+def interval(rows: list[dict], scan_index: int) -> tuple[float, float, float]:
+    """Mean scan-minus-agent recall difference and its 95% interval over queries, each
+    query's difference first averaged over the repeats."""
+    by_query = defaultdict(list)
+    for row in rows:
+        by_query[row["query"]].append(row["scans"][scan_index] - row["agent"])
+    diffs = np.array([np.mean(d) for d in by_query.values()])
+    half = 1.96 * diffs.std(ddof=1) / np.sqrt(len(diffs))
+    return diffs.mean(), diffs.mean() - half, diffs.mean() + half
 
 
 def figure(rows: list[tuple[str, np.ndarray]], path: Path) -> None:
@@ -166,101 +201,155 @@ def table(header: list[str], lines: list[list[str]]) -> None:
     print()
 
 
+def percent(value: float) -> str:
+    return f"{100 * value:.1f}%"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agents", nargs="+", required=True)
-    parser.add_argument(
-        "--scan", help="scan whose answers to apply to returned articles"
-    )
+    parser.add_argument("--scans", nargs="*", default=[])
     parser.add_argument("--figure", type=Path)
     args = parser.parse_args()
-    gold = {
-        q["query_id"]: set(q["gold"]) for q in data.read_rows(CRUMB / "queries.jsonl")
+    queries = data.read_rows(CRUMB / "queries.jsonl")
+    gold = {q["query_id"]: set(q["gold"]) for q in queries}
+    strong = {
+        q["query_id"]: {doc for doc, grade in q["gold"].items() if grade == 2}
+        for q in queries
     }
     body = probes(gold)
+    cells = [
+        (setup, label, thinking)
+        for setup, label in SETUPS.items()
+        for thinking in reversed(THINKING)
+    ]
     rows, lines = [], []
-    for setup, label in SETUPS.items():
-        for thinking in reversed(THINKING):
-            runs = [f"{run}_{setup}_{thinking}" for run in args.agents]
-            repeats = [shares(name, gold, body) for name in runs]
-            values = 100 * np.mean(repeats, axis=0)
-            each = " / ".join(f"{100 * r[:2].sum():.1f}" for r in repeats)
-            lines.append([label, thinking, *(f"{v:.1f}%" for v in values), each])
-            rows.append((f"{label}, reasoning {thinking}", values))
+    for setup, label, thinking in cells:
+        repeats = [
+            shares(f"{run}_{setup}_{thinking}", gold, body) for run in args.agents
+        ]
+        values = 100 * np.mean(repeats, axis=0)
+        each = " / ".join(f"{100 * r[:2].sum():.1f}" for r in repeats)
+        lines.append([label, thinking, *(f"{v:.1f}%" for v in values), each])
+        rows.append((f"{label}, reasoning {thinking}", values[: len(GROUPS)]))
     print("## How far each listed match got\n")
-    table(["Setup", "Thinking", *GROUPS, "recorded, each repeat"], lines)
-    if args.scan:
-        rows_scan = data.read_rows(RESULTS / f"{args.scan}.jsonl")
-        yes, scores = defaultdict(set), defaultdict(list)
-        for row in rows_scan:
-            scores[row["query_id"]].append((row["p_yes"], row["doc_id"]))
-            if row["p_yes"] >= 0.5:
-                yes[row["query_id"]].add(row["doc_id"])
-        ranked = {
-            q: [doc for _, doc in sorted(s, reverse=True)] for q, s in scores.items()
-        }
-        counts = np.array([len(yes[q]) for q in scores])
-        print(f"## Recall at the same number of answers ({args.scan})\n")
-        print(
-            f"At p_yes >= 0.5 the scan answers {counts.mean():.1f} articles per query "
-            f"(median {np.median(counts):.0f}, most {counts.max():,}).\n"
-        )
-        lines = []
-        for setup, label in SETUPS.items():
-            for thinking in reversed(THINKING):
-                runs = [f"{run}_{setup}_{thinking}" for run in args.agents]
-                k, agent, scan = np.mean(
-                    [same_count(name, gold, ranked) for name in runs], axis=0
-                )
-                lines.append(
-                    [
-                        label,
-                        thinking,
-                        f"{k:.1f}",
-                        f"{100 * agent:.1f}%",
-                        f"{100 * scan:.1f}%",
-                    ]
-                )
-        table(
-            [
-                "Setup",
-                "Thinking",
-                "Agent's answers per query",
-                "Agent",
-                "Scan, same number of answers",
-            ],
-            lines,
-        )
-        lines = []
-        for setup, label in list(SETUPS.items())[1:]:
-            for thinking in reversed(THINKING):
-                runs = [f"{run}_{setup}_{thinking}" for run in args.agents]
-                means = np.mean([judged(name, gold, yes) for name in runs], axis=0)
-                lines.append(
-                    [
-                        label,
-                        thinking,
-                        *(f"{100 * v:.1f}%" for v in means[:3]),
-                        *(f"{v:.1f}" for v in means[3:]),
-                    ]
-                )
-        print(
-            f"## The scan's answers ({args.scan}, p_yes >= 0.5) on returned articles\n"
-        )
-        table(
-            [
-                "Setup",
-                "Thinking",
-                "Agent",
-                "Scan on returned",
-                "Agent or scan on returned",
-                "Scan on returned, answers per query",
-                "Agent or scan on returned, answers per query",
-            ],
-            lines,
-        )
+    table(
+        [
+            "Setup",
+            "Thinking",
+            *GROUPS,
+            f"of which the id appeared only in outputs listing over {LISTING} ids",
+            "recorded, each repeat",
+        ],
+        lines,
+    )
     if args.figure:
         figure(rows, args.figure)
+    if not args.scans:
+        return
+    scans = [scan(name) for name in args.scans]
+    print("## The scans' answers at p_yes >= 0.5\n")
+    for name, (yes, ranked) in zip(args.scans, scans, strict=True):
+        counts = np.array([len(yes[q]) for q in ranked])
+        print(
+            f"{name}: {counts.mean():.1f} articles per query (median "
+            f"{np.median(counts):.0f}, most {counts.max():,}); recall "
+            f"{percent(np.mean([score.recall(yes[q], gold[q]) for q in ranked]))}"
+        )
+    print()
+    compared = {
+        cell: [
+            row
+            for run in args.agents
+            for row in compare(f"{run}_{cell[0]}_{cell[2]}", gold, scans)
+        ]
+        for cell in cells
+    }
+    lines = []
+    for (_, label, thinking), found in compared.items():
+        line = [
+            label,
+            thinking,
+            f"{np.mean([r['answers'] for r in found]):.1f}",
+            str(sum(r["answers"] == 0 for r in found)),
+            percent(np.mean([r["agent"] for r in found])),
+        ]
+        for i in range(len(scans)):
+            mean, low, high = interval(found, i)
+            line += [
+                percent(np.mean([r["scans"][i] for r in found])),
+                f"{100 * mean:+.1f} ({100 * low:+.1f} to {100 * high:+.1f})",
+            ]
+        lines.append(line)
+    print("## Recall at the same number of answers\n")
+    print(
+        f"Searches pooled over {len(args.agents)} repeats of 100 queries. Intervals: "
+        "95%, over queries, of the scan's recall minus the agent's.\n"
+    )
+    table(
+        [
+            "Setup",
+            "Thinking",
+            "Agent's answers per query",
+            "Searches with no answer",
+            "Agent",
+            *(
+                column
+                for name in args.scans
+                for column in (name, f"{name} minus agent, points")
+            ),
+        ],
+        lines,
+    )
+    lines = []
+    for setup, label, thinking in cells:
+        found = [
+            row
+            for run in args.agents
+            for row in compare(f"{run}_{setup}_{thinking}", strong, scans)
+        ]
+        lines.append(
+            [
+                label,
+                thinking,
+                percent(np.mean([r["agent"] for r in found])),
+                *(
+                    percent(np.mean([r["scans"][i] for r in found]))
+                    for i in range(len(scans))
+                ),
+            ]
+        )
+    print("## The same, counting only matches of grade 2\n")
+    table(["Setup", "Thinking", "Agent", *args.scans], lines)
+    lines = []
+    for (_, label, thinking), found in compared.items():
+        lines.append(
+            [
+                label,
+                thinking,
+                percent(np.mean([r["only_agent"] for r in found])),
+                percent(np.mean([r["full_or_agent"] for r in found])),
+                percent(np.mean([r["on_returned"] for r in found])),
+                percent(np.mean([r["joined"] for r in found])),
+                f"{np.mean([r['joined_answers'] for r in found]):.1f}",
+                percent(np.mean([r["scan_at_joined"] for r in found])),
+            ]
+        )
+    first = args.scans[0]
+    print(f"## The agent's answers beside {first}'s\n")
+    table(
+        [
+            "Setup",
+            "Thinking",
+            f"Listed matches the agent records and {first} rejects",
+            f"{first} or agent",
+            f"{first} on articles the searches returned",
+            "Agent, or scan on returned",
+            "Answers per query, agent or scan on returned",
+            f"{first} alone, at that number of answers",
+        ],
+        lines,
+    )
 
 
 if __name__ == "__main__":
